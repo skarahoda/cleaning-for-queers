@@ -1,0 +1,10 @@
+node_modules
+dist
+.astro
+.git
+.vscode
+.idea
+.env
+.env.*
+*.log
+.DS_Store
