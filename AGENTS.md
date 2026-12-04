@@ -12,6 +12,7 @@ Cleaning for Queers is currently a minimal static Astro website with a coming-so
 
 ## Project structure
 
+- `src/core/`: reusable atomic Astro components, including `Logo.astro`. Put shared atomic components here; keep page-specific compositions with their pages. Core component styling is controlled only through predefined props (such as size and theme); do not expose class, className, class:list, or style props. Apply external layout styles to wrappers. `Logo` supports `size="full" | "compact"` and `theme="light" | "dark"`, defaults to full/light, and uses CVA variants and an inline SVG with exact full/compact paths and inherited theme color. Use compact for mobile navigation.
 - `src/pages/`: Astro file-based routes; `index.astro` is the homepage.
 - `src/layouts/Layout.astro`: shared HTML document, typed title and description props, metadata, and global stylesheet import.
 - `src/theme/global.css`: Tailwind entry point, brand colors, font families, and shared styles.

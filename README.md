@@ -52,6 +52,7 @@ Commit both `package.json` and `pnpm-lock.yaml`. Named volumes persist after `do
 
 ## Structure
 
+- `src/core/`: reusable atomic Astro components, including `Logo.astro`.
 - `src/pages/`: file-based routes.
 - `src/layouts/Layout.astro`: shared HTML layout and metadata.
 - `src/theme/global.css`: Tailwind entry point.
