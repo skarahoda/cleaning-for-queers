@@ -14,10 +14,10 @@ const wordmark = cva('font-display font-extrabold leading-[1.2] tracking-[-0.5px
   variants: { size: { full: 'text-[24px]', compact: 'text-[20px]' } },
 });
 
-interface Props extends Omit<HTMLAttributes<'span'>, 'class' | 'class:list' | 'style'> {
+type Props = Omit<HTMLAttributes<'span'>, 'class' | 'class:list' | 'style'> & {
   size?: NonNullable<VariantProps<typeof logo>['size']>;
   theme?: NonNullable<VariantProps<typeof logo>['theme']>;
-}
+};
 
 // Preserve the exact exported geometry for each size; themes share these paths.
 function getPath(size: NonNullable<Props['size']>): string {

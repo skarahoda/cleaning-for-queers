@@ -1,5 +1,12 @@
 {
   "$schema": "./node_modules/oxlint/configuration_schema.json",
   "ignorePatterns": ["dist/**", ".astro/**"],
-  "categories": { "correctness": "error" }
+  "options": {
+    "typeAware": true
+  },
+  "categories": { "correctness": "error" },
+  "rules": {
+    "typescript/consistent-type-definitions": ["error", "type"],
+    "typescript/switch-exhaustiveness-check": ["error", { "requireDefaultForNonUnion": true }]
+  }
 }

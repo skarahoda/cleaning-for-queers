@@ -3,10 +3,10 @@ import '@fontsource-variable/bricolage-grotesque';
 import '@fontsource-variable/nunito-sans';
 import '../theme/global.css';
 
-interface Props {
+type Props = {
   title: string;
   description?: string;
-}
+};
 
 const { title, description = 'Cleaning for Queers' } = Astro.props;
 ---

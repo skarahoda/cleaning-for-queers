@@ -8,7 +8,7 @@ Cleaning for Queers is currently a minimal static Astro website with a coming-so
 - `package.json` specifies pnpm 12.26.0 and Node.js >=22.23.4. The development container uses Node.js 24 Alpine. Keep the pnpm version in the Dockerfile aligned with `packageManager`.
 - Use Astro and strict TypeScript (`astro/tsconfigs/strict`). TypeScript is currently on version 6 for compatibility with the Astro checking dependencies.
 - Use Tailwind CSS 4 through `@tailwindcss/vite` in `astro.config.mjs`, with its CSS import in `src/theme/global.css`.
-- Use oxlint for linting and oxfmt for formatting. Their configuration lives in `.oxlintrc.json` and `.oxfmtrc.json`.
+- Use oxlint (with `oxlint-tsgolint` for type-aware rules) for linting and oxfmt for formatting. Their configuration lives in `.oxlintrc.json` and `.oxfmtrc.json`.
 
 ## Project structure
 
