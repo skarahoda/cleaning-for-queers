@@ -1,5 +1,7 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import Button from '../core/Button.astro';
+import ButtonLink from '../core/ButtonLink.astro';
 import Logo from '../core/Logo.astro';
 import { text, type TextVariant } from '../theme/text';
 
@@ -51,6 +53,19 @@ const palette = [
           </li>
         ))}
       </ul>
+    </section>
+    <section class="mt-12" aria-labelledby="buttons-heading">
+      <h2 id="buttons-heading" class={text({ variant: 'heading-s' })}>Buttons — temporary preview</h2>
+      <div class="mt-4 flex flex-wrap gap-4 rounded-xl bg-sage p-6">
+        <Button>Get a quote</Button>
+        <Button variant="outline">Get a quote</Button>
+        <ButtonLink variant="outline" href="#buttons-heading">Button link</ButtonLink>
+        <Button disabled>Unavailable</Button>
+      </div>
+      <div class="mt-4 flex flex-wrap gap-4 rounded-xl bg-forest p-6">
+        <Button variant="accent">Get a quote</Button>
+        <Button variant="outline-on-dark">Get a quote</Button>
+      </div>
     </section>
   </main>
 </Layout>
