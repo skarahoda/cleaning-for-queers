@@ -54,7 +54,7 @@ Commit both `package.json` and `pnpm-lock.yaml`. Named volumes persist after `do
 
 - `src/pages/`: file-based routes.
 - `src/layouts/Layout.astro`: shared HTML layout and metadata.
-- `src/styles/global.css`: Tailwind entry point.
+- `src/theme/global.css`: Tailwind entry point.
 - `public/`: static assets.
 
 Tailwind uses its Vite plugin. TypeScript uses Astro's strict configuration. `pnpm check` validates Astro components alongside oxlint's supported source files; run both through the Docker commands above.

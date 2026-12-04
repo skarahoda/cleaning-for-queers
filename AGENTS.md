@@ -7,14 +7,16 @@ Cleaning for Queers is currently a minimal static Astro website with a coming-so
 - Use pnpm for dependency management and scripts. Commit `pnpm-lock.yaml` with dependency changes; do not introduce other package-manager lockfiles.
 - `package.json` specifies pnpm 12.26.0 and Node.js >=22.23.4. The development container uses Node.js 24 Alpine. Keep the pnpm version in the Dockerfile aligned with `packageManager`.
 - Use Astro and strict TypeScript (`astro/tsconfigs/strict`). TypeScript is currently on version 6 for compatibility with the Astro checking dependencies.
-- Use Tailwind CSS 4 through `@tailwindcss/vite` in `astro.config.mjs`, with its CSS import in `src/styles/global.css`.
+- Use Tailwind CSS 4 through `@tailwindcss/vite` in `astro.config.mjs`, with its CSS import in `src/theme/global.css`.
 - Use oxlint for linting and oxfmt for formatting. Their configuration lives in `.oxlintrc.json` and `.oxfmtrc.json`.
 
 ## Project structure
 
 - `src/pages/`: Astro file-based routes; `index.astro` is the homepage.
 - `src/layouts/Layout.astro`: shared HTML document, typed title and description props, metadata, and global stylesheet import.
-- `src/styles/global.css`: Tailwind entry point and shared styles.
+- `src/theme/global.css`: Tailwind entry point, brand colors, font families, and shared styles.
+- `src/theme/text.ts`: CVA typography helper; use `text({ variant: 'display-xl' })` for type styles. Mobile sizes are the default; desktop sizes start at Tailwind `sm` (640px). Colors are applied separately. Use explicit pixel font sizes and design line heights; keep variant classes as plain strings.
+- Bricolage Grotesque and Nunito Sans are bundled locally through Fontsource variable packages imported in the shared layout.
 - `public/`: static assets copied into the build.
 - `astro.config.mjs`: Astro and Vite configuration.
 - `Dockerfile`: development environment with Node.js and pnpm.

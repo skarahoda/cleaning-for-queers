@@ -1,5 +1,24 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import { text, type TextVariant } from '../theme/text';
+
+const typeSamples: { variant: TextVariant; sample: string }[] = [
+  { variant: 'display-xl', sample: 'A clean home, no judgement' },
+  { variant: 'display-l', sample: 'Honest prices' },
+  { variant: 'display-m', sample: 'Four gentle steps' },
+  { variant: 'heading-s', sample: 'Inside oven' },
+  { variant: 'body-l', sample: 'Judgement-free cleaning for queer and trans folks.' },
+  { variant: 'body-m', sample: 'Pronouns are always asked and always used.' },
+  { variant: 'label-caps', sample: 'Home cleaning · no judgement' },
+];
+
+const palette = [
+  { name: 'Cream', hex: '#F6F4EE', classes: 'bg-cream text-charcoal' },
+  { name: 'Sage', hex: '#DDE5D3', classes: 'bg-sage text-charcoal' },
+  { name: 'Charcoal', hex: '#2B2B2B', classes: 'bg-charcoal text-cream' },
+  { name: 'Forest', hex: '#0F3D35', classes: 'bg-forest text-mint' },
+  { name: 'Mint', hex: '#BDF5CB', classes: 'bg-mint text-charcoal' },
+];
 ---
 
 <Layout title="Cleaning for Queers">
@@ -7,5 +26,29 @@ import Layout from '../layouts/Layout.astro';
     <p class="text-sm font-semibold uppercase tracking-widest text-violet-700">Cleaning for Queers</p>
     <h1 class="mt-4 text-4xl font-bold tracking-tight sm:text-6xl">A fresh start.</h1>
     <p class="mt-6 text-lg text-stone-600">Our new website is coming soon.</p>
+    <!-- Temporary brand palette preview. Remove once the homepage design is implemented. -->
+    <section class="mt-12" aria-labelledby="palette-heading">
+      <h2 id="palette-heading" class="text-sm font-semibold">Color palette — temporary preview</h2>
+      <ul class="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-5">
+        {palette.map(({ name, hex, classes }) => (
+          <li class:list={['flex min-h-36 flex-col justify-end rounded-lg p-4', classes]}>
+            <span class="font-semibold">{name}</span>
+            <span class="mt-1 text-xs">{hex}</span>
+          </li>
+        ))}
+      </ul>
+    </section>
+    <!-- Temporary type scale preview. Remove once the homepage design is implemented. -->
+    <section class="mt-12 text-forest" aria-labelledby="type-heading">
+      <h2 id="type-heading" class={text({ variant: 'heading-s' })}>Type scale — temporary preview</h2>
+      <ul class="mt-6 space-y-8">
+        {typeSamples.map(({ variant, sample }) => (
+          <li>
+            <p class="mb-2 text-sm leading-[1.5] text-charcoal">{variant}</p>
+            <p class={text({ variant })}>{sample}</p>
+          </li>
+        ))}
+      </ul>
+    </section>
   </main>
 </Layout>
