@@ -1,0 +1,30 @@
+---
+import Button from '../../core/Button.astro';
+import ButtonLink from '../../core/ButtonLink.astro';
+import Logo from '../../core/Logo.astro';
+import MenuIcon from '../../icons/menu.svg';
+import MobileMenu from './MobileMenu.astro';
+---
+
+<header class="sticky top-0 z-10 bg-cream sm:border-b sm:border-line">
+  <div class="flex h-18 items-center justify-between px-1 max-sm:min-[360px]:pr-3 max-sm:min-[360px]:pl-5 sm:h-22 sm:pr-[clamp(0.75rem,calc(6.5vw-1.85rem),4rem)] sm:pl-[clamp(0.75rem,calc(8.5vw-2.65rem),5rem)]">
+    <a href="/" aria-label="Cleaning for Queers home">
+      <span class="block sm:hidden"><Logo size="compact" /></span>
+      <span class="-mx-4 hidden sm:block"><Logo /></span>
+    </a>
+
+    <nav aria-label="Main navigation" class="hidden items-center gap-[clamp(0.5rem,calc(4vw-1.1rem),2.5rem)] font-bold leading-[1.55] text-charcoal sm:flex">
+      <a href="/about">About</a>
+      <a href="/services">Services</a>
+      <ButtonLink href="/quote">Get a quote</ButtonLink>
+    </nav>
+
+    <div class="shrink-0 sm:hidden">
+      <Button variant="outline" size="icon" aria-label="Open menu" aria-haspopup="dialog" aria-controls="mobile-menu" commandfor="mobile-menu" command="show-modal">
+        <MenuIcon aria-hidden="true" focusable="false" />
+      </Button>
+    </div>
+  </div>
+</header>
+
+<MobileMenu />

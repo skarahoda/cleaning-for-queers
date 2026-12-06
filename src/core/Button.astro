@@ -1,13 +1,15 @@
 ---
 import type { HTMLAttributes } from 'astro/types';
-import { button, type ButtonVariant } from './button';
+import { button, type ButtonSize, type ButtonVariant } from './button';
 
 type Props = Omit<HTMLAttributes<'button'>, 'class' | 'class:list' | 'style'> & {
   variant?: ButtonVariant;
+  size?: ButtonSize;
 };
 
 const {
   variant = 'primary',
+  size,
   type = 'button',
   disabled = false,
   'aria-disabled': ariaDisabledProp,
@@ -22,7 +24,7 @@ const isDisabled = Boolean(disabled) || ariaDisabledProp === true || ariaDisable
   type={type}
   disabled={isDisabled || undefined}
   aria-disabled={isDisabled ? 'true' : undefined}
-  class={button({ variant })}
+  class={button({ variant, size })}
 >
   <slot />
 </button>

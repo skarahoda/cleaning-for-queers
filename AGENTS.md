@@ -6,6 +6,7 @@
 
 ## Structure and conventions
 
+- Use mobile-first styles and Tailwind's `sm` breakpoint (`40rem`, typically 640px) for mobile-to-desktop layout switches. Apply mobile styles by default and desktop overrides with `sm:`.
 - `src/core/`: shared atomic Astro components. Control styling only through predefined props (do not expose `class`, `class:list`, or `style` props); apply external layout styles to wrappers.
 - `src/pages/`: Astro file-based routes (`index.astro` is the homepage).
 - `src/layouts/Layout.astro`: shared HTML document, metadata, and Fontsource font imports.

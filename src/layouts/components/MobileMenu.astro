@@ -1,0 +1,61 @@
+---
+import Button from '../../core/Button.astro';
+import ButtonLink from '../../core/ButtonLink.astro';
+import Logo from '../../core/Logo.astro';
+import { text } from '../../theme/text';
+import DotIcon from '../../icons/dot.svg';
+import Spiral from '../../icons/spiral.svg';
+import XIcon from '../../icons/x.svg';
+
+const links = [
+  { href: '/', label: 'Home' },
+  { href: '/about', label: 'About' },
+  { href: '/services', label: 'Services' },
+  { href: '/quote', label: 'Get a quote' },
+];
+
+const currentPath = Astro.url.pathname.replace(/\/$/, '') || '/';
+---
+
+<dialog
+  id="mobile-menu"
+  aria-label="Mobile menu"
+  class="fixed inset-0 m-0 h-dvh max-h-none w-full max-w-none overflow-x-hidden overflow-y-auto overscroll-contain bg-forest text-mint"
+>
+  <div class="relative isolate min-h-full overflow-clip pb-10">
+    <div class="menu-spiral pointer-events-none absolute top-[440px] left-[120px] -z-10 opacity-6" aria-hidden="true">
+      <Spiral focusable="false" />
+    </div>
+
+    <div class="flex h-18 items-center justify-between px-1 min-[360px]:pr-3 min-[360px]:pl-5">
+      <a href="/" aria-label="Cleaning for Queers home">
+        <Logo size="compact" theme="dark" />
+      </a>
+      <div class="shrink-0">
+        <Button variant="outline-on-dark" size="icon" aria-label="Close menu" commandfor="mobile-menu" command="close" autofocus>
+          <XIcon aria-hidden="true" focusable="false" />
+        </Button>
+      </div>
+    </div>
+
+    <nav aria-label="Main navigation" class="px-5 pt-10">
+      {links.map(({ href, label }) => (
+        <a href={href} aria-current={href === currentPath ? 'page' : undefined} class:list={['group flex items-center justify-between border-b border-mint py-5', text({ variant: 'display-l' })]}>
+          {label}
+          <DotIcon aria-hidden="true" focusable="false" class="invisible group-aria-[current=page]:visible" />
+        </a>
+      ))}
+    </nav>
+
+    <div class="grid gap-4 px-5 pt-10 text-cream">
+      <ButtonLink variant="accent" href="/quote">Get a quote</ButtonLink>
+      <a href="mailto:hello@cleaningforqueers.ca" class="w-fit leading-[1.55]">hello@cleaningforqueers.ca</a>
+      <p class="leading-[1.55]">
+        <a href="https://www.instagram.com/cleaningforqueers/" target="_blank" rel="noopener" class="hover:underline">Instagram</a>
+        <span aria-hidden="true"> · </span>
+        <a href="https://www.facebook.com/profile.php?id=61593671290079" target="_blank" rel="noopener" class="hover:underline">Facebook</a>
+      </p>
+    </div>
+  </div>
+</dialog>
+

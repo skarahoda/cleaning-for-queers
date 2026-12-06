@@ -1,6 +1,7 @@
 ---
 import '@fontsource-variable/bricolage-grotesque';
 import '@fontsource-variable/nunito-sans';
+import Header from './components/Header.astro';
 import '../theme/global.css';
 
 type Props = {
@@ -21,6 +22,7 @@ const { title, description = 'Cleaning for Queers' } = Astro.props;
     <title>{title}</title>
   </head>
   <body class="min-h-screen bg-stone-50 font-sans text-stone-900 antialiased">
+    <Header />
     <slot />
   </body>
 </html>
