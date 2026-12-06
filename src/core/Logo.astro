@@ -3,10 +3,11 @@ import type { HTMLAttributes } from 'astro/types';
 import { cva, type VariantProps } from 'class-variance-authority';
 import Spiral from '../icons/spiral.svg';
 
-const logo = cva('inline-flex w-fit items-center p-4', {
+const logo = cva('inline-flex w-fit items-center py-4', {
   variants: {
     size: { full: 'gap-[14px]', compact: 'gap-[10px]' },
     theme: { light: 'bg-cream text-forest', dark: 'bg-forest text-mint' },
+    inset: { standard: 'px-4', flush: 'px-0' },
   },
   defaultVariants: { size: 'full', theme: 'light' },
 });
@@ -18,6 +19,7 @@ const wordmark = cva('font-display font-extrabold leading-[1.2] tracking-[-0.5px
 type Props = Omit<HTMLAttributes<'span'>, 'class' | 'class:list' | 'style'> & {
   size?: NonNullable<VariantProps<typeof logo>['size']>;
   theme?: NonNullable<VariantProps<typeof logo>['theme']>;
+  inset?: NonNullable<VariantProps<typeof logo>['inset']>;
 };
 
 function getSize(size: NonNullable<Props['size']>): number {
@@ -29,11 +31,11 @@ function getSize(size: NonNullable<Props['size']>): number {
   }
 }
 
-const { size = 'full', theme = 'light', ...attributes } = Astro.props;
+const { size = 'full', theme = 'light', inset = 'standard', ...attributes } = Astro.props;
 const markSize = getSize(size);
 ---
 
-<span class={logo({ size, theme })} {...attributes}>
+<span class={logo({ size, theme, inset })} {...attributes}>
   <Spiral
     width={markSize}
     height={markSize}

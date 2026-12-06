@@ -6,6 +6,7 @@ import { text } from '../../theme/text';
 import DotIcon from '../../icons/dot.svg';
 import Spiral from '../../icons/spiral.svg';
 import XIcon from '../../icons/x.svg';
+import { facebookUrl, instagramUrl } from './social-links';
 
 const links = [
   { href: '/', label: 'Home' },
@@ -51,9 +52,9 @@ const currentPath = Astro.url.pathname.replace(/\/$/, '') || '/';
       <ButtonLink variant="accent" href="/quote">Get a quote</ButtonLink>
       <a href="mailto:hello@cleaningforqueers.ca" class="w-fit leading-[1.55]">hello@cleaningforqueers.ca</a>
       <p class="leading-[1.55]">
-        <a href="https://www.instagram.com/cleaningforqueers/" target="_blank" rel="noopener" class="hover:underline">Instagram</a>
+        <a href={instagramUrl} target="_blank" rel="noopener" class="hover:underline">Instagram</a>
         <span aria-hidden="true"> · </span>
-        <a href="https://www.facebook.com/profile.php?id=61593671290079" target="_blank" rel="noopener" class="hover:underline">Facebook</a>
+        <a href={facebookUrl} target="_blank" rel="noopener" class="hover:underline">Facebook</a>
       </p>
     </div>
   </div>
