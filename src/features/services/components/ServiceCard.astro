@@ -1,0 +1,95 @@
+---
+import ButtonLink from '../../../core/ButtonLink.astro';
+import Check from '../../../icons/check.svg';
+import ChevronDown from '../../../icons/chevron-down.svg';
+import Spiral from '../../../icons/spiral.svg';
+import { text } from '../../../theme/text';
+import type { Service } from '../services';
+
+type Props = {
+  service: Service;
+  expanded?: boolean;
+};
+
+const { service, expanded = false } = Astro.props;
+const { id, title, description, prices, groups, intro, note } = service;
+const titleId = `${id}-title`;
+---
+
+<article id={id} aria-labelledby={titleId} class="service-card group/card scroll-mt-24 overflow-hidden rounded-[20px] border border-line bg-white has-[details[open]]:border-[1.5px] has-[details[open]]:border-forest sm:scroll-mt-28 sm:rounded-3xl">
+  <div class="grid gap-4 p-5 sm:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] sm:items-center sm:gap-[clamp(1rem,2.78vw,2.5rem)] sm:p-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,340px)_auto]">
+    <div class="flex items-center gap-3 sm:items-start sm:gap-4">
+      <Spiral aria-hidden="true" focusable="false" class="size-7 shrink-0 sm:size-9" />
+      <div class="grid gap-0.5 sm:gap-1.5">
+        <h2 id={titleId} class="font-display text-2xl leading-[1.2] font-bold tracking-[-0.5px] sm:text-[30px] sm:leading-[34px] sm:tracking-[-1px]">{title}</h2>
+        <p class="text-sm leading-[1.5] text-charcoal sm:text-base sm:leading-[1.55]">{description}</p>
+      </div>
+    </div>
+    <dl class="divide-y divide-line rounded-xl bg-sage px-4 py-2 text-sm leading-[1.5] text-charcoal sm:text-base">
+      {prices.map(([label, price]) => (
+        <div class="flex flex-wrap items-baseline justify-between gap-x-2 py-[7px]">
+          <dt>{label}</dt>
+          <dd class="ml-auto font-extrabold text-forest">{price}</dd>
+        </div>
+      ))}
+    </dl>
+    <div class="hidden sm:col-span-2 sm:block lg:col-span-1">
+      <ButtonLink href="/quote" aria-label={`Get a quote for ${title}`}>Get a quote</ButtonLink>
+    </div>
+  </div>
+
+  <details open={expanded} class="group/details">
+    <summary class="flex cursor-pointer list-none items-center justify-between gap-2 border-t border-line bg-cream px-5 py-3.5 font-extrabold leading-[1.55] focus-visible:outline-2 focus-visible:-outline-offset-4 group-open/details:border-forest group-open/details:bg-forest group-open/details:text-mint sm:px-8 sm:py-[18px] [&::-webkit-details-marker]:hidden">
+      <span class="group-open/details:hidden">See what's included</span>
+      <span class="hidden group-open/details:inline">Hide what's included</span>
+      <ChevronDown aria-hidden="true" focusable="false" class="size-5 shrink-0 group-open/details:rotate-180 motion-safe:transition-transform motion-safe:duration-200 motion-safe:ease-out" />
+    </summary>
+    <div class="grid gap-[18px] p-5 text-charcoal sm:gap-5 sm:px-8 sm:pt-7 sm:pb-8">
+      {intro && <p class="font-bold text-forest">{intro}</p>}
+      <div class:list={['grid gap-[18px] sm:gap-[clamp(1rem,2.78vw,2.5rem)]', groups.length === 3 ? 'sm:grid-cols-3' : 'sm:grid-cols-2']}>
+        {groups.map(({ title: groupTitle, items }) => (
+          <div class="grid content-start gap-2.5">
+            <h3 class:list={[text({ variant: 'label-caps' }), 'text-forest']}>{groupTitle}</h3>
+            <ul class="grid gap-2.5 text-sm leading-[1.5] sm:text-base sm:leading-[1.55]">
+              {items.map((item) => (
+                <li class="flex items-start gap-2.5">
+                  <Check aria-hidden="true" focusable="false" class="mt-0.5 size-4 shrink-0 text-forest" />
+                  {item}
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+      {note && <p class="rounded-xl bg-sage px-4 py-3 text-sm font-bold text-forest">{note}</p>}
+    </div>
+  </details>
+  <div class="grid px-5 pt-4 pb-5 group-has-[details[open]]/card:pt-0 sm:hidden">
+    <div class="hidden group-has-[details[open]]/card:grid">
+      <ButtonLink href="/quote" aria-label={`Get a quote for ${title}`}>Get a quote</ButtonLink>
+    </div>
+    <div class="grid group-has-[details[open]]/card:hidden">
+      <ButtonLink href="/quote" variant="outline" aria-label={`Get a quote for ${title}`}>Get a quote</ButtonLink>
+    </div>
+  </div>
+</article>
+
+<style>
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (interpolate-size: allow-keywords) and selector(::details-content) {
+      details {
+        interpolate-size: allow-keywords;
+      }
+
+      details::details-content {
+        height: 0;
+        overflow: clip;
+        transition: height 200ms ease-out, content-visibility 200ms allow-discrete;
+      }
+
+      details[open]::details-content {
+        height: auto;
+      }
+    }
+  }
+</style>

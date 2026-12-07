@@ -1,0 +1,178 @@
+---
+import PageIntro from '../../blocks/PageIntro.astro';
+import QuoteBand from '../../blocks/QuoteBand.astro';
+import ServiceCard from './components/ServiceCard.astro';
+import { services } from './services';
+import Check from '../../icons/check.svg';
+import Plus from '../../icons/plus.svg';
+import Layout from '../../blocks/Layout/Layout.astro';
+import { text } from '../../theme/text';
+
+const addOns = [
+  { name: 'Inside oven', price: '+$30', amount: 30 },
+  { name: 'Inside fridge', price: '+$30', amount: 30 },
+  { name: 'Interior windows', price: 'from $30', amount: 30 },
+  { name: 'Laundry', price: '$25 / load', amount: 25 },
+  { name: 'Extra organizing', price: '$60 / hr', amount: 60 },
+  { name: 'Heavy condition', price: '+$50', amount: 50 },
+];
+
+const questions = [
+  {
+    question: 'Do I need to be home?',
+    answer: "No. Many clients leave a key or buzzer code. Whatever you're comfortable with.",
+    mobileAnswer: 'No — leave a key or buzzer code if you prefer.',
+  },
+  {
+    question: 'Do you bring supplies?',
+    answer: 'I bring all cleaning products, cloths and brushes. You provide a working vacuum (emptied and charged) and a mop — required for every clean.',
+  },
+  {
+    question: 'How do I pay?',
+    answer: 'After the clean, by e-Transfer. No payment is needed to request a quote.',
+  },
+  {
+    question: 'What if I need to reschedule?',
+    mobileQuestion: 'Rescheduling?',
+    answer: "Free with 48 hours' notice. Life happens — just let me know.",
+  },
+];
+
+const gutter = 'px-5 sm:px-[clamp(1.25rem,4.45vw,4rem)]';
+const label = text({ variant: 'label-caps' });
+const heading = text({ variant: 'heading-s' });
+const display = [text({ variant: 'display-l' }), 'max-sm:tracking-[-1px]'];
+---
+
+<Layout title="Services | Cleaning for Queers" description="Compare Toronto home cleaning services, starting prices, and what’s included in each clean.">
+  <main class="grow bg-cream text-forest">
+    <PageIntro label="Services &amp; prices">
+      Honest prices,<br class="hidden sm:block" /> thorough cleans.
+      <Fragment slot="description">
+        <span class="hidden sm:inline">Every clean includes kitchen, bathrooms, dusting, floors and tidying. </span>Prices are starting points — your quote is confirmed before I come.
+      </Fragment>
+    </PageIntro>
+
+    <nav aria-label="Jump to a service" class="flex gap-2 overflow-x-auto px-5 pt-5 pb-1 sm:hidden">
+      {services.map(({ id, jump }, index) => (
+        <a
+          href={`#${id}`}
+          data-service-jump
+          aria-current={index === 0 ? 'location' : undefined}
+          class="shrink-0 rounded-full border-[1.5px] border-line bg-white px-5 py-3 text-sm leading-[1.5] font-extrabold hover:border-forest focus-visible:-outline-offset-4 aria-[current=location]:border-forest aria-[current=location]:bg-forest aria-[current=location]:text-mint"
+        >{jump}</a>
+      ))}
+    </nav>
+
+    <section aria-label="Cleaning services and prices" class:list={[gutter, 'grid gap-4 pt-5 pb-12 sm:gap-6 sm:py-24']}>
+      {services.map((service, index) => <ServiceCard service={service} expanded={index === 0} />)}
+      <aside aria-label="Equipment and exclusions" class="grid gap-[18px] rounded-[20px] bg-sage p-5 text-sm leading-[1.5] text-charcoal sm:grid-cols-3 sm:gap-10 sm:px-8 sm:py-7">
+        <div class="grid content-start gap-2">
+          <h2 class:list={[label, 'flex flex-wrap items-center gap-2 text-forest']}>You provide <span class="rounded-full bg-forest px-2 py-0.5 text-mint">Required</span></h2>
+          <p>A working vacuum (emptied &amp; charged) and a mop. Required for every clean.</p>
+        </div>
+        <div class="grid content-start gap-2">
+          <h2 class:list={[label, 'text-forest']}>I bring</h2>
+          <p>All cleaning products, cloths, sponges and brushes. Scent-free on request.</p>
+        </div>
+        <div class="grid content-start gap-2">
+          <h2 class:list={[label, 'text-forest']}>Not included</h2>
+          <p>Outside windows, carpet shampooing, mould or biohazard clean-up, moving heavy furniture, washing full walls (I spot-clean).</p>
+        </div>
+      </aside>
+    </section>
+
+    <section aria-labelledby="add-ons" class:list={[gutter, 'grid gap-4 bg-sage py-12 sm:gap-10 sm:py-24']}>
+      <div class="grid gap-3 sm:gap-4">
+        <p class={label}>Add-ons</p>
+        <h2 id="add-ons" class:list={display}>Little extras<span class="hidden sm:inline">, big difference</span></h2>
+      </div>
+      <add-on-estimate>
+        <ul class="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6 lg:gap-4">
+          {addOns.map(({ name, price, amount }) => (
+            <li>
+              <label class="group/add-on relative grid h-full min-h-37 cursor-pointer content-start gap-2 rounded-2xl border-[1.5px] border-line bg-white p-4 has-checked:border-forest has-checked:bg-mint has-focus-visible:outline-2 has-focus-visible:outline-offset-2">
+                <input type="checkbox" value={amount} class="sr-only" />
+                <span class="mb-2 grid size-10 place-items-center rounded-full bg-sage group-has-checked/add-on:bg-white">
+                  <Plus aria-hidden="true" focusable="false" class="size-5 group-has-checked/add-on:hidden" />
+                  <Check aria-hidden="true" focusable="false" class="hidden size-4 group-has-checked/add-on:block" />
+                </span>
+                <span class="font-bold text-charcoal">{name}</span>
+                <span class="text-sm leading-[1.5] text-charcoal/75">{price}</span>
+              </label>
+            </li>
+          ))}
+        </ul>
+        <output class="mt-4 block font-bold empty:hidden" aria-live="polite"></output>
+      </add-on-estimate>
+    </section>
+
+    <section aria-labelledby="faq" class:list={[gutter, 'grid bg-cream py-12 sm:grid-cols-[minmax(0,420fr)_minmax(0,812fr)] sm:gap-[clamp(1.5rem,5.56vw,5rem)] sm:py-28']}>
+      <div class="grid content-start gap-3 pb-4 sm:gap-4 sm:pb-0">
+        <p class={label}>Good to know</p>
+        <h2 id="faq" class:list={display}>Questions,<br class="hidden sm:block" /> answered</h2>
+      </div>
+      <div class="sm:hidden">
+        {questions.map(({ question, answer, mobileQuestion, mobileAnswer }, index) => (
+          <details open={index === 0} class="group/faq border-b border-line py-[18px]">
+            <summary class:list={[heading, 'flex cursor-pointer list-none items-center justify-between gap-2 [&::-webkit-details-marker]:hidden']}>
+              {mobileQuestion ?? question}
+              <Plus aria-hidden="true" focusable="false" class="size-5 shrink-0 group-open/faq:hidden" />
+              <span class="hidden w-5 shrink-0 justify-center group-open/faq:flex" aria-hidden="true">−</span>
+            </summary>
+            <p class:list={[text({ variant: 'body-m' }), 'mt-2 text-charcoal']}>{mobileAnswer ?? answer}</p>
+          </details>
+        ))}
+      </div>
+      <dl class="hidden sm:block">
+        {questions.map(({ question, answer }) => (
+          <div class="grid gap-2 border-b border-line py-6">
+            <dt class={heading}>{question}</dt>
+            <dd class:list={[text({ variant: 'body-m' }), 'max-w-[680px] text-charcoal']}>{answer}</dd>
+          </div>
+        ))}
+      </dl>
+    </section>
+    <QuoteBand />
+  </main>
+</Layout>
+
+<script>
+  const jumpLinks = document.querySelectorAll<HTMLAnchorElement>('[data-service-jump]');
+
+  function updateCurrentService() {
+    const current = location.hash || jumpLinks[0]?.hash;
+    for (const link of jumpLinks) {
+      if (link.hash === current) {
+        link.setAttribute('aria-current', 'location');
+      } else {
+        link.removeAttribute('aria-current');
+      }
+    }
+  }
+
+  updateCurrentService();
+  window.addEventListener('hashchange', updateCurrentService);
+
+  class AddOnEstimate extends HTMLElement {
+    connectedCallback() {
+      const inputs = this.querySelectorAll<HTMLInputElement>('input');
+      const output = this.querySelector('output');
+      if (!output) return;
+
+      const updateEstimate = () => {
+        const amount = Array.from(inputs).reduce(
+          (sum, input) => sum + (input.checked ? Number(input.value) : 0),
+          0,
+        );
+
+        output.value = amount ? `Selected add-ons from $${amount}` : '';
+      };
+
+      this.addEventListener('change', updateEstimate);
+      updateEstimate();
+    }
+  }
+
+  customElements.define('add-on-estimate', AddOnEstimate);
+</script>

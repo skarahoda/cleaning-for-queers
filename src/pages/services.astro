@@ -1,11 +1,5 @@
 ---
-import Layout from '../layouts/Layout.astro';
-import { text } from '../theme/text';
+import ServicesPage from '../features/services/ServicesPage.astro';
 ---
 
-<Layout title="Services | Cleaning for Queers">
-  <main class="mx-auto max-w-3xl px-6 py-16">
-    <h1 class:list={['text-forest', text({ variant: 'display-l' })]}>Services</h1>
-    <p class:list={['mt-6 text-charcoal', text({ variant: 'body-l' })]}>Details about our cleaning services are coming soon.</p>
-  </main>
-</Layout>
+<ServicesPage />
