@@ -1,9 +1,37 @@
+export type Rate = { amount: number; kind?: "starting" | "hour" | "load" | "surcharge" | "reset" };
+
+export function formatRate({ amount, kind }: Rate) {
+  switch (kind) {
+    case "starting":
+      return `from $${amount}`;
+    case "hour":
+      return `$${amount} / hr`;
+    case "load":
+      return `$${amount} / load`;
+    case "surcharge":
+      return `+$${amount}`;
+    case "reset":
+      return `First-time reset + $${amount}`;
+    case undefined:
+      return `$${amount}`;
+  }
+}
+
+export const addOns = [
+  { id: "oven", name: "Inside oven", amount: 30, kind: "surcharge" },
+  { id: "fridge", name: "Inside fridge", amount: 30, kind: "surcharge" },
+  { id: "windows", name: "Interior windows", amount: 30, kind: "starting" },
+  { id: "laundry", name: "Laundry", amount: 25, kind: "load" },
+  { id: "organizing", name: "Extra organizing", amount: 60, kind: "hour" },
+  { id: "heavy", name: "Heavy condition", amount: 50, kind: "surcharge" },
+] as const satisfies readonly (Rate & { id: string; name: string })[];
+
 export type Service = {
   id: string;
   jump: string;
   title: string;
   description: string;
-  prices: [string, string][];
+  prices: (Rate & { label: string })[];
   groups: { title: string; items: string[] }[];
   intro?: string;
   note?: string;
@@ -16,9 +44,9 @@ export const services: Service[] = [
     title: "Recurring clean",
     description: "Weekly, every 2 weeks or monthly. Same cleaner, same care.",
     prices: [
-      ["Up to 2 bed / 1 bath", "$160"],
-      ["2 bed / 2 bath", "$180"],
-      ["Larger homes", "from $240"],
+      { label: "Up to 2 bed / 1 bath", amount: 160 },
+      { label: "2 bed / 2 bath", amount: 180 },
+      { label: "Larger homes", amount: 240, kind: "starting" },
     ],
     groups: [
       {
@@ -64,9 +92,9 @@ export const services: Service[] = [
     title: "First-time reset",
     description: "A deep, top-to-bottom clean to get your home back to baseline.",
     prices: [
-      ["1 bedroom", "$230"],
-      ["2 bedroom", "$280"],
-      ["3+ bedroom", "from $320"],
+      { label: "1 bedroom", amount: 230 },
+      { label: "2 bedroom", amount: 280 },
+      { label: "3+ bedroom", amount: 320, kind: "starting" },
     ],
     groups: [
       {
@@ -108,7 +136,7 @@ export const services: Service[] = [
     jump: "Move-in/out",
     title: "Move-in / move-out",
     description: "An empty home, cleaned for the keys or for unpacking.",
-    prices: [["Any size", "First-time reset + $50"]],
+    prices: [{ label: "Any size", amount: 50, kind: "reset" }],
     groups: [
       {
         title: "KITCHEN",
@@ -148,8 +176,8 @@ export const services: Service[] = [
     title: "Kitchen + bathroom only",
     description: "Just the hard parts, done deep. Great between regular cleans.",
     prices: [
-      ["Light", "$180"],
-      ["Heavy (lots of build-up)", "$220"],
+      { label: "Light", amount: 180 },
+      { label: "Heavy (lots of build-up)", amount: 220 },
     ],
     groups: [
       {
@@ -181,7 +209,7 @@ export const services: Service[] = [
     jump: "Organizing",
     title: "Organizing",
     description: 'Closets, pantry, kitchen, the "everything" drawer.',
-    prices: [["Per hour · 3-hour minimum", "$60"]],
+    prices: [{ label: "Per hour · 3-hour minimum", amount: 60, kind: "hour" }],
     groups: [
       {
         title: "WHAT WE DO TOGETHER",

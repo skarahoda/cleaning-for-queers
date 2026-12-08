@@ -1,0 +1,212 @@
+import SpiralIcon from "../../../icons/spiral.svg?react";
+import { useEffect, useRef, useState, type RefObject } from "react";
+import { button } from "../../../core/button";
+import { text } from "../../../theme/text";
+import { formatRate } from "../../../data/services.constants";
+import type { getEstimate, QuoteValues } from "../quote";
+
+const dollars = new Intl.NumberFormat("en-CA", {
+  style: "currency",
+  currency: "CAD",
+  maximumFractionDigits: 0,
+});
+const shortDate = new Intl.DateTimeFormat("en-CA", { month: "short", day: "numeric" });
+
+function Total({ estimate }: { estimate: ReturnType<typeof getEstimate> }) {
+  return (
+    <>
+      {estimate.starting && "From "}
+      {dollars.format(estimate.total)}
+    </>
+  );
+}
+
+type SummaryProps = {
+  values: QuoteValues;
+  estimate: ReturnType<typeof getEstimate>;
+  frequency?: string;
+  preferredTime?: string;
+  condition?: string;
+  pets?: string;
+};
+
+function EstimateDetails({
+  values,
+  estimate,
+  frequency,
+  preferredTime,
+  condition,
+  pets,
+}: SummaryProps) {
+  const dates = values.dates
+    .map((date) => shortDate.format(new Date(date + "T12:00:00")))
+    .join(", ");
+  return (
+    <div className="relative grid min-w-0 grid-cols-[minmax(0,1fr)] gap-4 text-sm wrap-anywhere text-white">
+      <dl className="grid gap-3">
+        <div className="flex items-start justify-between gap-3">
+          <dt>
+            <strong>{estimate.service.title}</strong>
+            <br />
+            {estimate.rate.kind === "hour"
+              ? "3-hour minimum"
+              : `${values.bedrooms} bed · ${values.bathrooms} bath · ${frequency?.toLowerCase() ?? ""}`}
+          </dt>
+          <dd>
+            {estimate.rate.kind === "starting" && "From "}
+            {dollars.format(estimate.base)}
+          </dd>
+        </div>
+        {estimate.extras.map((addOn) => (
+          <div key={addOn.id} className="flex justify-between gap-3">
+            <dt>{addOn.name}</dt>
+            <dd>{formatRate(addOn)}</dd>
+          </div>
+        ))}
+      </dl>
+      <ul className="grid gap-2 border-t border-white/25 pt-3">
+        {dates && (
+          <li className="flex items-start gap-2">
+            <SpiralIcon
+              aria-hidden="true"
+              focusable="false"
+              className="mt-0.5 size-3.5 shrink-0 text-mint"
+            />
+            <span>
+              {dates}
+              {preferredTime && ` · ${preferredTime}`}
+            </span>
+          </li>
+        )}
+        <li className="flex items-start gap-2">
+          <SpiralIcon
+            aria-hidden="true"
+            focusable="false"
+            className="mt-0.5 size-3.5 shrink-0 text-mint"
+          />
+          <span>{[condition, pets].filter(Boolean).join(" · ")}</span>
+        </li>
+      </ul>
+      <div
+        className="flex flex-wrap items-baseline justify-between gap-2 border-t border-white/25 pt-4 text-mint"
+        aria-live="polite"
+      >
+        <span className={text({ variant: "label-caps" })}>Estimated total</span>
+        <strong className={text({ variant: "display-m" })}>
+          <Total estimate={estimate} />
+        </strong>
+      </div>
+      <p className="rounded-xl bg-forest-deep p-3">
+        Final price confirmed before your clean. Pay after your clean by e-Transfer.
+      </p>
+    </div>
+  );
+}
+
+export function Estimate({
+  submitButton,
+  ...summary
+}: SummaryProps & { submitButton: RefObject<HTMLButtonElement | null> }) {
+  const { estimate } = summary;
+  const [submitVisible, setSubmitVisible] = useState(false);
+  const sheet = useRef<HTMLDialogElement>(null);
+
+  useEffect(() => {
+    if (!submitButton.current) return;
+    const observer = new IntersectionObserver(([entry]) => setSubmitVisible(entry.isIntersecting));
+    observer.observe(submitButton.current);
+    return () => observer.disconnect();
+  }, [submitButton]);
+
+  useEffect(() => {
+    const desktop = window.matchMedia("(min-width: 40rem)");
+    const closeOnDesktop = () => {
+      if (desktop.matches) sheet.current?.close();
+    };
+    desktop.addEventListener("change", closeOnDesktop);
+    return () => desktop.removeEventListener("change", closeOnDesktop);
+  }, []);
+
+  const jumpToSubmit = () => {
+    sheet.current?.close();
+    submitButton.current?.focus({ preventScroll: true });
+    submitButton.current?.scrollIntoView({ block: "center" });
+  };
+
+  return (
+    <>
+      <aside
+        aria-label="Your estimate"
+        className="relative hidden min-w-0 self-start overflow-hidden rounded-3xl bg-forest p-[clamp(1rem,2.2vw,2rem)] sm:sticky sm:top-28 sm:grid sm:grid-cols-[minmax(0,1fr)] sm:gap-4"
+      >
+        <SpiralIcon
+          aria-hidden="true"
+          focusable="false"
+          className="pointer-events-none absolute -top-15 -right-20 size-[260px] text-mint opacity-8"
+        />
+        <h2 className={text({ variant: "label-caps" }) + " relative text-mint"}>Your estimate</h2>
+        <EstimateDetails {...summary} />
+        <button
+          type="button"
+          className={
+            button({ variant: "accent" }) +
+            " relative w-full whitespace-normal! wrap-anywhere text-center"
+          }
+          onClick={jumpToSubmit}
+        >
+          Send my quote request
+        </button>
+        <p className="relative wrap-anywhere text-xs text-white">
+          Questions?{" "}
+          <a href="mailto:hello@cleaningforqueers.ca" className="underline">
+            hello@cleaningforqueers.ca
+          </a>
+        </p>
+      </aside>
+      {!submitVisible && (
+        <div className="fixed inset-x-0 bottom-0 z-30 flex items-center justify-between gap-3 bg-forest px-5 pt-3 pb-[max(.75rem,env(safe-area-inset-bottom))] text-mint shadow-lg sm:hidden">
+          <button
+            type="button"
+            aria-haspopup="dialog"
+            onClick={() => sheet.current?.showModal()}
+            className="grid min-h-11 cursor-pointer justify-items-start text-left"
+          >
+            <span className={text({ variant: "label-caps" })}>Estimated total</span>
+            <strong className="font-display text-xl">
+              <Total estimate={estimate} /> <span aria-hidden="true">⌃</span>
+            </strong>
+          </button>
+          <button type="button" className={button({ variant: "accent" })} onClick={jumpToSubmit}>
+            Send
+          </button>
+        </div>
+      )}
+      <dialog
+        ref={sheet}
+        aria-labelledby="estimate-sheet-title"
+        className="fixed inset-x-0 top-auto bottom-0 m-0 max-h-[85dvh] w-full max-w-none overflow-y-auto rounded-t-3xl bg-forest p-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] text-mint backdrop:bg-forest-deep/50"
+      >
+        <div className="mb-4 flex items-center justify-between gap-3">
+          <h2 id="estimate-sheet-title" className={text({ variant: "heading-s" })}>
+            Your estimate
+          </h2>
+          <button
+            type="button"
+            className="min-h-11 cursor-pointer px-2 font-bold"
+            onClick={() => sheet.current?.close()}
+          >
+            Close
+          </button>
+        </div>
+        <EstimateDetails {...summary} />
+        <button
+          type="button"
+          onClick={jumpToSubmit}
+          className={button({ variant: "accent" }) + " mt-4 w-full whitespace-normal! text-center"}
+        >
+          Send my quote request
+        </button>
+      </dialog>
+    </>
+  );
+}

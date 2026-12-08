@@ -1,0 +1,10 @@
+---
+import Layout from '../../blocks/Layout/Layout.astro';
+import QuoteForm from './QuoteForm';
+---
+
+<Layout title="Get a quote | Cleaning for Queers" description="Get an estimate for your Toronto home clean and choose your preferred dates.">
+  <main class="grow bg-cream text-forest">
+    <QuoteForm client:load />
+  </main>
+</Layout>

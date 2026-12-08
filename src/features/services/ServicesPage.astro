@@ -1,20 +1,12 @@
 ---
+import { AddOnTile } from '../../core/AddOnTile';
 import PageIntro from '../../blocks/PageIntro.astro';
 import QuoteBand from '../../blocks/QuoteBand.astro';
 import ServiceCard from './components/ServiceCard.astro';
-import { services } from './services';
+import { addOns, formatRate, services } from '../../data/services.constants';
 import Plus from '../../icons/plus.svg';
 import Layout from '../../blocks/Layout/Layout.astro';
 import { text } from '../../theme/text';
-
-const addOns = [
-  { name: 'Inside oven', price: '+$30' },
-  { name: 'Inside fridge', price: '+$30' },
-  { name: 'Interior windows', price: 'from $30' },
-  { name: 'Laundry', price: '$25 / load' },
-  { name: 'Extra organizing', price: '$60 / hr' },
-  { name: 'Heavy condition', price: '+$50' },
-];
 
 const questions = [
   {
@@ -84,17 +76,9 @@ const display = [text({ variant: 'display-l' }), 'max-sm:tracking-[-1px]'];
         <p class={label}>Add-ons</p>
         <h2 id="add-ons" class:list={display}>Little extras<span class="hidden sm:inline">, big difference</span></h2>
       </div>
-      <ul class="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6 lg:gap-4">
-        {addOns.map(({ name, price }) => (
-          <li class="grid min-h-37 content-start gap-2 rounded-2xl border-[1.5px] border-line bg-white p-4">
-            <span class="mb-2 grid size-10 place-items-center rounded-full bg-sage">
-              <Plus aria-hidden="true" focusable="false" class="size-5" />
-            </span>
-            <span class="font-bold text-charcoal">{name}</span>
-            <span class="text-sm leading-[1.5] text-charcoal/75">{price}</span>
-          </li>
-        ))}
-      </ul>
+      <div role="group" aria-label="Add-ons" class="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
+        {addOns.map((addOn) => <AddOnTile disabled name={addOn.name} price={formatRate(addOn)} />)}
+      </div>
     </section>
 
     <section aria-labelledby="faq" class:list={[gutter, 'grid bg-cream py-12 sm:grid-cols-[minmax(0,420fr)_minmax(0,812fr)] sm:gap-[clamp(1.5rem,5.56vw,5rem)] sm:py-28']}>

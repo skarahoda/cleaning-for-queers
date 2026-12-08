@@ -4,7 +4,7 @@ import Check from '../../../icons/check.svg';
 import ChevronDown from '../../../icons/chevron-down.svg';
 import Spiral from '../../../icons/spiral.svg';
 import { text } from '../../../theme/text';
-import type { Service } from '../services';
+import { formatRate, type Service } from '../../../data/services.constants';
 
 type Props = {
   service: Service;
@@ -26,10 +26,10 @@ const titleId = `${id}-title`;
       </div>
     </div>
     <dl class="divide-y divide-line rounded-xl bg-sage px-4 py-2 text-sm leading-[1.5] text-charcoal sm:text-base">
-      {prices.map(([label, price]) => (
+      {prices.map(({ label, ...price }) => (
         <div class="flex flex-wrap items-baseline justify-between gap-x-2 py-[7px]">
           <dt>{label}</dt>
-          <dd class="ml-auto font-extrabold text-forest">{price}</dd>
+          <dd class="ml-auto font-extrabold text-forest">{formatRate(price.kind === 'hour' ? { amount: price.amount } : price)}</dd>
         </div>
       ))}
     </dl>
