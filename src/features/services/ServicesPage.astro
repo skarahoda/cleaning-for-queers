@@ -3,18 +3,17 @@ import PageIntro from '../../blocks/PageIntro.astro';
 import QuoteBand from '../../blocks/QuoteBand.astro';
 import ServiceCard from './components/ServiceCard.astro';
 import { services } from './services';
-import Check from '../../icons/check.svg';
 import Plus from '../../icons/plus.svg';
 import Layout from '../../blocks/Layout/Layout.astro';
 import { text } from '../../theme/text';
 
 const addOns = [
-  { name: 'Inside oven', price: '+$30', amount: 30 },
-  { name: 'Inside fridge', price: '+$30', amount: 30 },
-  { name: 'Interior windows', price: 'from $30', amount: 30 },
-  { name: 'Laundry', price: '$25 / load', amount: 25 },
-  { name: 'Extra organizing', price: '$60 / hr', amount: 60 },
-  { name: 'Heavy condition', price: '+$50', amount: 50 },
+  { name: 'Inside oven', price: '+$30' },
+  { name: 'Inside fridge', price: '+$30' },
+  { name: 'Interior windows', price: 'from $30' },
+  { name: 'Laundry', price: '$25 / load' },
+  { name: 'Extra organizing', price: '$60 / hr' },
+  { name: 'Heavy condition', price: '+$50' },
 ];
 
 const questions = [
@@ -54,12 +53,10 @@ const display = [text({ variant: 'display-l' }), 'max-sm:tracking-[-1px]'];
     </PageIntro>
 
     <nav aria-label="Jump to a service" class="flex gap-2 overflow-x-auto px-5 pt-5 pb-1 sm:hidden">
-      {services.map(({ id, jump }, index) => (
+      {services.map(({ id, jump }) => (
         <a
           href={`#${id}`}
-          data-service-jump
-          aria-current={index === 0 ? 'location' : undefined}
-          class="shrink-0 rounded-full border-[1.5px] border-line bg-white px-5 py-3 text-sm leading-[1.5] font-extrabold hover:border-forest focus-visible:-outline-offset-4 aria-[current=location]:border-forest aria-[current=location]:bg-forest aria-[current=location]:text-mint"
+          class="shrink-0 rounded-full border-[1.5px] border-line bg-white px-5 py-3 text-sm leading-[1.5] font-extrabold hover:border-forest focus-visible:-outline-offset-4"
         >{jump}</a>
       ))}
     </nav>
@@ -87,24 +84,17 @@ const display = [text({ variant: 'display-l' }), 'max-sm:tracking-[-1px]'];
         <p class={label}>Add-ons</p>
         <h2 id="add-ons" class:list={display}>Little extras<span class="hidden sm:inline">, big difference</span></h2>
       </div>
-      <add-on-estimate>
-        <ul class="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6 lg:gap-4">
-          {addOns.map(({ name, price, amount }) => (
-            <li>
-              <label class="group/add-on relative grid h-full min-h-37 cursor-pointer content-start gap-2 rounded-2xl border-[1.5px] border-line bg-white p-4 has-checked:border-forest has-checked:bg-mint has-focus-visible:outline-2 has-focus-visible:outline-offset-2">
-                <input type="checkbox" value={amount} class="sr-only" />
-                <span class="mb-2 grid size-10 place-items-center rounded-full bg-sage group-has-checked/add-on:bg-white">
-                  <Plus aria-hidden="true" focusable="false" class="size-5 group-has-checked/add-on:hidden" />
-                  <Check aria-hidden="true" focusable="false" class="hidden size-4 group-has-checked/add-on:block" />
-                </span>
-                <span class="font-bold text-charcoal">{name}</span>
-                <span class="text-sm leading-[1.5] text-charcoal/75">{price}</span>
-              </label>
-            </li>
-          ))}
-        </ul>
-        <output class="mt-4 block font-bold empty:hidden" aria-live="polite"></output>
-      </add-on-estimate>
+      <ul class="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6 lg:gap-4">
+        {addOns.map(({ name, price }) => (
+          <li class="grid min-h-37 content-start gap-2 rounded-2xl border-[1.5px] border-line bg-white p-4">
+            <span class="mb-2 grid size-10 place-items-center rounded-full bg-sage">
+              <Plus aria-hidden="true" focusable="false" class="size-5" />
+            </span>
+            <span class="font-bold text-charcoal">{name}</span>
+            <span class="text-sm leading-[1.5] text-charcoal/75">{price}</span>
+          </li>
+        ))}
+      </ul>
     </section>
 
     <section aria-labelledby="faq" class:list={[gutter, 'grid bg-cream py-12 sm:grid-cols-[minmax(0,420fr)_minmax(0,812fr)] sm:gap-[clamp(1.5rem,5.56vw,5rem)] sm:py-28']}>
@@ -136,43 +126,3 @@ const display = [text({ variant: 'display-l' }), 'max-sm:tracking-[-1px]'];
     <QuoteBand />
   </main>
 </Layout>
-
-<script>
-  const jumpLinks = document.querySelectorAll<HTMLAnchorElement>('[data-service-jump]');
-
-  function updateCurrentService() {
-    const current = location.hash || jumpLinks[0]?.hash;
-    for (const link of jumpLinks) {
-      if (link.hash === current) {
-        link.setAttribute('aria-current', 'location');
-      } else {
-        link.removeAttribute('aria-current');
-      }
-    }
-  }
-
-  updateCurrentService();
-  window.addEventListener('hashchange', updateCurrentService);
-
-  class AddOnEstimate extends HTMLElement {
-    connectedCallback() {
-      const inputs = this.querySelectorAll<HTMLInputElement>('input');
-      const output = this.querySelector('output');
-      if (!output) return;
-
-      const updateEstimate = () => {
-        const amount = Array.from(inputs).reduce(
-          (sum, input) => sum + (input.checked ? Number(input.value) : 0),
-          0,
-        );
-
-        output.value = amount ? `Selected add-ons from $${amount}` : '';
-      };
-
-      this.addEventListener('change', updateEstimate);
-      updateEstimate();
-    }
-  }
-
-  customElements.define('add-on-estimate', AddOnEstimate);
-</script>

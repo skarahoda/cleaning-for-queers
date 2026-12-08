@@ -62,7 +62,7 @@ Tailwind uses its Vite plugin. TypeScript uses Astro's strict configuration. `pn
 
 ## Production build
 
-Docker is only a local development environment; no production container or deployment configuration is provided. `docker compose exec app pnpm build` generates the static site in the container's `/app/dist` volume. To export it for a static host:
+Build the static site in Docker and copy the output for deployment to a static host:
 
 ```sh
 docker compose exec app pnpm build

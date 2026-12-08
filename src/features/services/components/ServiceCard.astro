@@ -16,7 +16,7 @@ const { id, title, description, prices, groups, intro, note } = service;
 const titleId = `${id}-title`;
 ---
 
-<article id={id} aria-labelledby={titleId} class="service-card group/card scroll-mt-24 overflow-hidden rounded-[20px] border border-line bg-white has-[details[open]]:border-[1.5px] has-[details[open]]:border-forest sm:scroll-mt-28 sm:rounded-3xl">
+<article id={id} aria-labelledby={titleId} class="group/card scroll-mt-24 overflow-hidden rounded-[20px] border border-line bg-white has-[details[open]]:border-[1.5px] has-[details[open]]:border-forest sm:scroll-mt-28 sm:rounded-3xl">
   <div class="grid gap-4 p-5 sm:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] sm:items-center sm:gap-[clamp(1rem,2.78vw,2.5rem)] sm:p-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,340px)_auto]">
     <div class="flex items-center gap-3 sm:items-start sm:gap-4">
       <Spiral aria-hidden="true" focusable="false" class="size-7 shrink-0 sm:size-9" />
@@ -39,10 +39,10 @@ const titleId = `${id}-title`;
   </div>
 
   <details open={expanded} class="group/details">
-    <summary class="flex cursor-pointer list-none items-center justify-between gap-2 border-t border-line bg-cream px-5 py-3.5 font-extrabold leading-[1.55] focus-visible:outline-2 focus-visible:-outline-offset-4 group-open/details:border-forest group-open/details:bg-forest group-open/details:text-mint sm:px-8 sm:py-[18px] [&::-webkit-details-marker]:hidden">
+    <summary class="flex cursor-pointer list-none items-center justify-between gap-2 border-t border-line bg-cream px-5 py-3.5 font-extrabold leading-[1.55] focus-visible:outline-none focus-visible:underline group-open/details:border-forest group-open/details:bg-forest group-open/details:text-mint sm:px-8 sm:py-[18px] [&::-webkit-details-marker]:hidden">
       <span class="group-open/details:hidden">See what's included</span>
       <span class="hidden group-open/details:inline">Hide what's included</span>
-      <ChevronDown aria-hidden="true" focusable="false" class="size-5 shrink-0 group-open/details:rotate-180 motion-safe:transition-transform motion-safe:duration-200 motion-safe:ease-out" />
+      <ChevronDown aria-hidden="true" focusable="false" class="size-5 shrink-0 group-open/details:rotate-180" />
     </summary>
     <div class="grid gap-[18px] p-5 text-charcoal sm:gap-5 sm:px-8 sm:pt-7 sm:pb-8">
       {intro && <p class="font-bold text-forest">{intro}</p>}
@@ -73,23 +73,3 @@ const titleId = `${id}-title`;
     </div>
   </div>
 </article>
-
-<style>
-  @media (prefers-reduced-motion: no-preference) {
-    @supports (interpolate-size: allow-keywords) and selector(::details-content) {
-      details {
-        interpolate-size: allow-keywords;
-      }
-
-      details::details-content {
-        height: 0;
-        overflow: clip;
-        transition: height 200ms ease-out, content-visibility 200ms allow-discrete;
-      }
-
-      details[open]::details-content {
-        height: auto;
-      }
-    }
-  }
-</style>
