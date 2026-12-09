@@ -1,0 +1,7 @@
+project_id = "cleaning-for-queers"
+
+[db.seed]
+enabled = false
+
+[functions.submit-quote]
+verify_jwt = false

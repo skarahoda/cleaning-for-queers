@@ -10,8 +10,19 @@ services:
       - build_output:/app/dist
     environment:
       ASTRO_TELEMETRY_DISABLED: "1"
+  supabase:
+    build: ./supabase
+    profiles: [supabase]
+    working_dir: ${PWD}
+    environment:
+      SUPABASE_SERVICES_HOSTNAME: host.docker.internal
+    volumes:
+      - .:${PWD}
+      - /var/run/docker.sock:/var/run/docker.sock
+      - supabase_cli_cache:/root/.npm
 
 volumes:
   node_modules:
   astro_cache:
   build_output:
+  supabase_cli_cache:

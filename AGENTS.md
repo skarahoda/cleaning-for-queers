@@ -26,5 +26,6 @@ Use Docker for all commands; do not run Node.js, pnpm, or Astro directly on the 
 - Start dev server: `docker compose up --build -d app` (http://localhost:4321)
 - Run package commands: `docker compose exec app pnpm <command>`
 - Validate changes: `docker compose exec app pnpm validate` (runs `check`, `lint`, `format:check`, and `build`)
+- Start local Supabase with the Docker Compose command in the README.
 
 Only update `AGENTS.md` when architecture, tooling, or workflows change—not for new components or minor edits.

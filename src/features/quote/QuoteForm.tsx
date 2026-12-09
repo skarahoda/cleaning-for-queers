@@ -1,5 +1,5 @@
 import SpiralIcon from "../../icons/spiral.svg?react";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, type ReactNode } from "react";
 import { Controller, useForm } from "react-hook-form";
 import { AddOnTile } from "../../core/AddOnTile";
 import { button } from "../../core/button";
@@ -7,6 +7,7 @@ import { dateKey, DatePicker } from "../../core/DatePicker";
 import { Checkbox, ChoiceGroup, FieldError, Input, Select, Textarea } from "../../core/FormFields";
 import { text } from "../../theme/text";
 import { formatRate, services } from "../../data/services.constants";
+import { supabase } from "../../data/supabase";
 import { Estimate } from "./components/Estimate";
 import { QuoteSection } from "./components/QuoteSection";
 import { defaults, getEstimate, tomorrowInToronto, type QuoteValues } from "./quote";
@@ -65,7 +66,7 @@ function validatePhotos(files: FileList | null) {
   );
 }
 
-export default function QuoteForm() {
+export default function QuoteForm({ children }: { children: ReactNode }) {
   const {
     control,
     register,
@@ -73,14 +74,18 @@ export default function QuoteForm() {
     watch,
     getValues,
     setValue,
-    formState: { errors, isSubmitSuccessful },
+    setError,
+    reset,
+    formState: { errors, isSubmitting, isSubmitSuccessful },
   } = useForm<QuoteValues>({ defaultValues: defaults });
   const values = watch();
   const estimate = getEstimate(values);
   const { availableAddOns, service, conditionPriceDifference } = estimate;
   const submitButton = useRef<HTMLButtonElement>(null);
   const dateField = useRef<HTMLDivElement>(null);
-  const [tomorrow, setTomorrow] = useState<Date>();
+  const confirmation = useRef<HTMLDivElement>(null);
+  const attempt = useRef<{ body: string; id: string }>(null);
+  const tomorrow = tomorrowInToronto();
   const conditionOptions = choices([
     ["tidy", "Pretty tidy"],
     ["lived-in", "Lived-in"],
@@ -93,20 +98,32 @@ export default function QuoteForm() {
   ]);
 
   useEffect(() => {
-    let minimum = tomorrowInToronto();
-    setTomorrow(minimum);
-    const timer = window.setInterval(() => {
-      const next = tomorrowInToronto();
-      if (dateKey(next) === dateKey(minimum)) return;
-      minimum = next;
-      setTomorrow(next);
-      setValue(
-        "dates",
-        getValues("dates").filter((date) => date >= dateKey(next)),
-      );
-    }, 60_000);
-    return () => window.clearInterval(timer);
-  }, [getValues, setValue]);
+    if (!isSubmitSuccessful) return;
+    confirmation.current?.focus({ preventScroll: true });
+    window.scrollTo(0, 0);
+  }, [isSubmitSuccessful]);
+
+  if (isSubmitSuccessful) {
+    return (
+      <div
+        ref={confirmation}
+        tabIndex={-1}
+        data-quote-success
+        aria-label="Request sent"
+        onClick={(event) => {
+          if (
+            event.target instanceof Element &&
+            event.target.closest("[data-close-quote-success]")
+          ) {
+            attempt.current = null;
+            reset();
+          }
+        }}
+      >
+        {children}
+      </div>
+    );
+  }
 
   return (
     <div className="mx-auto grid max-w-[1440px] gap-5 px-5 pt-8 pb-28 sm:grid-cols-[minmax(0,1fr)_minmax(220px,31%)] sm:gap-x-[clamp(1rem,3.4vw,3rem)] sm:px-[clamp(1.25rem,4.45vw,4rem)] sm:pt-7 sm:pb-26">
@@ -124,7 +141,33 @@ export default function QuoteForm() {
           method="post"
           noValidate
           onSubmit={handleSubmit(
-            () => undefined,
+            async ({ equipment, photos: _photos, ...details }) => {
+              if (!supabase || !equipment) {
+                setError("root.submission", {
+                  message: "Online submission is currently unavailable.",
+                });
+                return;
+              }
+
+              try {
+                const body = JSON.stringify(details);
+                if (attempt.current?.body !== body) {
+                  attempt.current = { body, id: crypto.randomUUID() };
+                }
+                const { data, error } = await supabase.functions.invoke<{ id: string }>(
+                  "submit-quote",
+                  {
+                    body: { ...details, id: attempt.current.id },
+                  },
+                );
+                if (!error && data?.id === attempt.current.id) return;
+              } catch {
+                // Keep the same ID when retrying the same details.
+              }
+              setError("root.submission", {
+                message: "We couldn’t send your quote request. Please try again.",
+              });
+            },
             (invalid) => {
               if (invalid.dates && !invalid.equipment) dateField.current?.focus();
             },
@@ -444,15 +487,14 @@ export default function QuoteForm() {
             <button
               type="submit"
               ref={submitButton}
-              disabled={!tomorrow}
+              disabled={!supabase || !tomorrow || isSubmitting}
               className={button() + " w-full whitespace-normal text-center"}
             >
-              Send my quote request
+              {isSubmitting ? "Sending…" : "Send my quote request"}
             </button>
             <p className="text-sm text-charcoal" role="status">
-              {isSubmitSuccessful
-                ? "Your details are ready. Online submission is currently unavailable."
-                : "Online submission is currently unavailable."}
+              {errors.root?.submission?.message ??
+                (!supabase ? "Online submission is currently unavailable." : "")}
             </p>
           </div>
         </form>

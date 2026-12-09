@@ -21,6 +21,26 @@ docker compose down
 
 The app service installs from the frozen lockfile at startup. After pulling dependency changes, restart it with `docker compose restart app`. Rebuild with `docker compose up --build -d app` after Dockerfile or tooling changes.
 
+## Local quote submissions
+
+Start the Dockerized Supabase stack from the repository root. The Compose tooling service runs a pinned Supabase CLI and uses Docker to start Postgres, Studio, and the Edge Function runtime.
+
+```sh
+docker compose run --rm --build supabase start -x realtime,storage-api,imgproxy,mailpit,logflare,vector,supavisor
+docker compose run --rm supabase migration up
+docker compose run --rm supabase status
+```
+
+Copy `.env.example` to `.env.development.local` and set `PUBLIC_SUPABASE_PUBLISHABLE_KEY` to the local publishable key from `supabase status`. The URL in the example points to the local API. Restart Astro with `docker compose restart app` after changing the file. Visit `http://localhost:4321/quote` to send a test request and inspect `quote_requests` in Studio at `http://localhost:54323`.
+
+Run `migration up` again after pulling new migrations. Stop the stack with the following command.
+
+```sh
+docker compose run --rm supabase stop
+```
+
+Use `docker compose run --rm supabase db reset` only when you intend to clear the local database and replay all migrations.
+
 ## Commands
 
 Run commands in the running development container:
@@ -68,3 +88,5 @@ Build the static site in Docker and copy the output for deployment to a static h
 docker compose exec app pnpm build
 docker compose cp app:/app/dist ./dist
 ```
+
+For live quote submissions, apply the migrations to the hosted project and deploy the `submit-quote` Edge Function using the repository's Supabase configuration. Set `PUBLIC_SUPABASE_URL` and `PUBLIC_SUPABASE_PUBLISHABLE_KEY` to the hosted project's values in the Astro build environment. The function uses the secret key provided by its runtime.
