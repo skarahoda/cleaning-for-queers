@@ -1,4 +1,4 @@
-import type { ServiceId } from "./quote.schema";
+import { AddOnId, ServiceId } from "./quote.options";
 
 export type { ServiceId };
 
@@ -22,11 +22,11 @@ export function formatRate({ amount, kind }: Rate) {
 }
 
 export const addOns = [
-  { id: "oven", name: "Inside oven", amount: 30, kind: "surcharge" },
-  { id: "fridge", name: "Inside fridge", amount: 30, kind: "surcharge" },
-  { id: "windows", name: "Interior windows", amount: 30, kind: "starting" },
-  { id: "laundry", name: "Laundry", amount: 25, kind: "load" },
-  { id: "organizing", name: "Extra organizing", amount: 60, kind: "hour" },
+  { id: AddOnId.oven, name: "Inside oven", amount: 30, kind: "surcharge" },
+  { id: AddOnId.fridge, name: "Inside fridge", amount: 30, kind: "surcharge" },
+  { id: AddOnId.windows, name: "Interior windows", amount: 30, kind: "starting" },
+  { id: AddOnId.laundry, name: "Laundry", amount: 25, kind: "load" },
+  { id: AddOnId.organizing, name: "Extra organizing", amount: 60, kind: "hour" },
   { id: "heavy", name: "Heavy condition", amount: 50, kind: "surcharge" },
 ] as const satisfies readonly (Rate & { id: string; name: string })[];
 
@@ -43,7 +43,7 @@ export type Service = {
 
 export const services: Service[] = [
   {
-    id: "recurring",
+    id: ServiceId.recurring,
     jump: "Recurring",
     title: "Recurring clean",
     description: "Weekly, every 2 weeks or monthly. Same cleaner, same care.",
@@ -91,7 +91,7 @@ export const services: Service[] = [
     ],
   },
   {
-    id: "first-time",
+    id: ServiceId.firstTime,
     jump: "First-time",
     title: "First-time reset",
     description: "A deep, top-to-bottom clean to get your home back to baseline.",
@@ -136,7 +136,7 @@ export const services: Service[] = [
     intro: "Everything in a recurring clean, plus:",
   },
   {
-    id: "move-in-out",
+    id: ServiceId.moveInOut,
     jump: "Move-in/out",
     title: "Move-in / move-out",
     description: "An empty home, cleaned for the keys or for unpacking.",
@@ -175,7 +175,7 @@ export const services: Service[] = [
     note: "Home should be empty before I start",
   },
   {
-    id: "kitchen-bath",
+    id: ServiceId.kitchenBath,
     jump: "Kitchen + bath",
     title: "Kitchen + bathroom only",
     description: "Just the hard parts, done deep. Great between regular cleans.",
@@ -209,7 +209,7 @@ export const services: Service[] = [
     ],
   },
   {
-    id: "organizing",
+    id: ServiceId.organizing,
     jump: "Organizing",
     title: "Organizing",
     description: 'Closets, pantry, kitchen, the "everything" drawer.',

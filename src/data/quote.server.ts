@@ -1,3 +1,4 @@
+import { AddOnId, ServiceId } from "./quote.options";
 import "@tanstack/react-start/server-only";
 import { createClient } from "@supabase/supabase-js";
 import { TRPCError } from "@trpc/server";
@@ -25,8 +26,8 @@ export function quoteSubmissionAvailable() {
 export async function sendQuote(quote: z.output<typeof quoteSchema>) {
   const addOns = new Set(quote.addOns);
   if (
-    quote.service === "move-in-out" &&
-    (addOns.has("oven") || addOns.has("fridge") || addOns.has("windows"))
+    quote.service === ServiceId.moveInOut &&
+    (addOns.has(AddOnId.oven) || addOns.has(AddOnId.fridge) || addOns.has(AddOnId.windows))
   ) {
     throw new TRPCError({ code: "BAD_REQUEST", message: "Invalid add-ons for this service." });
   }
@@ -84,11 +85,11 @@ export async function sendQuote(quote: z.output<typeof quoteSchema>) {
       allergies: quote.allergies,
       access_notes: quote.access,
       notes: quote.notes,
-      addon_oven: Number(addOns.has("oven")),
-      addon_fridge: Number(addOns.has("fridge")),
-      addon_windows: Number(addOns.has("windows")),
-      addon_laundry: Number(addOns.has("laundry")),
-      addon_organizing: Number(addOns.has("organizing")),
+      addon_oven: Number(addOns.has(AddOnId.oven)),
+      addon_fridge: Number(addOns.has(AddOnId.fridge)),
+      addon_windows: Number(addOns.has(AddOnId.windows)),
+      addon_laundry: Number(addOns.has(AddOnId.laundry)),
+      addon_organizing: Number(addOns.has(AddOnId.organizing)),
     },
     { onConflict: "id", ignoreDuplicates: true },
   );

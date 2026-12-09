@@ -1,73 +1,78 @@
+import {
+  Frequency,
+  HomeType,
+  BedroomCount,
+  AddOnId,
+  ServiceId,
+  BathroomCount,
+  Condition,
+  Pets,
+  Products,
+  PreferredTime,
+} from "../../data/quote.options";
+import { zodResolver } from "@hookform/resolvers/zod";
 import { Await } from "@tanstack/react-router";
 import SpiralIcon from "../../icons/spiral.svg?react";
 import { useRef, useState } from "react";
 import { Controller, useForm } from "react-hook-form";
 import { v7 as uuidv7 } from "uuid";
+import { z } from "zod";
 import { AddOnTile } from "../../core/AddOnTile";
 import { button } from "../../core/button.styles";
 import { dateKey, DatePicker } from "../../core/DatePicker";
 import { Checkbox, ChoiceGroup, FieldError, Input, Select, Textarea } from "../../core/FormFields";
 import { text } from "../../theme/text";
+import { quoteSchema } from "../../data/quote.schema";
 import { formatRate, services } from "../../data/services.constants";
 import { trpc } from "../../data/trpc";
 import { Estimate } from "./components/Estimate";
 import { QuoteSection } from "./components/QuoteSection";
 import QuoteSuccess from "./components/QuoteSuccess";
+import {
+  getFrequencyLabel,
+  getHomeTypeLabel,
+  getBedroomCountLabel,
+  getBathroomCountLabel,
+  getPetsLabel,
+  getProductsLabel,
+  getPreferredTimeLabel,
+  getConditionLabel,
+} from "./quote.labels";
 import { defaults, getEstimate, tomorrowInToronto, type QuoteValues } from "./quote";
 
-const choices = (entries: [string, string][]) =>
-  entries.map(([value, label]) => ({ value, label }));
+const choices = <T extends string>(options: Record<string, T>, getLabel: (value: T) => string) =>
+  Object.values(options).map((value) => ({ value, label: getLabel(value) }));
 const serviceOptions = services.map(({ id, title }) => ({ value: id, label: title }));
-const frequencyOptions = choices([
-  ["once", "Just once"],
-  ["weekly", "Weekly"],
-  ["biweekly", "Every 2 weeks"],
-  ["monthly", "Monthly"],
-]);
-const homeOptions = choices([
-  ["apartment", "Apartment / condo"],
-  ["house", "House"],
-  ["townhouse", "Townhouse"],
-  ["other", "Other"],
-]);
-const bedroomOptions = choices([
-  ["0", "Studio"],
-  ["1", "1 bedroom"],
-  ["2", "2 bedrooms"],
-  ["3", "3 bedrooms"],
-  ["4", "4+ bedrooms"],
-]);
-const bathroomOptions = choices([
-  ["1", "1 bathroom"],
-  ["2", "2 bathrooms"],
-  ["3", "3 bathrooms"],
-  ["4", "4+ bathrooms"],
-]);
-const petOptions = choices([
-  ["none", "No pets"],
-  ["cat", "Cat(s)"],
-  ["dog", "Dog(s)"],
-  ["other", "Other"],
-]);
-const productOptions = choices([
-  ["bring", "Bring your products"],
-  ["use", "Use my products"],
-]);
-const timeOptions = choices([
-  ["morning", "Morning · 9–12"],
-  ["afternoon", "Afternoon · 12–4"],
-  ["flexible", "Flexible"],
-]);
+const frequencyOptions = choices(Frequency, getFrequencyLabel);
+const homeOptions = choices(HomeType, getHomeTypeLabel);
+const bedroomOptions = choices(BedroomCount, getBedroomCountLabel);
+const bathroomOptions = choices(BathroomCount, getBathroomCountLabel);
+const petOptions = choices(Pets, getPetsLabel);
+const productOptions = choices(Products, getProductsLabel);
+const timeOptions = choices(PreferredTime, getPreferredTimeLabel);
 const twoColumns = "grid gap-4 sm:grid-cols-2";
 
-function validatePhotos(files: FileList | null) {
-  if (!files?.length) return true;
-  if (files.length > 5) return "Choose up to five photos.";
-  return (
-    Array.from(files).every((file) => ["image/jpeg", "image/png"].includes(file.type)) ||
-    "Choose JPG or PNG photos."
-  );
-}
+const quoteFormSchema = quoteSchema.omit({ id: true }).extend({
+  email: quoteSchema.shape.email.refine(
+    (email) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email),
+    "Enter a valid email address.",
+  ),
+  equipment: z
+    .boolean()
+    .refine((value) => value, "Please confirm you have a working vacuum and mop"),
+  dates: quoteSchema.shape.dates.refine(
+    (dates) => dates.every((date) => date >= dateKey(tomorrowInToronto())),
+    "Select at least one date starting tomorrow.",
+  ),
+  photos: z
+    .custom<FileList>((value) => typeof FileList !== "undefined" && value instanceof FileList)
+    .refine((files) => files.length <= 5, "Choose up to five photos.")
+    .refine(
+      (files) => Array.from(files).every((file) => ["image/jpeg", "image/png"].includes(file.type)),
+      "Choose JPG or PNG photos.",
+    )
+    .nullable(),
+});
 
 export default function QuoteForm({
   service: defaultService,
@@ -88,7 +93,10 @@ export default function QuoteForm({
     setError,
     reset,
     formState: { errors, isSubmitting, isSubmitSuccessful },
-  } = useForm<QuoteValues>({ defaultValues: { ...defaults, service: defaultService } });
+  } = useForm<QuoteValues>({
+    defaultValues: { ...defaults, service: defaultService },
+    resolver: zodResolver(quoteFormSchema, undefined, { raw: true }),
+  });
   const values = watch();
   const estimate = getEstimate(values);
   const { availableAddOns, service, conditionPriceDifference } = estimate;
@@ -97,16 +105,15 @@ export default function QuoteForm({
   const dateField = useRef<HTMLDivElement>(null);
   const attempt = useRef<{ body: string; id: string }>(null);
   const tomorrow = new Date(earliestDate + "T00:00");
-  const conditionOptions = choices([
-    ["tidy", "Pretty tidy"],
-    ["lived-in", "Lived-in"],
-    [
-      "heavy",
-      conditionPriceDifference
-        ? `Needs extra love (${formatRate({ amount: conditionPriceDifference, kind: "surcharge" })})`
-        : "Needs extra love",
-    ],
-  ]);
+  const conditionOptions = choices(Condition, (condition) => {
+    const label = getConditionLabel(condition);
+    if (condition === Condition.heavy && conditionPriceDifference) {
+      return (
+        label + " (" + formatRate({ amount: conditionPriceDifference, kind: "surcharge" }) + ")"
+      );
+    }
+    return label;
+  });
 
   if (isSubmitSuccessful) {
     return (
@@ -156,8 +163,8 @@ export default function QuoteForm({
           method="post"
           noValidate
           onSubmit={handleSubmit(
-            async ({ equipment, photos: _photos, ...details }) => {
-              if (!equipment || !(await availability)) {
+            async ({ equipment: _equipment, photos: _photos, ...details }) => {
+              if (!(await availability)) {
                 setError("root.submission", {
                   message: "Online submission is currently unavailable.",
                 });
@@ -198,11 +205,12 @@ export default function QuoteForm({
                   value={field.value}
                   onChange={(next) => {
                     field.onChange(next);
-                    if (next === "move-in-out")
+                    if (next === ServiceId.moveInOut)
                       setValue(
                         "addOns",
                         getValues("addOns").filter(
-                          (id) => id !== "oven" && id !== "fridge" && id !== "windows",
+                          (id) =>
+                            id !== AddOnId.oven && id !== AddOnId.fridge && id !== AddOnId.windows,
                         ),
                       );
                   }}
@@ -216,7 +224,7 @@ export default function QuoteForm({
                 <ChoiceGroup label="How often?" options={frequencyOptions} {...field} />
               )}
             />
-            {service.id === "first-time" && (
+            {service.id === ServiceId.firstTime && (
               <p className="flex items-start gap-2 rounded-xl bg-mint px-4 py-3 text-sm font-bold">
                 <SpiralIcon
                   aria-hidden="true"
@@ -320,9 +328,7 @@ export default function QuoteForm({
             <Checkbox
               label="I’ll have a working vacuum (emptied and charged) and a mop ready."
               error={errors.equipment?.message}
-              {...register("equipment", {
-                required: "Please confirm you have a working vacuum and mop",
-              })}
+              {...register("equipment")}
             />
             <Controller
               control={control}
@@ -335,11 +341,13 @@ export default function QuoteForm({
               <Input
                 label="Allergies or scent sensitivities"
                 placeholder="e.g. fragrance-free please"
+                error={errors.allergies?.message}
                 {...register("allergies")}
               />
               <Input
                 label="How do I get in?"
                 placeholder="Buzzer code, key, I’ll be home…"
+                error={errors.access?.message}
                 {...register("access")}
               />
             </div>
@@ -354,12 +362,6 @@ export default function QuoteForm({
                 <Controller
                   control={control}
                   name="dates"
-                  rules={{
-                    validate: (dates) =>
-                      (dates.length > 0 &&
-                        dates.every((date) => date >= dateKey(tomorrowInToronto()))) ||
-                      "Select at least one date starting tomorrow.",
-                  }}
                   render={({ field }) => (
                     <DatePicker minDate={tomorrow} value={field.value} onChange={field.onChange} />
                   )}
@@ -410,9 +412,14 @@ export default function QuoteForm({
                 placeholder="First name is fine"
                 error={errors.name?.message}
                 required
-                {...register("name", { validate: (name) => !!name.trim() || "Enter your name." })}
+                {...register("name")}
               />
-              <Input label="Pronouns" placeholder="e.g. they/them" {...register("pronouns")} />
+              <Input
+                label="Pronouns"
+                placeholder="e.g. they/them"
+                error={errors.pronouns?.message}
+                {...register("pronouns")}
+              />
               <Input
                 label="Email"
                 type="email"
@@ -420,31 +427,28 @@ export default function QuoteForm({
                 placeholder="you@email.com"
                 error={errors.email?.message}
                 required
-                {...register("email", {
-                  required: "Enter your email address.",
-                  pattern: {
-                    value: /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
-                    message: "Enter a valid email address.",
-                  },
-                })}
+                {...register("email")}
               />
               <Input
                 label="Phone"
                 type="tel"
                 autoComplete="tel"
                 placeholder="(416) 555-0123"
+                error={errors.phone?.message}
                 {...register("phone")}
               />
               <Input
                 label="Street address"
                 autoComplete="address-line1"
                 placeholder="123 Queen St W"
+                error={errors.address?.message}
                 {...register("address")}
               />
               <Input
                 label="Unit / apt"
                 autoComplete="address-line2"
                 placeholder="Optional"
+                error={errors.unit?.message}
                 {...register("unit")}
               />
             </div>
@@ -452,6 +456,7 @@ export default function QuoteForm({
               label="Anything else I should know?"
               rows={3}
               placeholder="Priorities, rooms to skip, or anything you’re anxious about."
+              error={errors.notes?.message}
               {...register("notes")}
             />
             <div>
@@ -477,7 +482,7 @@ export default function QuoteForm({
                   multiple
                   aria-invalid={Boolean(errors.photos)}
                   aria-describedby={errors.photos ? "quote-photo-error" : undefined}
-                  {...register("photos", { validate: validatePhotos })}
+                  {...register("photos")}
                 />
               </label>
               {errors.photos && (
@@ -493,16 +498,10 @@ export default function QuoteForm({
       <Estimate
         values={values}
         estimate={estimate}
-        frequency={frequencyOptions.find((option) => option.value === values.frequency)?.label}
-        preferredTime={timeOptions.find((option) => option.value === values.time)?.label}
-        condition={
-          conditionOptions.find((option) => option.value === values.condition)?.label.split(" (")[0]
-        }
-        pets={
-          values.pets === "none"
-            ? undefined
-            : petOptions.find((option) => option.value === values.pets)?.label
-        }
+        frequency={getFrequencyLabel(values.frequency)}
+        preferredTime={getPreferredTimeLabel(values.time)}
+        condition={getConditionLabel(values.condition)}
+        pets={values.pets === Pets.none ? undefined : getPetsLabel(values.pets)}
         submitButton={submitButton}
       />
     </div>

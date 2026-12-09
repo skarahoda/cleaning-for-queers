@@ -51,13 +51,20 @@ export function Input({
 
 export function Textarea({
   label,
+  error,
   ...props
-}: Pick<FieldProps, "label"> &
+}: Pick<FieldProps, "label" | "error"> &
   Omit<TextareaHTMLAttributes<HTMLTextAreaElement>, "className" | "style">) {
   const id = useId();
   return (
-    <Field label={label} id={id}>
-      <textarea {...props} id={id} className={control} />
+    <Field label={label} id={id} error={error}>
+      <textarea
+        {...props}
+        id={id}
+        className={control}
+        aria-invalid={Boolean(error)}
+        aria-describedby={error ? id + "-error" : undefined}
+      />
     </Field>
   );
 }
