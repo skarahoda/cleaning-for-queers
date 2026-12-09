@@ -1,4 +1,4 @@
-import { addOns, services, type Rate } from "../../data/services.constants";
+import { addOns, services, type Rate, type Service } from "../../data/services.constants";
 
 export const defaults = {
   service: "first-time",
@@ -30,34 +30,47 @@ export type QuoteValues = typeof defaults;
 export const heavyCondition = addOns.find((addOn) => addOn.id === "heavy")!;
 export const firstTimeService = services.find((service) => service.id === "first-time")!;
 
+function getFirstTimeRate(service: Service, bedrooms: number): Rate {
+  if (bedrooms >= 3) return service.prices[2];
+  return service.prices[bedrooms === 2 ? 1 : 0];
+}
+
+function getRecurringRate(service: Service, bedrooms: number, bathrooms: number): Rate {
+  if (bedrooms > 2 || bathrooms > 2) return service.prices[2];
+  return service.prices[bathrooms === 2 ? 1 : 0];
+}
+
+function getMoveInOutRate(service: Service, bedrooms: number): Rate {
+  const reset = getFirstTimeRate(firstTimeService, bedrooms);
+  return { ...reset, amount: reset.amount + service.prices[0].amount };
+}
+
+function getServiceRate(
+  service: Service,
+  bedrooms: number,
+  bathrooms: number,
+  heavy: boolean,
+): Rate {
+  switch (service.id) {
+    case "recurring":
+      return getRecurringRate(service, bedrooms, bathrooms);
+    case "first-time":
+      return getFirstTimeRate(service, bedrooms);
+    case "move-in-out":
+      return getMoveInOutRate(service, bedrooms);
+    case "kitchen-bath":
+      return service.prices[heavy ? 1 : 0];
+    default:
+      return service.prices[0];
+  }
+}
+
 export function getEstimate(values: QuoteValues) {
   const service = services.find((item) => item.id === values.service) ?? firstTimeService;
   const bedrooms = Number(values.bedrooms);
   const bathrooms = Number(values.bathrooms);
   const heavy = values.condition === "heavy";
-  const resetTier = bedrooms >= 3 ? 2 : bedrooms === 2 ? 1 : 0;
-  let rate: Rate;
-
-  switch (service.id) {
-    case "recurring": {
-      const tier = bedrooms > 2 || bathrooms > 2 ? 2 : bathrooms === 2 ? 1 : 0;
-      rate = service.prices[tier];
-      break;
-    }
-    case "first-time":
-      rate = service.prices[resetTier];
-      break;
-    case "move-in-out": {
-      const reset = firstTimeService.prices[resetTier];
-      rate = { ...reset, amount: reset.amount + service.prices[0].amount };
-      break;
-    }
-    case "kitchen-bath":
-      rate = service.prices[heavy ? 1 : 0];
-      break;
-    default:
-      rate = service.prices[0];
-  }
+  const rate = getServiceRate(service, bedrooms, bathrooms, heavy);
 
   const availableAddOns = addOns.filter(
     (addOn) =>
