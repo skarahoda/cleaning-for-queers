@@ -203,6 +203,12 @@ importers:
       '@tanstack/react-start':
         specifier: 1.170.1
         version: 1.170.1(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(rolldown@1.4.0)(vite@8.4.2(@types/node@24.19.4)(jiti@2.7.0))
+      '@trpc/client':
+        specifier: ^11.36.8
+        version: 11.36.8(@trpc/server@11.36.8(typescript@6.0.3))(typescript@6.0.3)
+      '@trpc/server':
+        specifier: ^11.36.8
+        version: 11.36.8(typescript@6.0.3)
       class-variance-authority:
         specifier: ^0.7.1
         version: 0.7.1
@@ -218,6 +224,9 @@ importers:
       tailwindcss:
         specifier: ^4.3.5
         version: 4.3.5
+      uuid:
+        specifier: ^14.0.3
+        version: 14.0.3
       zod:
         specifier: 4.1.12
         version: 4.1.12
@@ -1087,6 +1096,33 @@ packages:
     resolution: {integrity: sha512-uhOeFyxLcU41HzvrxsGpiWdcMbScY1EDgbZ5K7DVRMYInbLYWAC0EA/kx9wXAoSM8q82bUG2hRl8+EAjE6XAbA==}
     engines: {node: '>=20.19'}
 
+  '@trpc/client@11.36.8':
+    resolution: {integrity: sha512-xooXQIPUEyhha7OteFue2dlAFgNyFOCa3bLAqXLmntmRy+RrGpnlf+65q6nNpmOTnwfS+Gp9IsSBCAHLmIz5DQ==}
+    peerDependencies:
+      '@trpc/server': 11.36.8
+      typescript: '>=5.7.2'
+
+  '@trpc/server@11.36.8':
+    resolution: {integrity: sha512-oX/hSySrSHEZUmywu4o5Y79v2SKvJ/jOQtTsAfoc2Pg1hAwpLG1FzLHGytfo9mmgaOjjLOv4J9s00HVuTI2vAg==}
+    peerDependencies:
+      '@types/aws-lambda': '*'
+      '@types/express': '*'
+      '@types/ws': '*'
+      fastify: '*'
+      next: '*'
+      typescript: '>=5.7.2'
+    peerDependenciesMeta:
+      '@types/aws-lambda':
+        optional: true
+      '@types/express':
+        optional: true
+      '@types/ws':
+        optional: true
+      fastify:
+        optional: true
+      next:
+        optional: true
+
   '@types/estree@1.0.11':
     resolution: {integrity: sha512-YBdNe5JcjYR0sPhJW1QIeRCmI11YhYvaRuGCs9+WCeTTb+Yhb2BE2XMe5/wAqF10FK5g3+q1PDhQABfT7aX0gg==}
 
@@ -1642,6 +1678,10 @@ packages:
     resolution: {integrity: sha512-6L+EeigHMQhdaIPNIFUKwfWJSwWFQ8gJbJ2DLOs5sDIegTwR9fRxvnM3uciHKjIZhFz+KAv2emhWMRvDmMcY8A==}
     peerDependencies:
       react: ^16.8.0 || ^17.0.0 || ^18.0.0 || ^19.0.0
+
+  uuid@14.0.3:
+    resolution: {integrity: sha512-Sc5u1VVln93y1Xnz4R+CunOZc7R9LUcTmhj7Rc7Eg3HVcf7rVn2FOoa812fe0W8p3jD7xeoGSYbfqCGGH2B6xw==}
+    hasBin: true
 
   vite-plugin-svgr@5.2.0:
     resolution: {integrity: sha512-qj2eAKF8C6PZWemVTvQA0xgQIcP1hHU6Buh7fl6BhvayWwnuxE+z417miKxeDvRWbDrupQ1oK99hfxElopJ3sQ==}
@@ -2444,6 +2484,15 @@ snapshots:
 
   '@tanstack/virtual-file-routes@1.162.0': {}
 
+  '@trpc/client@11.36.8(@trpc/server@11.36.8(typescript@6.0.3))(typescript@6.0.3)':
+    dependencies:
+      '@trpc/server': 11.36.8(typescript@6.0.3)
+      typescript: 6.0.3
+
+  '@trpc/server@11.36.8(typescript@6.0.3)':
+    dependencies:
+      typescript: 6.0.3
+
   '@types/estree@1.0.11': {}
 
   '@types/node@24.19.4':
@@ -2883,6 +2932,8 @@ snapshots:
   use-sync-external-store@1.7.0(react@19.3.1):
     dependencies:
       react: 19.3.1
+
+  uuid@14.0.3: {}
 
   vite-plugin-svgr@5.2.0(typescript@6.0.3)(vite@8.4.2(@types/node@24.19.4)(jiti@2.7.0)):
     dependencies:

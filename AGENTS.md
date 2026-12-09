@@ -2,7 +2,7 @@
 
 ## Stack
 
-- TanStack Start with React, strict TypeScript, Tailwind CSS 4 (`@tailwindcss/vite`), `class-variance-authority`, `oxlint`, `oxfmt`, and `pnpm`. Nitro targets Node.js for production.
+- TanStack Start with React, tRPC, strict TypeScript, Tailwind CSS 4 (`@tailwindcss/vite`), `class-variance-authority`, `oxlint`, `oxfmt`, and `pnpm`. Nitro targets Node.js for production.
 
 ## Structure and conventions
 
@@ -10,7 +10,7 @@
 - `src/core/`: shared atomic React components. Control styling only through predefined props (do not expose `className` or `style` props); apply external layout styles to wrappers.
 - `src/blocks/`: reusable, product-specific sections and composed components shared across pages.
 - Colocate components with the feature or component family that owns them, regardless of directory. Give the owner a folder and put its private components in a `components/` subfolder. For example, a block can keep its private components under `src/blocks/<block>/components/`, and a compound `Select` can group its root, trigger, and option under `src/core/Select/`.
-- `src/data/`: shared data and backend integrations used by features. Expose server operations through typed `*.functions.ts` modules and isolate credentials and backend clients in `*.server.ts` modules.
+- `src/data/`: shared data and backend integrations used by features. Use typed tRPC procedures for HTTP RPC and `*.functions.ts` modules for TanStack Start server functions. Isolate credentials and backend clients in `*.server.ts` modules.
 - `src/routes/`: TanStack Router file-based entry points. Keep route metadata, search validation, loaders, and rendering entry points here. Vite generates `src/routeTree.gen.ts` during development and builds.
 - `src/features/`: page implementations, feature-specific data, and behavior. Place single-file features directly in this directory. Group multi-file features in their own folder and keep private components in its `components/` subfolder.
 - `src/routes/__root.tsx`: shared HTML document, default metadata, and Fontsource font imports. `src/blocks/Layout/Layout.tsx` provides the shared site frame.

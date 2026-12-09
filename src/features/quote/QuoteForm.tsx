@@ -2,13 +2,14 @@ import { Await } from "@tanstack/react-router";
 import SpiralIcon from "../../icons/spiral.svg?react";
 import { useRef, useState } from "react";
 import { Controller, useForm } from "react-hook-form";
+import { v7 as uuidv7 } from "uuid";
 import { AddOnTile } from "../../core/AddOnTile";
 import { button } from "../../core/button.styles";
 import { dateKey, DatePicker } from "../../core/DatePicker";
 import { Checkbox, ChoiceGroup, FieldError, Input, Select, Textarea } from "../../core/FormFields";
 import { text } from "../../theme/text";
 import { formatRate, services } from "../../data/services.constants";
-import { submitQuote } from "../../data/quote.functions";
+import { trpc } from "../../data/trpc";
 import { Estimate } from "./components/Estimate";
 import { QuoteSection } from "./components/QuoteSection";
 import QuoteSuccess from "./components/QuoteSuccess";
@@ -166,9 +167,12 @@ export default function QuoteForm({
               try {
                 const body = JSON.stringify(details);
                 if (attempt.current?.body !== body) {
-                  attempt.current = { body, id: crypto.randomUUID() };
+                  attempt.current = { body, id: uuidv7() };
                 }
-                const { id } = await submitQuote({ data: { ...details, id: attempt.current.id } });
+                const { id } = await trpc.quote.submit.mutate({
+                  ...details,
+                  id: attempt.current.id,
+                });
                 if (id === attempt.current.id) return;
               } catch {
                 // Keep the same ID when retrying the same details.

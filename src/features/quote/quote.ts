@@ -1,4 +1,4 @@
-import type { QuoteSubmission } from "../../data/quote.functions";
+import type { QuoteSubmission } from "../../data/quote.schema";
 import { addOns, services, type Rate, type Service } from "../../data/services.constants";
 
 export type QuoteValues = Omit<QuoteSubmission, "id"> & {

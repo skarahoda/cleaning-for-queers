@@ -1,4 +1,4 @@
-import type { ServiceId } from "../../supabase/functions/_shared/quote-schema";
+import type { ServiceId } from "./quote.schema";
 
 export type { ServiceId };
 

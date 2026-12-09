@@ -23,15 +23,15 @@ The app service installs from the frozen lockfile at startup. After pulling depe
 
 ## Local quote submissions
 
-Start the Dockerized Supabase stack from the repository root. The Compose tooling service runs a pinned Supabase CLI and uses Docker to start Postgres, Studio, and the Edge Function runtime.
+Start the Dockerized Supabase stack from the repository root. The Compose tooling service runs a pinned Supabase CLI and uses Docker to start Postgres, the Supabase API, and Studio.
 
 ```sh
-docker compose run --rm --build supabase start -x realtime,storage-api,imgproxy,mailpit,logflare,vector,supavisor
+docker compose run --rm --build supabase start -x realtime,storage-api,imgproxy,mailpit,logflare,vector,supavisor,edge-runtime
 docker compose run --rm supabase migration up
 docker compose run --rm supabase status
 ```
 
-Copy `.env.example` to `.env.development.local` and set `PUBLIC_SUPABASE_PUBLISHABLE_KEY` to the local publishable key from `supabase status`. The app container reaches the local API at `http://host.docker.internal:54321`. Update the URL if your existing env file uses `127.0.0.1`. Run `docker compose up -d app` after changing the file so Compose applies the updated runtime environment. Visit `http://localhost:4321/quote` to send a test request and inspect `quote_requests` in Studio at `http://localhost:54323`.
+Copy `.env.example` to `.env.development.local` and set `SUPABASE_SECRET_KEY` to the local secret key from `supabase status`. A legacy `service_role` key also works in this variable. The app container reaches the API at `http://host.docker.internal:54321`. Run `docker compose up -d app` after changing the file so Compose applies the updated runtime environment. Visit `http://localhost:4321/quote` to send a test request and inspect `quote_requests` in Studio at `http://localhost:54323`.
 
 Run `migration up` again after pulling new migrations. Stop the stack with the following command.
 
@@ -75,7 +75,7 @@ Commit both `package.json` and `pnpm-lock.yaml`. Named volumes persist after `do
 - `src/core/` contains reusable React components.
 - `src/routes/` contains TanStack Router file-based routes, including the shared document shell in `__root.tsx`.
 - `src/features/` contains page implementations.
-- `src/data/` contains shared data, typed server functions, and server-only integrations.
+- `src/data/` contains shared data, the quote tRPC procedure, typed server functions, and server-only integrations.
 - `src/theme/global.css` is the Tailwind entry point.
 - `public/` contains static assets.
 
@@ -92,4 +92,4 @@ docker run --rm -p 4321:4321 --env-file .env.production cleaning-for-queers
 
 For a Node.js host that accepts a build artifact, package the entire `.output/` directory and start it with `pnpm start` or `node .output/server/index.mjs`. Set `HOST` and `PORT` as needed. Forward streaming responses without buffering if a reverse proxy sits in front of the server.
 
-For live quote submissions, apply the migrations to the hosted Supabase project and deploy the `submit-quote` Edge Function using the repository's Supabase configuration. Set `PUBLIC_SUPABASE_URL` and `PUBLIC_SUPABASE_PUBLISHABLE_KEY` to the hosted project's values in the app server's runtime environment. The Edge Function uses the secret key provided by Supabase.
+For live quote submissions, apply the migrations to the hosted Supabase project and set `SUPABASE_URL` and `SUPABASE_SECRET_KEY` in the app server's runtime environment. The Node.js server handles quote submissions with the `quote.submit` tRPC mutation. After verifying submissions on the new deployment, remove the old `submit-quote` Edge Function from the hosted project.

@@ -17,7 +17,7 @@ const quoteService = z.enum([
 export type ServiceId = z.infer<typeof quoteService>;
 
 export const quoteSchema = z.strictObject({
-  id: z.uuidv4(),
+  id: z.uuidv7(),
   service: quoteService,
   frequency: z.enum(["once", "weekly", "biweekly", "monthly"]),
   home: z.enum(["apartment", "house", "townhouse", "other"]),
