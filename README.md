@@ -23,17 +23,18 @@ The app service installs from the frozen lockfile at startup. After pulling depe
 
 ## Local quote submissions
 
-Start the Dockerized Supabase stack from the repository root. The Compose tooling service runs a pinned Supabase CLI and uses Docker to start Postgres, the Supabase API, and Studio.
+From the repository root, start local Supabase with the quote API and Studio.
 
 ```sh
-docker compose run --rm --build supabase start -x realtime,storage-api,imgproxy,mailpit,logflare,vector,supavisor,edge-runtime
+docker compose run --rm --build supabase start \
+  --exclude gotrue,realtime,storage-api,imgproxy,mailpit,logflare,vector,supavisor,edge-runtime
 docker compose run --rm supabase migration up
 docker compose run --rm supabase status
 ```
 
-Copy `.env.example` to `.env.development.local` and set `SUPABASE_SECRET_KEY` to the local secret key from `supabase status`. A legacy `service_role` key also works in this variable. The app container reaches the API at `http://host.docker.internal:54321`. Run `docker compose up -d app` after changing the file so Compose applies the updated runtime environment. Visit `http://localhost:4321/quote` to send a test request and inspect `quote_requests` in Studio at `http://localhost:54323`.
+Copy `.env.example` to `.env.development.local` and set `SUPABASE_SECRET_KEY` to the local secret key from `supabase status`. Run `docker compose up -d app` to apply the environment change. Submit a test request at http://localhost:4321/quote and inspect the `quote_requests` table in Studio at http://localhost:54323.
 
-Run `migration up` again after pulling new migrations. Stop the stack with the following command.
+Run `migration up` again after pulling new migrations. To restart with different startup options, stop the stack first. Stopping preserves local database data.
 
 ```sh
 docker compose run --rm supabase stop
@@ -68,7 +69,7 @@ docker compose exec app pnpm add <package>
 docker compose exec app pnpm add -D <package>
 ```
 
-Commit both `package.json` and `pnpm-lock.yaml`. Named volumes persist after `docker compose down`; `docker compose down --volumes` resets dependencies and generated output when an intentional clean reset is needed.
+Commit both `package.json` and `pnpm-lock.yaml`. Named volumes persist after `docker compose down`. Use `docker compose down --volumes` to reset the Compose-managed dependency and CLI caches.
 
 ## Structure
 
@@ -92,4 +93,4 @@ docker run --rm -p 4321:4321 --env-file .env.production cleaning-for-queers
 
 For a Node.js host that accepts a build artifact, package the entire `.output/` directory and start it with `pnpm start` or `node .output/server/index.mjs`. Set `HOST` and `PORT` as needed. Forward streaming responses without buffering if a reverse proxy sits in front of the server.
 
-For live quote submissions, apply the migrations to the hosted Supabase project and set `SUPABASE_URL` and `SUPABASE_SECRET_KEY` in the app server's runtime environment. The Node.js server handles quote submissions with the `quote.submit` tRPC mutation. After verifying submissions on the new deployment, remove the old `submit-quote` Edge Function from the hosted project.
+For live quote submissions, apply the migrations to the hosted Supabase project and set `SUPABASE_URL` and `SUPABASE_SECRET_KEY` in the app server's runtime environment. The Node.js server handles quote submissions with the `quote.submit` tRPC mutation.
