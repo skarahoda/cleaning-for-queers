@@ -1,3 +1,7 @@
+import type { ServiceId } from "../../supabase/functions/_shared/quote-schema";
+
+export type { ServiceId };
+
 export type Rate = { amount: number; kind?: "starting" | "hour" | "load" | "surcharge" | "reset" };
 
 export function formatRate({ amount, kind }: Rate) {
@@ -27,7 +31,7 @@ export const addOns = [
 ] as const satisfies readonly (Rate & { id: string; name: string })[];
 
 export type Service = {
-  id: string;
+  id: ServiceId;
   jump: string;
   title: string;
   description: string;

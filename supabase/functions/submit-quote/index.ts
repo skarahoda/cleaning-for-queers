@@ -1,45 +1,11 @@
 import { createClient } from "npm:@supabase/supabase-js@2.120.0";
 import { corsHeaders } from "npm:@supabase/supabase-js@2.120.0/cors";
-import { z } from "npm:zod@4.1.12";
+import { quoteSchema } from "../_shared/quote-schema.ts";
 
 const responseHeaders = {
   ...corsHeaders,
   "Access-Control-Allow-Methods": "POST, OPTIONS",
 };
-
-const optionalText = z
-  .string()
-  .trim()
-  .max(4000)
-  .transform((value) => value || null);
-
-const quoteSchema = z.strictObject({
-  id: z.uuidv4(),
-  service: z.enum(["first-time", "recurring", "move-in-out", "kitchen-bath", "organizing"]),
-  frequency: z.enum(["once", "weekly", "biweekly", "monthly"]),
-  home: z.enum(["apartment", "house", "townhouse", "other"]),
-  bedrooms: z.enum(["0", "1", "2", "3", "4"]),
-  bathrooms: z.enum(["1", "2", "3", "4"]),
-  condition: z.enum(["tidy", "lived-in", "heavy"]),
-  pets: z.enum(["none", "cat", "dog", "other"]),
-  addOns: z.array(z.enum(["oven", "fridge", "windows", "laundry", "organizing"])).max(5),
-  products: z.enum(["bring", "use"]),
-  allergies: optionalText,
-  access: optionalText,
-  dates: z.array(z.iso.date()).min(1),
-  time: z.enum(["morning", "afternoon", "flexible"]),
-  name: z.string().trim().min(1).max(4000),
-  email: z
-    .string()
-    .trim()
-    .max(254)
-    .pipe(z.email({ pattern: z.regexes.html5Email })),
-  pronouns: optionalText,
-  phone: optionalText,
-  address: optionalText,
-  unit: optionalText,
-  notes: optionalText,
-});
 
 const torontoDate = new Intl.DateTimeFormat("en-CA", {
   timeZone: "America/Toronto",

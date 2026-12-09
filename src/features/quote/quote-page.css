@@ -1,0 +1,9 @@
+@media (width < 40rem) {
+  body:has([data-quote-page] [data-quote-success]) > :is(header, footer) {
+    display: none;
+  }
+
+  [data-quote-page]:has([data-quote-success]) {
+    background-color: var(--color-forest);
+  }
+}

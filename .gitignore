@@ -1,7 +1,9 @@
 # build output
 dist/
-# generated types
 .astro/
+.output/
+.nitro/
+.tanstack/
 
 # dependencies
 node_modules/

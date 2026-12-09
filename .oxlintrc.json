@@ -1,6 +1,13 @@
 {
   "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "ignorePatterns": ["dist/**"],
+  "ignorePatterns": [
+    "dist/**",
+    ".astro/**",
+    ".output/**",
+    ".nitro/**",
+    ".tanstack/**",
+    "src/routeTree.gen.ts"
+  ],
   "jsPlugins": ["./oxlint-plugin.mjs"],
   "options": {
     "typeAware": true

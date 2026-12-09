@@ -1,6 +1,6 @@
 import SpiralIcon from "../../../icons/spiral.svg?react";
-import { useEffect, useRef, useState, type RefObject } from "react";
-import { button } from "../../../core/button";
+import { useEffect, useRef, useState } from "react";
+import { button } from "../../../core/button.styles";
 import { text } from "../../../theme/text";
 import { formatRate } from "../../../data/services.constants";
 import type { getEstimate, QuoteValues } from "../quote";
@@ -106,15 +106,15 @@ function EstimateDetails({
 export function Estimate({
   submitButton,
   ...summary
-}: SummaryProps & { submitButton: RefObject<HTMLButtonElement | null> }) {
+}: SummaryProps & { submitButton: HTMLButtonElement | null }) {
   const { estimate } = summary;
   const [submitVisible, setSubmitVisible] = useState(false);
   const sheet = useRef<HTMLDialogElement>(null);
 
   useEffect(() => {
-    if (!submitButton.current) return;
+    if (!submitButton) return;
     const observer = new IntersectionObserver(([entry]) => setSubmitVisible(entry.isIntersecting));
-    observer.observe(submitButton.current);
+    observer.observe(submitButton);
     return () => observer.disconnect();
   }, [submitButton]);
 
@@ -129,8 +129,8 @@ export function Estimate({
 
   const jumpToSubmit = () => {
     sheet.current?.close();
-    submitButton.current?.focus({ preventScroll: true });
-    submitButton.current?.scrollIntoView({ block: "center" });
+    submitButton?.focus({ preventScroll: true });
+    submitButton?.scrollIntoView({ block: "center" });
   };
 
   return (

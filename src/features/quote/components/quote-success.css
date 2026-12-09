@@ -1,0 +1,11 @@
+@media (prefers-reduced-motion: no-preference) {
+  .quote-success-spiral {
+    animation: sway 3s ease-in-out infinite alternate;
+  }
+}
+
+@keyframes sway {
+  to {
+    transform: rotate(45deg);
+  }
+}

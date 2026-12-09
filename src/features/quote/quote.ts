@@ -1,6 +1,12 @@
+import type { QuoteSubmission } from "../../data/quote.functions";
 import { addOns, services, type Rate, type Service } from "../../data/services.constants";
 
-export const defaults = {
+export type QuoteValues = Omit<QuoteSubmission, "id"> & {
+  equipment: boolean;
+  photos: FileList | null;
+};
+
+export const defaults: QuoteValues = {
   service: "first-time",
   frequency: "once",
   home: "apartment",
@@ -8,12 +14,12 @@ export const defaults = {
   bathrooms: "1",
   condition: "lived-in",
   pets: "none",
-  addOns: [] as string[],
+  addOns: [],
   equipment: false,
   products: "bring",
   allergies: "",
   access: "",
-  dates: [] as string[],
+  dates: [],
   time: "morning",
   name: "",
   pronouns: "",
@@ -22,13 +28,12 @@ export const defaults = {
   address: "",
   unit: "",
   notes: "",
-  photos: null as FileList | null,
+  photos: null,
 };
-
-export type QuoteValues = typeof defaults;
 
 export const heavyCondition = addOns.find((addOn) => addOn.id === "heavy")!;
 export const firstTimeService = services.find((service) => service.id === "first-time")!;
+const selectableAddOns = addOns.filter((addOn) => addOn.id !== "heavy");
 
 function getFirstTimeRate(service: Service, bedrooms: number): Rate {
   if (bedrooms >= 3) return service.prices[2];
@@ -60,7 +65,7 @@ function getServiceRate(
       return getMoveInOutRate(service, bedrooms);
     case "kitchen-bath":
       return service.prices[heavy ? 1 : 0];
-    default:
+    case "organizing":
       return service.prices[0];
   }
 }
@@ -72,10 +77,8 @@ export function getEstimate(values: QuoteValues) {
   const heavy = values.condition === "heavy";
   const rate = getServiceRate(service, bedrooms, bathrooms, heavy);
 
-  const availableAddOns = addOns.filter(
-    (addOn) =>
-      addOn.id !== "heavy" &&
-      (service.id !== "move-in-out" || !["oven", "fridge", "windows"].includes(addOn.id)),
+  const availableAddOns = selectableAddOns.filter(
+    (addOn) => service.id !== "move-in-out" || !["oven", "fridge", "windows"].includes(addOn.id),
   );
   const selectedAddOns = availableAddOns.filter((addOn) => values.addOns.includes(addOn.id));
   const conditionSurcharge = service.id === "organizing" ? 0 : heavyCondition.amount;

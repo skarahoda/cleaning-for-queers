@@ -1,6 +1,6 @@
 # Cleaning for Queers
 
-Static Astro website using strict TypeScript, Tailwind CSS, pnpm, oxlint, and oxfmt. All development and checks run in Docker; only Docker with Compose is required on the host.
+TanStack Start website using React, strict TypeScript, Tailwind CSS, pnpm, oxlint, and oxfmt. All development and checks run in Docker. Only Docker with Compose is required on the host.
 
 ## Development
 
@@ -8,9 +8,9 @@ Static Astro website using strict TypeScript, Tailwind CSS, pnpm, oxlint, and ox
 docker compose up --build -d app
 ```
 
-Open http://localhost:4321. Source files are mounted into the container, so edits reload automatically. Set `DEV_PORT` to change the host port. Dependencies, Astro's generated files, and build output use named volumes to keep them separate from host installations.
+Open http://localhost:4321. Source files are mounted into the container, so edits reload automatically. Set `DEV_PORT` to change the host port. Dependencies use a named volume, and build output is written to the ignored `.output/` directory.
 
-Compose runs in the background; Astro stays in the foreground inside its container so Docker can manage its lifecycle.
+Compose runs in the background. Vite stays in the foreground inside its container so Docker can manage its lifecycle.
 
 ```sh
 docker compose logs -f app
@@ -31,7 +31,7 @@ docker compose run --rm supabase migration up
 docker compose run --rm supabase status
 ```
 
-Copy `.env.example` to `.env.development.local` and set `PUBLIC_SUPABASE_PUBLISHABLE_KEY` to the local publishable key from `supabase status`. The URL in the example points to the local API. Restart Astro with `docker compose restart app` after changing the file. Visit `http://localhost:4321/quote` to send a test request and inspect `quote_requests` in Studio at `http://localhost:54323`.
+Copy `.env.example` to `.env.development.local` and set `PUBLIC_SUPABASE_PUBLISHABLE_KEY` to the local publishable key from `supabase status`. The app container reaches the local API at `http://host.docker.internal:54321`. Update the URL if your existing env file uses `127.0.0.1`. Run `docker compose up -d app` after changing the file so Compose applies the updated runtime environment. Visit `http://localhost:4321/quote` to send a test request and inspect `quote_requests` in Studio at `http://localhost:54323`.
 
 Run `migration up` again after pulling new migrations. Stop the stack with the following command.
 
@@ -72,21 +72,24 @@ Commit both `package.json` and `pnpm-lock.yaml`. Named volumes persist after `do
 
 ## Structure
 
-- `src/core/`: reusable atomic Astro components, including `Logo.astro` and `Button.astro`.
-- `src/pages/`: file-based routes.
-- `src/layouts/Layout.astro`: shared HTML layout and metadata.
-- `src/theme/global.css`: Tailwind entry point.
-- `public/`: static assets.
+- `src/core/` contains reusable React components.
+- `src/routes/` contains TanStack Router file-based routes, including the shared document shell in `__root.tsx`.
+- `src/features/` contains page implementations.
+- `src/data/` contains shared data, typed server functions, and server-only integrations.
+- `src/theme/global.css` is the Tailwind entry point.
+- `public/` contains static assets.
 
-Tailwind uses its Vite plugin. TypeScript uses Astro's strict configuration. `pnpm check` validates Astro components alongside oxlint's supported source files; run both through the Docker commands above.
+Vite generates `src/routeTree.gen.ts` when starting dev or building. Include the regenerated tree with route changes so `pnpm check` can run from a fresh checkout.
 
 ## Production build
 
-Build the static site in Docker and copy the output for deployment to a static host:
+The production image runs the Nitro Node.js server on port 4321. It serves prerendered HTML for `/`, `/about`, and `/services`. `/quote` renders per request and streams its deferred data.
 
 ```sh
-docker compose exec app pnpm build
-docker compose cp app:/app/dist ./dist
+docker build --target production -t cleaning-for-queers .
+docker run --rm -p 4321:4321 --env-file .env.production cleaning-for-queers
 ```
 
-For live quote submissions, apply the migrations to the hosted project and deploy the `submit-quote` Edge Function using the repository's Supabase configuration. Set `PUBLIC_SUPABASE_URL` and `PUBLIC_SUPABASE_PUBLISHABLE_KEY` to the hosted project's values in the Astro build environment. The function uses the secret key provided by its runtime.
+For a Node.js host that accepts a build artifact, package the entire `.output/` directory and start it with `pnpm start` or `node .output/server/index.mjs`. Set `HOST` and `PORT` as needed. Forward streaming responses without buffering if a reverse proxy sits in front of the server.
+
+For live quote submissions, apply the migrations to the hosted Supabase project and deploy the `submit-quote` Edge Function using the repository's Supabase configuration. Set `PUBLIC_SUPABASE_URL` and `PUBLIC_SUPABASE_PUBLISHABLE_KEY` to the hosted project's values in the app server's runtime environment. The Edge Function uses the secret key provided by Supabase.

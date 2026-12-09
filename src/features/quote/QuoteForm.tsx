@@ -1,15 +1,17 @@
+import { Await } from "@tanstack/react-router";
 import SpiralIcon from "../../icons/spiral.svg?react";
-import { useRef, type ReactNode } from "react";
+import { useRef, useState } from "react";
 import { Controller, useForm } from "react-hook-form";
 import { AddOnTile } from "../../core/AddOnTile";
-import { button } from "../../core/button";
+import { button } from "../../core/button.styles";
 import { dateKey, DatePicker } from "../../core/DatePicker";
 import { Checkbox, ChoiceGroup, FieldError, Input, Select, Textarea } from "../../core/FormFields";
 import { text } from "../../theme/text";
 import { formatRate, services } from "../../data/services.constants";
-import { supabase } from "../../data/supabase";
+import { submitQuote } from "../../data/quote.functions";
 import { Estimate } from "./components/Estimate";
 import { QuoteSection } from "./components/QuoteSection";
+import QuoteSuccess from "./components/QuoteSuccess";
 import { defaults, getEstimate, tomorrowInToronto, type QuoteValues } from "./quote";
 
 const choices = (entries: [string, string][]) =>
@@ -66,9 +68,15 @@ function validatePhotos(files: FileList | null) {
   );
 }
 
-export default function QuoteForm({ children }: { children: ReactNode }) {
-  const requestedService = new URLSearchParams(window.location.search).get("service");
-  const defaultService = services.find(({ id }) => id === requestedService)?.id ?? defaults.service;
+export default function QuoteForm({
+  service: defaultService,
+  earliestDate,
+  availability,
+}: {
+  service: QuoteValues["service"];
+  earliestDate: string;
+  availability: Promise<boolean>;
+}) {
   const {
     control,
     register,
@@ -83,10 +91,11 @@ export default function QuoteForm({ children }: { children: ReactNode }) {
   const values = watch();
   const estimate = getEstimate(values);
   const { availableAddOns, service, conditionPriceDifference } = estimate;
-  const submitButton = useRef<HTMLButtonElement>(null);
+  // Keep submission disabled until React attaches the form handler.
+  const [submitButton, setSubmitButton] = useState<HTMLButtonElement | null>(null);
   const dateField = useRef<HTMLDivElement>(null);
   const attempt = useRef<{ body: string; id: string }>(null);
-  const tomorrow = tomorrowInToronto();
+  const tomorrow = new Date(earliestDate + "T00:00");
   const conditionOptions = choices([
     ["tidy", "Pretty tidy"],
     ["lived-in", "Lived-in"],
@@ -100,21 +109,32 @@ export default function QuoteForm({ children }: { children: ReactNode }) {
 
   if (isSubmitSuccessful) {
     return (
-      <div
-        tabIndex={-1}
-        data-quote-success
-        aria-label="Request sent"
-        onClick={(event) => {
-          if (
-            event.target instanceof Element &&
-            event.target.closest("[data-close-quote-success]")
-          ) {
+      <div tabIndex={-1} data-quote-success aria-label="Request sent">
+        <QuoteSuccess
+          onClose={() => {
             attempt.current = null;
             reset();
-          }
-        }}
-      >
-        {children}
+          }}
+        />
+      </div>
+    );
+  }
+
+  function submitControls(available?: boolean) {
+    return (
+      <div className="grid gap-3">
+        <button
+          type="submit"
+          ref={setSubmitButton}
+          disabled={!available || !submitButton || isSubmitting}
+          className={button() + " w-full whitespace-normal text-center"}
+        >
+          {isSubmitting ? "Sending…" : "Send my quote request"}
+        </button>
+        <p className="text-sm text-charcoal" role="status">
+          {errors.root?.submission?.message ??
+            (available === false ? "Online submission is currently unavailable." : "")}
+        </p>
       </div>
     );
   }
@@ -136,7 +156,7 @@ export default function QuoteForm({ children }: { children: ReactNode }) {
           noValidate
           onSubmit={handleSubmit(
             async ({ equipment, photos: _photos, ...details }) => {
-              if (!supabase || !equipment) {
+              if (!equipment || !(await availability)) {
                 setError("root.submission", {
                   message: "Online submission is currently unavailable.",
                 });
@@ -148,13 +168,8 @@ export default function QuoteForm({ children }: { children: ReactNode }) {
                 if (attempt.current?.body !== body) {
                   attempt.current = { body, id: crypto.randomUUID() };
                 }
-                const { data, error } = await supabase.functions.invoke<{ id: string }>(
-                  "submit-quote",
-                  {
-                    body: { ...details, id: attempt.current.id },
-                  },
-                );
-                if (!error && data?.id === attempt.current.id) return;
+                const { id } = await submitQuote({ data: { ...details, id: attempt.current.id } });
+                if (id === attempt.current.id) return;
               } catch {
                 // Keep the same ID when retrying the same details.
               }
@@ -341,20 +356,9 @@ export default function QuoteForm({ children }: { children: ReactNode }) {
                         dates.every((date) => date >= dateKey(tomorrowInToronto()))) ||
                       "Select at least one date starting tomorrow.",
                   }}
-                  render={({ field }) =>
-                    tomorrow ? (
-                      <DatePicker
-                        minDate={tomorrow}
-                        value={field.value}
-                        onChange={field.onChange}
-                      />
-                    ) : (
-                      <div
-                        aria-hidden="true"
-                        className="min-h-64 rounded-xl border border-line bg-[#fafbf8]"
-                      />
-                    )
-                  }
+                  render={({ field }) => (
+                    <DatePicker minDate={tomorrow} value={field.value} onChange={field.onChange} />
+                  )}
                 />
                 {errors.dates && <FieldError>{errors.dates.message}</FieldError>}
               </div>
@@ -477,20 +481,9 @@ export default function QuoteForm({ children }: { children: ReactNode }) {
               )}
             </div>
           </QuoteSection>
-          <div className="grid gap-3">
-            <button
-              type="submit"
-              ref={submitButton}
-              disabled={!supabase || !tomorrow || isSubmitting}
-              className={button() + " w-full whitespace-normal text-center"}
-            >
-              {isSubmitting ? "Sending…" : "Send my quote request"}
-            </button>
-            <p className="text-sm text-charcoal" role="status">
-              {errors.root?.submission?.message ??
-                (!supabase ? "Online submission is currently unavailable." : "")}
-            </p>
-          </div>
+          <Await promise={availability} fallback={submitControls()}>
+            {submitControls}
+          </Await>
         </form>
       </div>
       <Estimate
