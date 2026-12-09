@@ -14,9 +14,10 @@ type Props = {
 const { service, expanded = false } = Astro.props;
 const { id, title, description, prices, groups, intro, note } = service;
 const titleId = `${id}-title`;
+const quoteHref = `/quote?service=${encodeURIComponent(id)}`;
 ---
 
-<article id={id} aria-labelledby={titleId} class="group/card scroll-mt-24 overflow-hidden rounded-[20px] border border-line bg-white has-[details[open]]:border-[1.5px] has-[details[open]]:border-forest sm:scroll-mt-28 sm:rounded-3xl">
+<article id={id} aria-labelledby={titleId} class="group/card scroll-mt-24 overflow-hidden rounded-[20px] border-[1.5px] border-line bg-white has-[details[open]]:border-forest sm:scroll-mt-28 sm:rounded-3xl">
   <div class="grid gap-4 p-5 sm:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] sm:items-center sm:gap-[clamp(1rem,2.78vw,2.5rem)] sm:p-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,340px)_auto]">
     <div class="flex items-center gap-3 sm:items-start sm:gap-4">
       <Spiral aria-hidden="true" focusable="false" class="size-7 shrink-0 sm:size-9" />
@@ -34,7 +35,7 @@ const titleId = `${id}-title`;
       ))}
     </dl>
     <div class="hidden sm:col-span-2 sm:block lg:col-span-1">
-      <ButtonLink href="/quote" aria-label={`Get a quote for ${title}`}>Get a quote</ButtonLink>
+      <ButtonLink href={quoteHref} aria-label={`Get a quote for ${title}`}>Get a quote</ButtonLink>
     </div>
   </div>
 
@@ -66,10 +67,10 @@ const titleId = `${id}-title`;
   </details>
   <div class="grid px-5 pt-4 pb-5 group-has-[details[open]]/card:pt-0 sm:hidden">
     <div class="hidden group-has-[details[open]]/card:grid">
-      <ButtonLink href="/quote" aria-label={`Get a quote for ${title}`}>Get a quote</ButtonLink>
+      <ButtonLink href={quoteHref} aria-label={`Get a quote for ${title}`}>Get a quote</ButtonLink>
     </div>
     <div class="grid group-has-[details[open]]/card:hidden">
-      <ButtonLink href="/quote" variant="outline" aria-label={`Get a quote for ${title}`}>Get a quote</ButtonLink>
+      <ButtonLink href={quoteHref} variant="outline" aria-label={`Get a quote for ${title}`}>Get a quote</ButtonLink>
     </div>
   </div>
 </article>

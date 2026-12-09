@@ -54,7 +54,7 @@ const display = [text({ variant: 'display-l' }), 'max-sm:tracking-[-1px]'];
     </nav>
 
     <section aria-label="Cleaning services and prices" class:list={[gutter, 'grid gap-4 pt-5 pb-12 sm:gap-6 sm:py-24']}>
-      {services.map((service, index) => <ServiceCard service={service} expanded={index === 0} />)}
+      {services.map(service => <ServiceCard service={service} />)}
       <aside aria-label="Equipment and exclusions" class="grid gap-[18px] rounded-[20px] bg-sage p-5 text-sm leading-[1.5] text-charcoal sm:grid-cols-3 sm:gap-10 sm:px-8 sm:py-7">
         <div class="grid content-start gap-2">
           <h2 class:list={[label, 'flex flex-wrap items-center gap-2 text-forest']}>You provide <span class="rounded-full bg-forest px-2 py-0.5 text-mint">Required</span></h2>

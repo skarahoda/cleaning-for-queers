@@ -6,7 +6,7 @@ import QuoteSuccess from './components/QuoteSuccess.astro';
 
 <Layout title="Get a quote | Cleaning for Queers" description="Get an estimate for your Toronto home clean and choose your preferred dates.">
   <main data-quote-page class="grow bg-cream text-forest">
-    <QuoteForm client:load><QuoteSuccess /></QuoteForm>
+    <QuoteForm client:only="react"><QuoteSuccess /></QuoteForm>
   </main>
 </Layout>
 

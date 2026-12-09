@@ -1,5 +1,5 @@
 import SpiralIcon from "../../icons/spiral.svg?react";
-import { useEffect, useRef, type ReactNode } from "react";
+import { useRef, type ReactNode } from "react";
 import { Controller, useForm } from "react-hook-form";
 import { AddOnTile } from "../../core/AddOnTile";
 import { button } from "../../core/button";
@@ -67,6 +67,8 @@ function validatePhotos(files: FileList | null) {
 }
 
 export default function QuoteForm({ children }: { children: ReactNode }) {
+  const requestedService = new URLSearchParams(window.location.search).get("service");
+  const defaultService = services.find(({ id }) => id === requestedService)?.id ?? defaults.service;
   const {
     control,
     register,
@@ -77,13 +79,12 @@ export default function QuoteForm({ children }: { children: ReactNode }) {
     setError,
     reset,
     formState: { errors, isSubmitting, isSubmitSuccessful },
-  } = useForm<QuoteValues>({ defaultValues: defaults });
+  } = useForm<QuoteValues>({ defaultValues: { ...defaults, service: defaultService } });
   const values = watch();
   const estimate = getEstimate(values);
   const { availableAddOns, service, conditionPriceDifference } = estimate;
   const submitButton = useRef<HTMLButtonElement>(null);
   const dateField = useRef<HTMLDivElement>(null);
-  const confirmation = useRef<HTMLDivElement>(null);
   const attempt = useRef<{ body: string; id: string }>(null);
   const tomorrow = tomorrowInToronto();
   const conditionOptions = choices([
@@ -97,16 +98,9 @@ export default function QuoteForm({ children }: { children: ReactNode }) {
     ],
   ]);
 
-  useEffect(() => {
-    if (!isSubmitSuccessful) return;
-    confirmation.current?.focus({ preventScroll: true });
-    document.body.scrollTo(0, 0);
-  }, [isSubmitSuccessful]);
-
   if (isSubmitSuccessful) {
     return (
       <div
-        ref={confirmation}
         tabIndex={-1}
         data-quote-success
         aria-label="Request sent"
