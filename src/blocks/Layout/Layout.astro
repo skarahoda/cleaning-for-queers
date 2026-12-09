@@ -14,7 +14,7 @@ const { title, description = 'Cleaning for Queers' } = Astro.props;
 ---
 
 <!doctype html>
-<html lang="en" class="bg-forest">
+<html lang="en" class="overflow-hidden bg-cream">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -22,7 +22,7 @@ const { title, description = 'Cleaning for Queers' } = Astro.props;
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <title>{title}</title>
   </head>
-  <body class="flex min-h-dvh flex-col font-sans text-stone-900 antialiased">
+  <body class="flex h-dvh flex-col overflow-y-scroll font-sans text-stone-900 antialiased">
     <Header />
     <slot />
     <Footer />

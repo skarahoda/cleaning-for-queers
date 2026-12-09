@@ -100,7 +100,7 @@ export default function QuoteForm({ children }: { children: ReactNode }) {
   useEffect(() => {
     if (!isSubmitSuccessful) return;
     confirmation.current?.focus({ preventScroll: true });
-    window.scrollTo(0, 0);
+    document.body.scrollTo(0, 0);
   }, [isSubmitSuccessful]);
 
   if (isSubmitSuccessful) {
