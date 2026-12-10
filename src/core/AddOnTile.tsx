@@ -1,3 +1,4 @@
+import { Button as AriakitButton } from "@ariakit/react";
 import CheckIcon from "../icons/check.svg?react";
 import PlusIcon from "../icons/plus.svg?react";
 
@@ -9,7 +10,7 @@ type Props = { name: string; price: string } & (
 export function AddOnTile({ name, price, disabled, selected = false, onClick }: Props) {
   const Icon = selected ? CheckIcon : PlusIcon;
   return (
-    <button
+    <AriakitButton
       type="button"
       disabled={disabled}
       aria-pressed={disabled ? undefined : selected}
@@ -28,6 +29,6 @@ export function AddOnTile({ name, price, disabled, selected = false, onClick }: 
       </span>
       <span className="text-sm font-extrabold">{name}</span>
       <span className="text-xs text-charcoal">{price}</span>
-    </button>
+    </AriakitButton>
   );
 }

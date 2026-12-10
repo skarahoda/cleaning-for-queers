@@ -1,12 +1,13 @@
 import { createLink } from "@tanstack/react-router";
 import type { ComponentPropsWithRef } from "react";
-import { button, type ButtonVariant } from "./button.styles";
+import Button from "./Button";
+import type { ButtonVariant } from "./button.styles";
 
 type Props = Omit<ComponentPropsWithRef<"a">, "className" | "style"> & {
   variant?: ButtonVariant;
 };
 
-function ButtonAnchor({
+export default createLink(function ButtonLink({
   variant = "primary",
   "aria-disabled": ariaDisabled,
   tabIndex,
@@ -15,13 +16,13 @@ function ButtonAnchor({
   const isDisabled = ariaDisabled === true || ariaDisabled === "true";
 
   return (
-    <a
-      {...attributes}
+    <Button
+      asChild
+      variant={variant}
       aria-disabled={isDisabled || undefined}
       tabIndex={isDisabled ? -1 : tabIndex}
-      className={button({ variant })}
-    />
+    >
+      <a {...attributes} />
+    </Button>
   );
-}
-
-export default createLink(ButtonAnchor);
+});

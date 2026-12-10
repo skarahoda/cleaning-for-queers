@@ -1,3 +1,5 @@
+import { Radio } from "@ariakit/react";
+
 export type ChoiceOption = { value: string; label: string };
 
 export function Choice({
@@ -13,9 +15,8 @@ export function Choice({
 }) {
   return (
     <label className="cursor-pointer">
-      <input
+      <Radio
         className="peer sr-only"
-        type="radio"
         name={name}
         value={value}
         checked={checked}

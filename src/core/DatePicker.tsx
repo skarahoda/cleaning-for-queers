@@ -1,3 +1,4 @@
+import { Button as AriakitButton } from "@ariakit/react";
 import { useState } from "react";
 
 const fullDate = new Intl.DateTimeFormat("en-CA", { dateStyle: "full" });
@@ -40,7 +41,7 @@ export function DatePicker({
       className="rounded-xl border border-line bg-[#fafbf8] p-2.5 sm:p-3"
     >
       <div className="mb-1 flex items-center justify-between">
-        <button
+        <AriakitButton
           type="button"
           aria-label="Previous month"
           disabled={pastMonth}
@@ -48,18 +49,18 @@ export function DatePicker({
           className={navigation}
         >
           ‹
-        </button>
+        </AriakitButton>
         <p aria-live="polite" className="font-display text-lg font-bold">
           {monthLabel.format(month)}
         </p>
-        <button
+        <AriakitButton
           type="button"
           aria-label="Next month"
           onClick={() => moveMonth(1)}
           className={navigation}
         >
           ›
-        </button>
+        </AriakitButton>
       </div>
       <div className="grid grid-cols-7 justify-items-center gap-y-1 text-sm">
         {weekdays.map((day) => (
@@ -76,7 +77,7 @@ export function DatePicker({
           const key = dateKey(date);
           const selected = value.includes(key);
           return (
-            <button
+            <AriakitButton
               key={key}
               type="button"
               aria-label={fullDate.format(date)}
@@ -88,7 +89,7 @@ export function DatePicker({
               }
             >
               {day}
-            </button>
+            </AriakitButton>
           );
         })}
       </div>
