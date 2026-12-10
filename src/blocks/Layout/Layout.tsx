@@ -1,8 +1,7 @@
 import type { ReactNode } from "react";
-import Footer from "./components/Footer";
-import Header from "./components/Header";
+import { Footer, Header } from "./components";
 
-export default function Layout({ children }: { children: ReactNode }) {
+export function Layout({ children }: { children: ReactNode }) {
   return (
     <>
       <Header />

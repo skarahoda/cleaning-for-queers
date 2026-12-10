@@ -1,6 +1,5 @@
 import { Button as AriakitButton } from "@ariakit/react";
-import CheckIcon from "../icons/check.svg?react";
-import PlusIcon from "../icons/plus.svg?react";
+import { Check as CheckIcon, Plus as PlusIcon } from "#icons";
 
 type Props = { name: string; price: string } & (
   | { disabled: true; selected?: never; onClick?: never }

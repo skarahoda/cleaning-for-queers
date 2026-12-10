@@ -8,9 +8,12 @@ import {
   Pets,
   Products,
   PreferredTime,
-} from "../../data/quote.options";
-import type { QuoteSubmission } from "../../data/quote.schema";
-import { addOns, services, type Rate, type Service } from "../../data/services.constants";
+  type QuoteSubmission,
+  addOns,
+  services,
+  type Rate,
+  type Service,
+} from "#data";
 
 export type QuoteValues = Omit<QuoteSubmission, "id"> & {
   equipment: boolean;

@@ -3,6 +3,19 @@
   "version": "0.0.1",
   "private": true,
   "type": "module",
+  "imports": {
+    "#blocks": "./src/blocks/index.ts",
+    "#blocks/Layout": "./src/blocks/Layout/index.ts",
+    "#core": "./src/core/index.ts",
+    "#data": "./src/data/index.ts",
+    "#data/trpc.server": "./src/data/trpc.server.ts",
+    "#features": "./src/features/index.ts",
+    "#features/quote": "./src/features/quote/index.ts",
+    "#features/services": "./src/features/services/index.ts",
+    "#icons": "./src/icons/index.ts",
+    "#theme": "./src/theme/index.ts",
+    "#*": "./src/*"
+  },
   "scripts": {
     "dev": "vite dev",
     "build": "vite build",

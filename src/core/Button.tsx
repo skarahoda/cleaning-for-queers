@@ -9,7 +9,7 @@ type Props = Omit<ComponentPropsWithoutRef<"button">, "children" | "className" |
   commandfor?: string;
 } & ({ asChild: true; children: ReactElement } | { asChild?: false; children?: ReactNode });
 
-export default function Button({
+export function Button({
   variant = "primary",
   size,
   type = "button",

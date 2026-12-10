@@ -1,6 +1,6 @@
 import { cva, type VariantProps } from "class-variance-authority";
 import type { ComponentPropsWithoutRef } from "react";
-import Spiral from "../icons/spiral.svg?react";
+import { Spiral } from "#icons";
 
 const logo = cva("inline-flex w-fit items-center py-4", {
   variants: {
@@ -21,12 +21,7 @@ type Props = Omit<ComponentPropsWithoutRef<"span">, "className" | "style"> & {
   inset?: NonNullable<VariantProps<typeof logo>["inset"]>;
 };
 
-export default function Logo({
-  size = "full",
-  theme = "light",
-  inset = "standard",
-  ...attributes
-}: Props) {
+export function Logo({ size = "full", theme = "light", inset = "standard", ...attributes }: Props) {
   const markSize = size === "full" ? 44 : 34;
 
   return (

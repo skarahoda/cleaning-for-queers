@@ -9,30 +9,33 @@ import {
   Pets,
   Products,
   PreferredTime,
-} from "../../data/quote.options";
+  quoteSchema,
+  formatRate,
+  services,
+  trpc,
+} from "#data";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Await } from "@tanstack/react-router";
-import SpiralIcon from "../../icons/spiral.svg?react";
+import { Spiral as SpiralIcon } from "#icons";
 import { useRef, useState } from "react";
 import { Controller, useForm } from "react-hook-form";
 import { v7 as uuidv7 } from "uuid";
 import { z } from "zod";
-import { AddOnTile } from "../../core/AddOnTile";
-import { button } from "../../core/button.styles";
-import { dateKey, DatePicker } from "../../core/DatePicker";
-import { Checkbox } from "../../core/Checkbox";
-import { Choice } from "../../core/Choice";
-import { Field, FieldError } from "../../core/Field";
-import { Input } from "../../core/Input";
-import { Textarea } from "../../core/Textarea";
-import { Select } from "../../core/Select";
-import { text } from "../../theme/text";
-import { quoteSchema } from "../../data/quote.schema";
-import { formatRate, services } from "../../data/services.constants";
-import { trpc } from "../../data/trpc";
-import { Estimate } from "./components/Estimate";
-import { QuoteSection } from "./components/QuoteSection";
-import QuoteSuccess from "./components/QuoteSuccess";
+import {
+  AddOnTile,
+  button,
+  dateKey,
+  DatePicker,
+  Checkbox,
+  Choice,
+  Field,
+  FieldError,
+  Input,
+  Textarea,
+  Select,
+} from "#core";
+import { text } from "#theme";
+import { Estimate, QuoteSection, QuoteSuccess } from "./components";
 import {
   getFrequencyLabel,
   getHomeTypeLabel,
@@ -79,7 +82,7 @@ const quoteFormSchema = quoteSchema.omit({ id: true }).extend({
     .nullable(),
 });
 
-export default function QuoteForm({
+export function QuoteForm({
   service: defaultService,
   earliestDate,
   availability,

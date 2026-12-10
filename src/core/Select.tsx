@@ -1,6 +1,6 @@
 import { Select as SelectTrigger, SelectItem, SelectPopover, SelectProvider } from "@ariakit/react";
 import { useId, type AriaAttributes, type Ref } from "react";
-import ChevronDown from "../icons/chevron-down.svg?react";
+import { ChevronDown } from "#icons";
 import type { ChoiceOption } from "./Choice";
 
 type SelectProps = {

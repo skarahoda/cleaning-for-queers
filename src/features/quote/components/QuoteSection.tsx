@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { text } from "../../../theme/text";
+import { text } from "#theme";
 
 export function QuoteSection({
   number,

@@ -1,11 +1,9 @@
 import { Link } from "@tanstack/react-router";
-import Button from "../../../core/Button";
-import ButtonLink from "../../../core/ButtonLink";
-import Logo from "../../../core/Logo";
-import MenuIcon from "../../../icons/menu.svg?react";
-import MobileMenu from "./MobileMenu";
+import { Button, ButtonLink, Logo } from "#core";
+import { Menu as MenuIcon } from "#icons";
+import { MobileMenu } from "./MobileMenu";
 
-export default function Header() {
+export function Header() {
   return (
     <>
       <header className="sticky top-0 z-10 shrink-0 bg-cream sm:border-b sm:border-line">

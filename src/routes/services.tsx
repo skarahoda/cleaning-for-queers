@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { addOns, services } from "../data/services.constants";
-import ServicesPage from "../features/services/ServicesPage";
+import { addOns, services } from "#data";
+import { ServicesPage } from "#features/services";
 
 export const Route = createFileRoute("/services")({
   loader: () => ({ services, addOns }),

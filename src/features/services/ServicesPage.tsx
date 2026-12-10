@@ -1,15 +1,10 @@
 import { cx } from "class-variance-authority";
-import { AddOnTile } from "../../core/AddOnTile";
-import PageIntro from "../../blocks/PageIntro";
-import QuoteBand from "../../blocks/QuoteBand";
-import ServiceCard from "./components/ServiceCard";
-import {
-  formatRate,
-  type addOns as catalogAddOns,
-  type Service,
-} from "../../data/services.constants";
-import Plus from "../../icons/plus.svg?react";
-import { text } from "../../theme/text";
+import { AddOnTile } from "#core";
+import { PageIntro, QuoteBand } from "#blocks";
+import { ServiceCard } from "./components";
+import { formatRate, type addOns as catalogAddOns, type Service } from "#data";
+import { Plus } from "#icons";
+import { text } from "#theme";
 
 const questions = [
   {
@@ -38,7 +33,7 @@ const label = text({ variant: "label-caps" });
 const heading = text({ variant: "heading-s" });
 const display = [text({ variant: "display-l" }), "max-sm:tracking-[-1px]"];
 
-export default function ServicesPage({
+export function ServicesPage({
   services,
   addOns,
 }: {

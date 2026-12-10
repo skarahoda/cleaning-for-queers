@@ -2,8 +2,8 @@ import "@fontsource-variable/bricolage-grotesque";
 import "@fontsource-variable/nunito-sans";
 import { createRootRoute, HeadContent, Scripts } from "@tanstack/react-router";
 import type { ReactNode } from "react";
-import Layout from "../blocks/Layout/Layout";
-import "../theme/global.css";
+import { Layout } from "#blocks/Layout";
+import "#theme/global.css";
 
 export const Route = createRootRoute({
   ssr: true,

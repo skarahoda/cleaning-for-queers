@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router";
-import Logo from "../../../core/Logo";
-import { text } from "../../../theme/text";
+import { Logo } from "#core";
+import { text } from "#theme";
 import { facebookUrl, instagramUrl } from "./social-links";
 
 const exploreLinks = [
@@ -11,7 +11,7 @@ const exploreLinks = [
 const email = "hello@cleaningforqueers.ca";
 const linkStyle = "hover:underline focus-visible:underline";
 
-export default function Footer() {
+export function Footer() {
   return (
     <footer className="mt-auto flex flex-col gap-8 bg-forest px-5 pt-12 pb-8 text-mint sm:gap-12 sm:px-[clamp(1.25rem,4.45vw,4rem)] sm:pt-18 sm:pb-10">
       <div className="flex flex-col items-start justify-between gap-7 sm:flex-row sm:flex-wrap">

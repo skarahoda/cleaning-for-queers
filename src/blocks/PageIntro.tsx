@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
-import Spiral from "../icons/spiral.svg?react";
-import { text } from "../theme/text";
+import { Spiral } from "#icons";
+import { text } from "#theme";
 
 type Props = {
   label: string;
@@ -8,7 +8,7 @@ type Props = {
   description: ReactNode;
 };
 
-export default function PageIntro({ label, children, description }: Props) {
+export function PageIntro({ label, children, description }: Props) {
   return (
     <section className="relative isolate grid gap-4 overflow-hidden bg-sage px-5 py-10 sm:gap-5 sm:px-[clamp(1.25rem,4.45vw,4rem)] sm:pt-24 sm:pb-20">
       <Spiral

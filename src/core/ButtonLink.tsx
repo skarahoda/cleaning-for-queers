@@ -1,13 +1,13 @@
 import { createLink } from "@tanstack/react-router";
 import type { ComponentPropsWithRef } from "react";
-import Button from "./Button";
+import { Button } from "./Button";
 import type { ButtonVariant } from "./button.styles";
 
 type Props = Omit<ComponentPropsWithRef<"a">, "className" | "style"> & {
   variant?: ButtonVariant;
 };
 
-export default createLink(function ButtonLink({
+export const ButtonLink = createLink(function ButtonLinkBase({
   variant = "primary",
   "aria-disabled": ariaDisabled,
   tabIndex,

@@ -1,12 +1,8 @@
 import { Link } from "@tanstack/react-router";
 import { useRef, type MouseEvent } from "react";
-import Button from "../../../core/Button";
-import ButtonLink from "../../../core/ButtonLink";
-import Logo from "../../../core/Logo";
-import DotIcon from "../../../icons/dot.svg?react";
-import Spiral from "../../../icons/spiral.svg?react";
-import XIcon from "../../../icons/x.svg?react";
-import { text } from "../../../theme/text";
+import { Button, ButtonLink, Logo } from "#core";
+import { Dot as DotIcon, Spiral, X as XIcon } from "#icons";
+import { text } from "#theme";
 import { facebookUrl, instagramUrl } from "./social-links";
 
 const links = [
@@ -16,7 +12,7 @@ const links = [
   { to: "/quote", label: "Get a quote" },
 ] as const;
 
-export default function MobileMenu() {
+export function MobileMenu() {
   const dialog = useRef<HTMLDialogElement>(null);
 
   function closeMenu(event: MouseEvent<HTMLAnchorElement>) {

@@ -8,12 +8,20 @@
     ".tanstack/**",
     "src/routeTree.gen.ts"
   ],
+  "plugins": ["unicorn", "typescript", "oxc", "import"],
   "jsPlugins": ["./oxlint-plugin.mjs"],
   "options": {
     "typeAware": true
   },
   "categories": { "correctness": "error" },
+  "overrides": [
+    {
+      "files": ["vite.config.ts", "oxlint-plugin.mjs"],
+      "rules": { "import/no-default-export": "off" }
+    }
+  ],
   "rules": {
+    "import/no-default-export": "error",
     "local/no-let": "error",
     "local/single-statement-switch-case": "error",
     "eslint/no-var": "error",

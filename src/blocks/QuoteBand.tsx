@@ -1,7 +1,7 @@
-import ButtonLink from "../core/ButtonLink";
-import { text } from "../theme/text";
+import { ButtonLink } from "#core";
+import { text } from "#theme";
 
-export default function QuoteBand() {
+export function QuoteBand() {
   return (
     <section className="grid gap-4 bg-forest px-5 py-12 text-mint sm:grid-cols-[1fr_auto] sm:items-center sm:px-[clamp(1.25rem,4.45vw,4rem)] sm:py-18">
       <div className="grid gap-3">

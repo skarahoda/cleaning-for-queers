@@ -1,9 +1,7 @@
 import { cx } from "class-variance-authority";
-import PageIntro from "../blocks/PageIntro";
-import QuoteBand from "../blocks/QuoteBand";
-import Check from "../icons/check.svg?react";
-import Spiral from "../icons/spiral.svg?react";
-import { text } from "../theme/text";
+import { PageIntro, QuoteBand } from "#blocks";
+import { Check, Spiral } from "#icons";
+import { text } from "#theme";
 
 const promises = [
   {
@@ -59,7 +57,7 @@ const sectionPadding = "px-5 py-12 sm:px-[clamp(1.25rem,4.45vw,4rem)] sm:py-28";
 const display = [text({ variant: "display-l" }), "max-sm:tracking-[-1px]"];
 const label = text({ variant: "label-caps" });
 
-export default function AboutPage() {
+export function AboutPage() {
   return (
     <main className="grow bg-cream text-forest">
       <PageIntro

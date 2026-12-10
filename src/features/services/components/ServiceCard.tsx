@@ -1,17 +1,15 @@
 import { cx } from "class-variance-authority";
-import ButtonLink from "../../../core/ButtonLink";
-import Check from "../../../icons/check.svg?react";
-import ChevronDown from "../../../icons/chevron-down.svg?react";
-import Spiral from "../../../icons/spiral.svg?react";
-import { text } from "../../../theme/text";
-import { formatRate, type Service } from "../../../data/services.constants";
+import { ButtonLink } from "#core";
+import { Check, ChevronDown, Spiral } from "#icons";
+import { text } from "#theme";
+import { formatRate, type Service } from "#data";
 
 type Props = {
   service: Service;
   expanded?: boolean;
 };
 
-export default function ServiceCard({ service, expanded = false }: Props) {
+export function ServiceCard({ service, expanded = false }: Props) {
   const { id, title, description, prices, groups, intro, note } = service;
   const titleId = `${id}-title`;
   const quoteSearch = { service: id };

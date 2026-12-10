@@ -1,13 +1,11 @@
 import { Link } from "@tanstack/react-router";
 import { cx } from "class-variance-authority";
-import ButtonLink from "../../../core/ButtonLink";
-import Logo from "../../../core/Logo";
-import Spiral from "../../../icons/spiral.svg?react";
-import CloseIcon from "../../../icons/x.svg?react";
-import { text } from "../../../theme/text";
+import { ButtonLink, Logo } from "#core";
+import { Spiral, X as CloseIcon } from "#icons";
+import { text } from "#theme";
 import "./quote-success.css";
 
-export default function QuoteSuccess({ onClose }: { onClose: () => void }) {
+export function QuoteSuccess({ onClose }: { onClose: () => void }) {
   return (
     <>
       <header className="flex h-18 items-center justify-between bg-forest pr-3 pl-5 text-mint sm:hidden">

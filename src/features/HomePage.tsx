@@ -1,7 +1,7 @@
 import { cx } from "class-variance-authority";
-import ButtonLink from "../core/ButtonLink";
-import Spiral from "../icons/spiral.svg?react";
-import { text } from "../theme/text";
+import { ButtonLink } from "#core";
+import { Spiral } from "#icons";
+import { text } from "#theme";
 
 const values = [
   "Pronouns always respected",
@@ -67,7 +67,7 @@ const body = text({ variant: "body-m" });
 const largeBody = text({ variant: "body-l" });
 const smallBody = "text-sm leading-[1.5]";
 
-export default function HomePage() {
+export function HomePage() {
   return (
     <main className="grow bg-cream text-forest">
       <section
