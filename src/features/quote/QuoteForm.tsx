@@ -58,7 +58,7 @@ const bathroomOptions = choices(BathroomCount, getBathroomCountLabel);
 const petOptions = choices(Pets, getPetsLabel);
 const productOptions = choices(Products, getProductsLabel);
 const timeOptions = choices(PreferredTime, getPreferredTimeLabel);
-const twoColumns = "grid gap-4 sm:grid-cols-2";
+const twoColumns = "grid items-start gap-4 sm:grid-cols-2";
 
 const quoteFormSchema = quoteSchema.omit({ id: true }).extend({
   email: quoteSchema.shape.email.refine(
