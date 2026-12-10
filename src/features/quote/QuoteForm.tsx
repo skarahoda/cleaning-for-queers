@@ -20,7 +20,12 @@ import { z } from "zod";
 import { AddOnTile } from "../../core/AddOnTile";
 import { button } from "../../core/button.styles";
 import { dateKey, DatePicker } from "../../core/DatePicker";
-import { Checkbox, ChoiceGroup, FieldError, Input, Select, Textarea } from "../../core/FormFields";
+import { Checkbox } from "../../core/Checkbox";
+import { Choice } from "../../core/Choice";
+import { Field, FieldError } from "../../core/Field";
+import { Input } from "../../core/Input";
+import { Textarea } from "../../core/Textarea";
+import { Select } from "../../core/Select";
 import { text } from "../../theme/text";
 import { quoteSchema } from "../../data/quote.schema";
 import { formatRate, services } from "../../data/services.constants";
@@ -85,7 +90,7 @@ export default function QuoteForm({
 }) {
   const {
     control,
-    register,
+    getFieldState,
     handleSubmit,
     watch,
     getValues,
@@ -194,34 +199,54 @@ export default function QuoteForm({
           )}
         >
           <QuoteSection number={1} title="Your clean" description="What kind of help do you need?">
-            <Controller
+            <Field
               control={control}
               name="service"
+              label="Kind of clean"
+              layout="group"
               render={({ field }) => (
-                <ChoiceGroup
-                  label="Kind of clean"
-                  name={field.name}
-                  options={serviceOptions}
-                  value={field.value}
-                  onChange={(next) => {
-                    field.onChange(next);
-                    if (next === ServiceId.moveInOut)
-                      setValue(
-                        "addOns",
-                        getValues("addOns").filter(
-                          (id) =>
-                            id !== AddOnId.oven && id !== AddOnId.fridge && id !== AddOnId.windows,
-                        ),
-                      );
-                  }}
-                />
+                <>
+                  {serviceOptions.map((option) => (
+                    <Choice
+                      key={option.value}
+                      {...option}
+                      name={field.name}
+                      checked={field.value === option.value}
+                      onChange={() => {
+                        field.onChange(option.value);
+                        if (option.value === ServiceId.moveInOut)
+                          setValue(
+                            "addOns",
+                            getValues("addOns").filter(
+                              (id) =>
+                                id !== AddOnId.oven &&
+                                id !== AddOnId.fridge &&
+                                id !== AddOnId.windows,
+                            ),
+                          );
+                      }}
+                    />
+                  ))}
+                </>
               )}
             />
-            <Controller
+            <Field
               control={control}
               name="frequency"
+              label="How often?"
+              layout="group"
               render={({ field }) => (
-                <ChoiceGroup label="How often?" options={frequencyOptions} {...field} />
+                <>
+                  {frequencyOptions.map((option) => (
+                    <Choice
+                      key={option.value}
+                      {...option}
+                      name={field.name}
+                      checked={field.value === option.value}
+                      onChange={() => field.onChange(option.value)}
+                    />
+                  ))}
+                </>
               )}
             />
             {service.id === ServiceId.firstTime && (
@@ -243,45 +268,62 @@ export default function QuoteForm({
           >
             <div className="grid grid-cols-2 gap-3 lg:grid-cols-3">
               <div className="col-span-2 lg:col-span-1">
-                <Controller
+                <Field
                   control={control}
                   name="home"
-                  render={({ field }) => (
-                    <Select label="Home type" options={homeOptions} {...field} />
-                  )}
+                  label="Home type"
+                  render={({ field }) => <Select options={homeOptions} {...field} />}
                 />
               </div>
-              <Controller
+              <Field
                 control={control}
                 name="bedrooms"
-                render={({ field }) => (
-                  <Select label="Bedrooms" options={bedroomOptions} {...field} />
-                )}
+                label="Bedrooms"
+                render={({ field }) => <Select options={bedroomOptions} {...field} />}
               />
-              <Controller
+              <Field
                 control={control}
                 name="bathrooms"
-                render={({ field }) => (
-                  <Select label="Bathrooms" options={bathroomOptions} {...field} />
-                )}
+                label="Bathrooms"
+                render={({ field }) => <Select options={bathroomOptions} {...field} />}
               />
             </div>
-            <Controller
+            <Field
               control={control}
               name="condition"
+              label="How does it look right now?"
+              layout="group"
               render={({ field }) => (
-                <ChoiceGroup
-                  label="How does it look right now?"
-                  options={conditionOptions}
-                  {...field}
-                />
+                <>
+                  {conditionOptions.map((option) => (
+                    <Choice
+                      key={option.value}
+                      {...option}
+                      name={field.name}
+                      checked={field.value === option.value}
+                      onChange={() => field.onChange(option.value)}
+                    />
+                  ))}
+                </>
               )}
             />
-            <Controller
+            <Field
               control={control}
               name="pets"
+              label="Any pets?"
+              layout="group"
               render={({ field }) => (
-                <ChoiceGroup label="Any pets?" options={petOptions} {...field} />
+                <>
+                  {petOptions.map((option) => (
+                    <Choice
+                      key={option.value}
+                      {...option}
+                      name={field.name}
+                      checked={field.value === option.value}
+                      onChange={() => field.onChange(option.value)}
+                    />
+                  ))}
+                </>
               )}
             />
           </QuoteSection>
@@ -325,30 +367,50 @@ export default function QuoteForm({
                 bring all the cleaning products, cloths and brushes.
               </p>
             </div>
-            <Checkbox
+            <Field
+              control={control}
+              name="equipment"
               label="I’ll have a working vacuum (emptied and charged) and a mop ready."
-              error={errors.equipment?.message}
-              {...register("equipment")}
+              layout="inline"
+              render={({ field }) => (
+                <Checkbox {...field} value={undefined} checked={field.value} />
+              )}
             />
-            <Controller
+            <Field
               control={control}
               name="products"
+              label="Cleaning products"
+              layout="group"
               render={({ field }) => (
-                <ChoiceGroup label="Cleaning products" options={productOptions} {...field} />
+                <>
+                  {productOptions.map((option) => (
+                    <Choice
+                      key={option.value}
+                      {...option}
+                      name={field.name}
+                      checked={field.value === option.value}
+                      onChange={() => field.onChange(option.value)}
+                    />
+                  ))}
+                </>
               )}
             />
             <div className={twoColumns}>
-              <Input
+              <Field
+                control={control}
+                name="allergies"
                 label="Allergies or scent sensitivities"
-                placeholder="e.g. fragrance-free please"
-                error={errors.allergies?.message}
-                {...register("allergies")}
+                render={({ field }) => (
+                  <Input placeholder="e.g. fragrance-free please" {...field} />
+                )}
               />
-              <Input
+              <Field
+                control={control}
+                name="access"
                 label="How do I get in?"
-                placeholder="Buzzer code, key, I’ll be home…"
-                error={errors.access?.message}
-                {...register("access")}
+                render={({ field }) => (
+                  <Input placeholder="Buzzer code, key, I’ll be home…" {...field} />
+                )}
               />
             </div>
           </QuoteSection>
@@ -362,18 +424,39 @@ export default function QuoteForm({
                 <Controller
                   control={control}
                   name="dates"
-                  render={({ field }) => (
-                    <DatePicker minDate={tomorrow} value={field.value} onChange={field.onChange} />
+                  render={({ field, fieldState }) => (
+                    <>
+                      {" "}
+                      <DatePicker
+                        minDate={tomorrow}
+                        value={field.value}
+                        onChange={field.onChange}
+                      />{" "}
+                      {fieldState.error?.message && (
+                        <FieldError>{fieldState.error.message}</FieldError>
+                      )}
+                    </>
                   )}
                 />
-                {errors.dates && <FieldError>{errors.dates.message}</FieldError>}
               </div>
               <div className="grid gap-5">
-                <Controller
+                <Field
                   control={control}
                   name="time"
+                  label="Preferred time"
+                  layout="group"
                   render={({ field }) => (
-                    <ChoiceGroup label="Preferred time" options={timeOptions} {...field} />
+                    <>
+                      {timeOptions.map((option) => (
+                        <Choice
+                          key={option.value}
+                          {...option}
+                          name={field.name}
+                          checked={field.value === option.value}
+                          onChange={() => field.onChange(option.value)}
+                        />
+                      ))}
+                    </>
                   )}
                 />
               </div>
@@ -390,7 +473,7 @@ export default function QuoteForm({
                       setValue(
                         "dates",
                         values.dates.filter((item) => item !== date),
-                        { shouldValidate: Boolean(errors.dates) },
+                        { shouldValidate: Boolean(getFieldState("dates").error) },
                       )
                     }
                   >
@@ -406,89 +489,110 @@ export default function QuoteForm({
             description="How to reach you with your quote."
           >
             <div className={twoColumns}>
-              <Input
+              <Field
+                control={control}
+                name="name"
                 label="Name"
-                autoComplete="name"
-                placeholder="First name is fine"
-                error={errors.name?.message}
-                required
-                {...register("name")}
+                render={({ field }) => (
+                  <Input autoComplete="name" placeholder="First name is fine" required {...field} />
+                )}
               />
-              <Input
+              <Field
+                control={control}
+                name="pronouns"
                 label="Pronouns"
-                placeholder="e.g. they/them"
-                error={errors.pronouns?.message}
-                {...register("pronouns")}
+                render={({ field }) => <Input placeholder="e.g. they/them" {...field} />}
               />
-              <Input
+              <Field
+                control={control}
+                name="email"
                 label="Email"
-                type="email"
-                autoComplete="email"
-                placeholder="you@email.com"
-                error={errors.email?.message}
-                required
-                {...register("email")}
+                render={({ field }) => (
+                  <Input
+                    type="email"
+                    autoComplete="email"
+                    placeholder="you@email.com"
+                    required
+                    {...field}
+                  />
+                )}
               />
-              <Input
+              <Field
+                control={control}
+                name="phone"
                 label="Phone"
-                type="tel"
-                autoComplete="tel"
-                placeholder="(416) 555-0123"
-                error={errors.phone?.message}
-                {...register("phone")}
+                render={({ field }) => (
+                  <Input type="tel" autoComplete="tel" placeholder="(416) 555-0123" {...field} />
+                )}
               />
-              <Input
+              <Field
+                control={control}
+                name="address"
                 label="Street address"
-                autoComplete="address-line1"
-                placeholder="123 Queen St W"
-                error={errors.address?.message}
-                {...register("address")}
+                render={({ field }) => (
+                  <Input autoComplete="address-line1" placeholder="123 Queen St W" {...field} />
+                )}
               />
-              <Input
+              <Field
+                control={control}
+                name="unit"
                 label="Unit / apt"
-                autoComplete="address-line2"
-                placeholder="Optional"
-                error={errors.unit?.message}
-                {...register("unit")}
+                render={({ field }) => (
+                  <Input autoComplete="address-line2" placeholder="Optional" {...field} />
+                )}
               />
             </div>
-            <Textarea
+            <Field
+              control={control}
+              name="notes"
               label="Anything else I should know?"
-              rows={3}
-              placeholder="Priorities, rooms to skip, or anything you’re anxious about."
-              error={errors.notes?.message}
-              {...register("notes")}
-            />
-            <div>
-              <label className="relative flex cursor-pointer flex-wrap items-center gap-3 rounded-xl border-[1.5px] border-dashed border-forest bg-cream p-4 focus-within:outline-2 focus-within:outline-offset-2 sm:p-5">
-                <SpiralIcon
-                  aria-hidden="true"
-                  focusable="false"
-                  className="size-6 shrink-0 text-charcoal sm:size-7"
+              render={({ field }) => (
+                <Textarea
+                  rows={3}
+                  placeholder="Priorities, rooms to skip, or anything you’re anxious about."
+                  {...field}
                 />
-                <span className="grid gap-1">
-                  <strong className="text-sm">Add photos (optional)</strong>
-                  <span className="text-xs text-charcoal">
-                    A few pics help me quote more accurately. JPG or PNG, up to 5.
-                  </span>
-                  {!!values.photos?.length && (
-                    <span className="text-xs font-bold">{values.photos.length} selected</span>
-                  )}
-                </span>
-                <input
-                  className="sr-only"
-                  type="file"
-                  accept="image/jpeg,image/png"
-                  multiple
-                  aria-invalid={Boolean(errors.photos)}
-                  aria-describedby={errors.photos ? "quote-photo-error" : undefined}
-                  {...register("photos")}
-                />
-              </label>
-              {errors.photos && (
-                <FieldError id="quote-photo-error">{errors.photos.message}</FieldError>
               )}
-            </div>
+            />
+            <Controller
+              control={control}
+              name="photos"
+              render={({ field, fieldState }) => (
+                <div>
+                  <label className="relative flex cursor-pointer flex-wrap items-center gap-3 rounded-xl border-[1.5px] border-dashed border-forest bg-cream p-4 focus-within:outline-2 focus-within:outline-offset-2 sm:p-5">
+                    <SpiralIcon
+                      aria-hidden="true"
+                      focusable="false"
+                      className="size-6 shrink-0 text-charcoal sm:size-7"
+                    />
+                    <span className="grid gap-1">
+                      <strong className="text-sm">Add photos (optional)</strong>
+                      <span className="text-xs text-charcoal">
+                        A few pics help me quote more accurately. JPG or PNG, up to 5.
+                      </span>
+                      {!!values.photos?.length && (
+                        <span className="text-xs font-bold">{values.photos.length} selected</span>
+                      )}
+                    </span>
+                    <input
+                      className="sr-only"
+                      type="file"
+                      accept="image/jpeg,image/png"
+                      multiple
+                      aria-invalid={Boolean(fieldState.error)}
+                      aria-describedby={fieldState.error ? "quote-photo-error" : undefined}
+                      name={field.name}
+                      ref={field.ref}
+                      onBlur={field.onBlur}
+                      onChange={(event) => field.onChange(event.currentTarget.files)}
+                    />
+                  </label>
+                  {fieldState.error && (
+                    <FieldError id="quote-photo-error">{fieldState.error.message}</FieldError>
+                  )}
+                </div>
+              )}
+            />
           </QuoteSection>
           <Await promise={availability} fallback={submitControls()}>
             {submitControls}
