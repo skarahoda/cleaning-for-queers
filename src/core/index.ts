@@ -2,6 +2,7 @@ export { AddOnTile } from "./AddOnTile";
 export { Button } from "./Button";
 export { ButtonLink } from "./ButtonLink";
 export { Checkbox } from "./Checkbox";
+export { Chip } from "./Chip";
 export { Choice } from "./Choice";
 export { dateKey, DatePicker } from "./DatePicker";
 export { Field, FieldError } from "./Field";

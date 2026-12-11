@@ -17,6 +17,7 @@ import {
   getProductsLabel,
   getPreferredTimeLabel,
   getConditionLabel,
+  quotePhotosSchema,
   quoteSchema,
   formatRate,
   services,
@@ -35,6 +36,7 @@ import {
   dateKey,
   DatePicker,
   Checkbox,
+  Chip,
   Choice,
   Field,
   FieldError,
@@ -45,6 +47,7 @@ import {
 import { text } from "#theme";
 import { tomorrowInToronto } from "#utils";
 import { Estimate } from "./Estimate";
+import { QuotePhotos } from "./QuotePhotos";
 import { QuoteSection } from "./QuoteSection";
 import { QuoteSuccess } from "./QuoteSuccess";
 import { defaults, getEstimate, type QuoteValues } from "./quote";
@@ -73,14 +76,7 @@ const quoteFormSchema = quoteSchema.omit({ id: true }).extend({
     (dates) => dates.every((date) => date >= dateKey(tomorrowInToronto())),
     "Select at least one date starting tomorrow.",
   ),
-  photos: z
-    .custom<FileList>((value) => typeof FileList !== "undefined" && value instanceof FileList)
-    .refine((files) => files.length <= 5, "Choose up to five photos.")
-    .refine(
-      (files) => Array.from(files).every((file) => ["image/jpeg", "image/png"].includes(file.type)),
-      "Choose JPG or PNG photos.",
-    )
-    .nullable(),
+  photos: quotePhotosSchema,
 });
 
 export function QuoteForm({
@@ -111,7 +107,7 @@ export function QuoteForm({
   // Keep submission disabled until React attaches the form handler.
   const [submitButton, setSubmitButton] = useState<HTMLButtonElement | null>(null);
   const dateField = useRef<HTMLDivElement>(null);
-  const attempt = useRef<{ body: string; id: string }>(null);
+  const attempt = useRef<{ body: string; id: string; photos: File[] }>(null);
   const tomorrow = new Date(earliestDate + "T00:00");
   const conditionOptions = choices(Condition, (condition) => {
     const label = getConditionLabel(condition);
@@ -162,7 +158,7 @@ export function QuoteForm({
           method="post"
           noValidate
           onSubmit={handleSubmit(
-            async ({ equipment: _equipment, photos: _photos, ...details }) => {
+            async ({ equipment: _equipment, photos, ...details }) => {
               if (!(await availability)) {
                 setError("root.submission", {
                   message: "Online submission is currently unavailable.",
@@ -172,15 +168,20 @@ export function QuoteForm({
 
               try {
                 const body = JSON.stringify(details);
-                if (attempt.current?.body !== body) {
-                  attempt.current = { body, id: uuidv7() };
-                }
-                const { id } = await submitQuote({
-                  data: { ...details, id: attempt.current.id },
-                });
-                if (id === attempt.current.id) return;
+                const previous = attempt.current;
+                const sameAttempt =
+                  previous?.body === body &&
+                  previous.photos.length === photos.length &&
+                  photos.every((photo, index) => photo === previous.photos[index]);
+                const id = sameAttempt ? previous.id : uuidv7();
+                attempt.current = { body, id, photos };
+                const data = new FormData();
+                data.set("details", JSON.stringify({ ...details, id }));
+                photos.forEach((photo) => data.append("photos", photo));
+                const { id: savedId } = await submitQuote({ data });
+                if (savedId === id) return;
               } catch {
-                // Keep the same ID when retrying the same details.
+                // Keep the same ID when retrying the same details and photos.
               }
               setError("root.submission", {
                 message: "We couldn’t send your quote request. Please try again.",
@@ -457,21 +458,17 @@ export function QuoteForm({
             {!!values.dates.length && (
               <div className="flex flex-wrap gap-2" aria-label="Selected dates">
                 {values.dates.map((date) => (
-                  <button
-                    type="button"
+                  <Chip
                     key={date}
-                    aria-label={"Remove " + date}
-                    className="min-h-9 cursor-pointer rounded-full bg-sage px-3 text-sm font-bold hover:bg-line"
-                    onClick={() =>
+                    label={date}
+                    onRemove={() =>
                       setValue(
                         "dates",
                         values.dates.filter((item) => item !== date),
                         { shouldValidate: Boolean(getFieldState("dates").error) },
                       )
                     }
-                  >
-                    {date} ×
-                  </button>
+                  />
                 ))}
               </div>
             )}
@@ -547,45 +544,7 @@ export function QuoteForm({
                 />
               )}
             />
-            <Controller
-              control={control}
-              name="photos"
-              render={({ field, fieldState }) => (
-                <div>
-                  <label className="relative flex cursor-pointer flex-wrap items-center gap-3 rounded-xl border-[1.5px] border-dashed border-forest bg-cream p-4 focus-within:outline-2 focus-within:outline-offset-2 sm:p-5">
-                    <SpiralIcon
-                      aria-hidden="true"
-                      focusable="false"
-                      className="size-6 shrink-0 text-charcoal sm:size-7"
-                    />
-                    <span className="grid gap-1">
-                      <strong className="text-sm">Add photos (optional)</strong>
-                      <span className="text-xs text-charcoal">
-                        A few pics help me quote more accurately. JPG or PNG, up to 5.
-                      </span>
-                      {!!values.photos?.length && (
-                        <span className="text-xs font-bold">{values.photos.length} selected</span>
-                      )}
-                    </span>
-                    <input
-                      className="sr-only"
-                      type="file"
-                      accept="image/jpeg,image/png"
-                      multiple
-                      aria-invalid={Boolean(fieldState.error)}
-                      aria-describedby={fieldState.error ? "quote-photo-error" : undefined}
-                      name={field.name}
-                      ref={field.ref}
-                      onBlur={field.onBlur}
-                      onChange={(event) => field.onChange(event.currentTarget.files)}
-                    />
-                  </label>
-                  {fieldState.error && (
-                    <FieldError id="quote-photo-error">{fieldState.error.message}</FieldError>
-                  )}
-                </div>
-              )}
-            />
+            <QuotePhotos control={control} disabled={isSubmitting} />
           </QuoteSection>
           <Await promise={availability} fallback={submitControls()}>
             {submitControls}

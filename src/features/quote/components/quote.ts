@@ -17,7 +17,7 @@ import {
 
 export type QuoteValues = Omit<QuoteSubmission, "id"> & {
   equipment: boolean;
-  photos: FileList | null;
+  photos: File[];
 };
 
 export const defaults: QuoteValues = {
@@ -42,7 +42,7 @@ export const defaults: QuoteValues = {
   address: "",
   unit: "",
   notes: "",
-  photos: null,
+  photos: [],
 };
 
 export const heavyCondition = addOns.find((addOn) => addOn.id === "heavy")!;

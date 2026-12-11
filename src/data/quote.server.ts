@@ -21,7 +21,7 @@ export function quoteSubmissionAvailable() {
   return Boolean(getSupabaseConfig());
 }
 
-export async function sendQuote(quote: SavedQuoteDetails) {
+export async function sendQuote(quote: SavedQuoteDetails, photos: File[]) {
   const addOns = new Set(quote.addOns);
   if (
     quote.service === ServiceId.moveInOut &&
@@ -97,7 +97,7 @@ export async function sendQuote(quote: SavedQuoteDetails) {
 
   if (data?.length) {
     const { sendQuoteEmails } = await import("./quote-email.server");
-    await sendQuoteEmails({ ...quote, dates: preferredDates });
+    await sendQuoteEmails({ ...quote, dates: preferredDates }, photos);
   }
   return { id: quote.id };
 }
