@@ -21,18 +21,20 @@ docker compose down
 
 The app service installs from the frozen lockfile at startup. After pulling dependency changes, restart it with `docker compose restart app`. Rebuild with `docker compose up --build -d app` after Dockerfile or tooling changes.
 
-## Local quote submissions
+## Local Supabase
 
-From the repository root, start local Supabase with the quote API and Studio.
+From the repository root, start local Supabase with Auth, the quote API, Storage, and Studio.
 
 ```sh
 docker compose run --rm --build supabase start \
-  --exclude gotrue,realtime,imgproxy,mailpit,logflare,vector,supavisor,edge-runtime
+  --exclude realtime,imgproxy,mailpit,logflare,vector,supavisor,edge-runtime
 docker compose run --rm supabase migration up
 docker compose run --rm supabase status
 ```
 
-Copy `.env.example` to `.env.development.local` and set `SUPABASE_SECRET_KEY` to the local secret key from `supabase status`. Run `docker compose up -d app` to apply the environment change. Submit a test request at http://localhost:4321/quote and inspect the `quote_requests` table in Studio at http://localhost:54323. Photos appear in the private `quote_requests` Storage bucket under the quote ID.
+Copy `.env.example` to `.env.development.local` and set `SUPABASE_PUBLISHABLE_KEY` and `SUPABASE_SECRET_KEY` to the local keys from `supabase status`. Run `docker compose up -d app` to apply the environment change. Submit a test request at http://localhost:4321/quote and inspect the `quote_requests` table in Studio at http://localhost:54323. Photos appear in the private `quote_requests` Storage bucket under the quote ID.
+
+To test sign-in, create a confirmed email/password user under Authentication → Users in Studio. Open http://localhost:4321/sign-in to sign in. The placeholder at http://localhost:4321/quote-requests redirects to the landing page without a session.
 
 Run `migration up` again after pulling new migrations. To restart with different startup options, stop the stack first. Stopping preserves local database data.
 
@@ -94,6 +96,8 @@ docker run --rm -p 4321:4321 --env-file .env.production cleaning-for-queers
 For a Node.js host that accepts a build artifact, package the entire `.output/` directory and start it with `pnpm start` or `node .output/server/index.mjs`. Set `HOST` and `PORT` as needed. Forward streaming responses without buffering if a reverse proxy sits in front of the server.
 
 For live quote submissions, apply the migrations to the hosted Supabase project before deploying the app. Set `SUPABASE_URL` and `SUPABASE_SECRET_KEY` in the app server's runtime environment. The Node.js server handles quote submissions and photo uploads with the `submitQuote` TanStack Start server function. If a photo upload fails, the quote stays saved and the server logs the failure.
+
+For staff sign-in, also set `SUPABASE_PUBLISHABLE_KEY` on the app server. In the hosted Supabase dashboard, turn off **Allow new users to sign up** in the Auth settings and create confirmed email/password users under **Authentication → Users**. Share the direct `/sign-in` URL with staff.
 
 To enable quote emails, set `RESEND_API_KEY`, `QUOTE_EMAIL_FROM`, and `QUOTE_EMAIL_TO` on the app server. `QUOTE_EMAIL_FROM` sends both emails. Use an address on a domain verified in Resend. `QUOTE_EMAIL_TO` receives new quote notifications and replies to customer confirmations. If a send fails, the quote stays saved and the server logs the failure.
 

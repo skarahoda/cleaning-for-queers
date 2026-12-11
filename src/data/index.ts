@@ -1,3 +1,4 @@
+export { requireSession, signIn, signOut } from "./auth.functions";
 export {
   AddOnId,
   BathroomCount,

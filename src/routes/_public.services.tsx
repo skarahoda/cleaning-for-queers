@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { addOns, services } from "#data";
 import { ServicesPage } from "#features";
 
-export const Route = createFileRoute("/services")({
+export const Route = createFileRoute("/_public/services")({
   loader: () => ({ services, addOns }),
   head: () => ({
     meta: [

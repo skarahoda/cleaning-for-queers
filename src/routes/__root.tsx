@@ -2,7 +2,6 @@ import "@fontsource-variable/bricolage-grotesque";
 import "@fontsource-variable/nunito-sans";
 import { createRootRoute, HeadContent, Scripts } from "@tanstack/react-router";
 import type { ReactNode } from "react";
-import { Layout } from "#blocks";
 import "#theme/global.css";
 
 export const Route = createRootRoute({
@@ -32,7 +31,7 @@ function RootDocument({ children }: { children: ReactNode }) {
         className="flex h-dvh flex-col overflow-y-scroll font-sans text-stone-900 antialiased"
         data-scroll-restoration-id="page"
       >
-        <Layout>{children}</Layout>
+        {children}
         <Scripts />
       </body>
     </html>

@@ -9,104 +9,200 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as IndexRouteImport } from './routes/index'
-import { Route as AboutRouteImport } from './routes/about'
-import { Route as QuoteRouteImport } from './routes/quote'
-import { Route as ServicesRouteImport } from './routes/services'
+import { Route as AuthenticatedRouteImport } from './routes/_authenticated'
+import { Route as PublicRouteImport } from './routes/_public'
+import { Route as SignInRouteImport } from './routes/sign-in'
+import { Route as AuthenticatedQuoteRequestsRouteImport } from './routes/_authenticated.quote-requests'
+import { Route as PublicIndexRouteImport } from './routes/_public.index'
+import { Route as PublicAboutRouteImport } from './routes/_public.about'
+import { Route as PublicQuoteRouteImport } from './routes/_public.quote'
+import { Route as PublicServicesRouteImport } from './routes/_public.services'
 
-const IndexRoute = IndexRouteImport.update({
+const AuthenticatedRoute = AuthenticatedRouteImport.update({
+  id: '/_authenticated',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PublicRoute = PublicRouteImport.update({
+  id: '/_public',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SignInRoute = SignInRouteImport.update({
+  id: '/sign-in',
+  path: '/sign-in',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthenticatedQuoteRequestsRoute =
+  AuthenticatedQuoteRequestsRouteImport.update({
+    id: '/quote-requests',
+    path: '/quote-requests',
+    getParentRoute: () => AuthenticatedRoute,
+  } as any)
+const PublicIndexRoute = PublicIndexRouteImport.update({
   id: '/',
   path: '/',
-  getParentRoute: () => rootRouteImport,
+  getParentRoute: () => PublicRoute,
 } as any)
-const AboutRoute = AboutRouteImport.update({
+const PublicAboutRoute = PublicAboutRouteImport.update({
   id: '/about',
   path: '/about',
-  getParentRoute: () => rootRouteImport,
+  getParentRoute: () => PublicRoute,
 } as any)
-const QuoteRoute = QuoteRouteImport.update({
+const PublicQuoteRoute = PublicQuoteRouteImport.update({
   id: '/quote',
   path: '/quote',
-  getParentRoute: () => rootRouteImport,
+  getParentRoute: () => PublicRoute,
 } as any)
-const ServicesRoute = ServicesRouteImport.update({
+const PublicServicesRoute = PublicServicesRouteImport.update({
   id: '/services',
   path: '/services',
-  getParentRoute: () => rootRouteImport,
+  getParentRoute: () => PublicRoute,
 } as any)
 
 export interface FileRoutesByFullPath {
-  '/': typeof IndexRoute
-  '/about': typeof AboutRoute
-  '/quote': typeof QuoteRoute
-  '/services': typeof ServicesRoute
+  '/': typeof PublicIndexRoute
+  '/sign-in': typeof SignInRoute
+  '/quote-requests': typeof AuthenticatedQuoteRequestsRoute
+  '/about': typeof PublicAboutRoute
+  '/quote': typeof PublicQuoteRoute
+  '/services': typeof PublicServicesRoute
 }
 export interface FileRoutesByTo {
-  '/': typeof IndexRoute
-  '/about': typeof AboutRoute
-  '/quote': typeof QuoteRoute
-  '/services': typeof ServicesRoute
+  '/': typeof PublicIndexRoute
+  '/sign-in': typeof SignInRoute
+  '/quote-requests': typeof AuthenticatedQuoteRequestsRoute
+  '/about': typeof PublicAboutRoute
+  '/quote': typeof PublicQuoteRoute
+  '/services': typeof PublicServicesRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
-  '/': typeof IndexRoute
-  '/about': typeof AboutRoute
-  '/quote': typeof QuoteRoute
-  '/services': typeof ServicesRoute
+  '/_authenticated': typeof AuthenticatedRouteWithChildren
+  '/_public': typeof PublicRouteWithChildren
+  '/sign-in': typeof SignInRoute
+  '/_authenticated/quote-requests': typeof AuthenticatedQuoteRequestsRoute
+  '/_public/about': typeof PublicAboutRoute
+  '/_public/quote': typeof PublicQuoteRoute
+  '/_public/services': typeof PublicServicesRoute
+  '/_public/': typeof PublicIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/about' | '/quote' | '/services'
+  fullPaths:
+    '/' | '/sign-in' | '/quote-requests' | '/about' | '/quote' | '/services'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/about' | '/quote' | '/services'
-  id: '__root__' | '/' | '/about' | '/quote' | '/services'
+  to: '/' | '/sign-in' | '/quote-requests' | '/about' | '/quote' | '/services'
+  id:
+    | '__root__'
+    | '/_authenticated'
+    | '/_public'
+    | '/sign-in'
+    | '/_authenticated/quote-requests'
+    | '/_public/about'
+    | '/_public/quote'
+    | '/_public/services'
+    | '/_public/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
-  IndexRoute: typeof IndexRoute
-  AboutRoute: typeof AboutRoute
-  QuoteRoute: typeof QuoteRoute
-  ServicesRoute: typeof ServicesRoute
+  AuthenticatedRoute: typeof AuthenticatedRouteWithChildren
+  PublicRoute: typeof PublicRouteWithChildren
+  SignInRoute: typeof SignInRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/': {
-      id: '/'
+    '/_authenticated': {
+      id: '/_authenticated'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof AuthenticatedRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_public': {
+      id: '/_public'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof PublicRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sign-in': {
+      id: '/sign-in'
+      path: '/sign-in'
+      fullPath: '/sign-in'
+      preLoaderRoute: typeof SignInRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_authenticated/quote-requests': {
+      id: '/_authenticated/quote-requests'
+      path: '/quote-requests'
+      fullPath: '/quote-requests'
+      preLoaderRoute: typeof AuthenticatedQuoteRequestsRouteImport
+      parentRoute: typeof AuthenticatedRoute
+    }
+    '/_public/': {
+      id: '/_public/'
       path: '/'
       fullPath: '/'
-      preLoaderRoute: typeof IndexRouteImport
-      parentRoute: typeof rootRouteImport
+      preLoaderRoute: typeof PublicIndexRouteImport
+      parentRoute: typeof PublicRoute
     }
-    '/about': {
-      id: '/about'
+    '/_public/about': {
+      id: '/_public/about'
       path: '/about'
       fullPath: '/about'
-      preLoaderRoute: typeof AboutRouteImport
-      parentRoute: typeof rootRouteImport
+      preLoaderRoute: typeof PublicAboutRouteImport
+      parentRoute: typeof PublicRoute
     }
-    '/quote': {
-      id: '/quote'
+    '/_public/quote': {
+      id: '/_public/quote'
       path: '/quote'
       fullPath: '/quote'
-      preLoaderRoute: typeof QuoteRouteImport
-      parentRoute: typeof rootRouteImport
+      preLoaderRoute: typeof PublicQuoteRouteImport
+      parentRoute: typeof PublicRoute
     }
-    '/services': {
-      id: '/services'
+    '/_public/services': {
+      id: '/_public/services'
       path: '/services'
       fullPath: '/services'
-      preLoaderRoute: typeof ServicesRouteImport
-      parentRoute: typeof rootRouteImport
+      preLoaderRoute: typeof PublicServicesRouteImport
+      parentRoute: typeof PublicRoute
     }
   }
 }
 
+interface AuthenticatedRouteChildren {
+  AuthenticatedQuoteRequestsRoute: typeof AuthenticatedQuoteRequestsRoute
+}
+
+const AuthenticatedRouteChildren: AuthenticatedRouteChildren = {
+  AuthenticatedQuoteRequestsRoute: AuthenticatedQuoteRequestsRoute,
+}
+
+const AuthenticatedRouteWithChildren = AuthenticatedRoute._addFileChildren(
+  AuthenticatedRouteChildren,
+)
+
+interface PublicRouteChildren {
+  PublicAboutRoute: typeof PublicAboutRoute
+  PublicQuoteRoute: typeof PublicQuoteRoute
+  PublicServicesRoute: typeof PublicServicesRoute
+  PublicIndexRoute: typeof PublicIndexRoute
+}
+
+const PublicRouteChildren: PublicRouteChildren = {
+  PublicAboutRoute: PublicAboutRoute,
+  PublicQuoteRoute: PublicQuoteRoute,
+  PublicServicesRoute: PublicServicesRoute,
+  PublicIndexRoute: PublicIndexRoute,
+}
+
+const PublicRouteWithChildren =
+  PublicRoute._addFileChildren(PublicRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
-  IndexRoute: IndexRoute,
-  AboutRoute: AboutRoute,
-  QuoteRoute: QuoteRoute,
-  ServicesRoute: ServicesRoute,
+  AuthenticatedRoute: AuthenticatedRouteWithChildren,
+  PublicRoute: PublicRouteWithChildren,
+  SignInRoute: SignInRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

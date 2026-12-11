@@ -4,7 +4,7 @@ import { getQuoteAvailability, services, type Service } from "#data";
 import { QuotePage, defaults } from "#features";
 import { tomorrowInToronto } from "#utils";
 
-export const Route = createFileRoute("/quote")({
+export const Route = createFileRoute("/_public/quote")({
   validateSearch: (search: Record<string, unknown>): { service?: Service["id"] } => ({
     service: services.find(({ id }) => id === search.service)?.id,
   }),
