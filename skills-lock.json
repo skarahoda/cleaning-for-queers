@@ -1,0 +1,12 @@
+{
+  "skills": {
+    "react-email": {
+      "commit": "bc25053d1a304a5bb959871c634e04f8d58882fb",
+      "computedHash": "a8c0238afbc32c6c279b5594cea69e11e53f591dec16bb60d8c77e26fb4bc672",
+      "skillPath": "skills/react-email/SKILL.md",
+      "source": "resend/react-email",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}

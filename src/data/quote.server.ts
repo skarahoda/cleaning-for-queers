@@ -1,8 +1,8 @@
 import { AddOnId, ServiceId } from "./quote.options";
 import "@tanstack/react-start/server-only";
 import { createClient } from "@supabase/supabase-js";
-import type { z } from "zod";
-import type { quoteSchema } from "./quote.schema";
+import { sendQuoteEmails } from "./quote-email.server";
+import type { SavedQuoteDetails } from "./quote.schema";
 
 const torontoDate = new Intl.DateTimeFormat("en-CA", {
   timeZone: "America/Toronto",
@@ -22,7 +22,7 @@ export function quoteSubmissionAvailable() {
   return Boolean(getSupabaseConfig());
 }
 
-export async function sendQuote(quote: z.output<typeof quoteSchema>) {
+export async function sendQuote(quote: SavedQuoteDetails) {
   const addOns = new Set(quote.addOns);
   if (
     quote.service === ServiceId.moveInOut &&
@@ -56,41 +56,48 @@ export async function sendQuote(quote: z.output<typeof quoteSchema>) {
     throw new Error("Select dates starting tomorrow.");
   }
 
-  const { error } = await supabase.from("quote_requests").upsert(
-    {
-      id: quote.id,
-      service: quote.service,
-      frequency: quote.frequency,
-      home_type: quote.home,
-      home_condition: quote.condition,
-      pets: quote.pets,
-      products: quote.products,
-      preferred_time: quote.time,
-      bedrooms: Number(quote.bedrooms),
-      bathrooms: Number(quote.bathrooms),
-      preferred_dates: [...new Set(quote.dates)].sort(),
-      name: quote.name,
-      email: quote.email,
-      pronouns: quote.pronouns,
-      phone: quote.phone,
-      address: quote.address,
-      unit: quote.unit,
-      allergies: quote.allergies,
-      access_notes: quote.access,
-      notes: quote.notes,
-      addon_oven: Number(addOns.has(AddOnId.oven)),
-      addon_fridge: Number(addOns.has(AddOnId.fridge)),
-      addon_windows: Number(addOns.has(AddOnId.windows)),
-      addon_laundry: Number(addOns.has(AddOnId.laundry)),
-      addon_organizing: Number(addOns.has(AddOnId.organizing)),
-    },
-    { onConflict: "id", ignoreDuplicates: true },
-  );
+  const preferredDates = [...new Set(quote.dates)].sort();
+  const { data, error } = await supabase
+    .from("quote_requests")
+    .upsert(
+      {
+        id: quote.id,
+        service: quote.service,
+        frequency: quote.frequency,
+        home_type: quote.home,
+        home_condition: quote.condition,
+        pets: quote.pets,
+        products: quote.products,
+        preferred_time: quote.time,
+        bedrooms: Number(quote.bedrooms),
+        bathrooms: Number(quote.bathrooms),
+        preferred_dates: preferredDates,
+        name: quote.name,
+        email: quote.email,
+        pronouns: quote.pronouns,
+        phone: quote.phone,
+        address: quote.address,
+        unit: quote.unit,
+        allergies: quote.allergies,
+        access_notes: quote.access,
+        notes: quote.notes,
+        addon_oven: Number(addOns.has(AddOnId.oven)),
+        addon_fridge: Number(addOns.has(AddOnId.fridge)),
+        addon_windows: Number(addOns.has(AddOnId.windows)),
+        addon_laundry: Number(addOns.has(AddOnId.laundry)),
+        addon_organizing: Number(addOns.has(AddOnId.organizing)),
+      },
+      { onConflict: "id", ignoreDuplicates: true },
+    )
+    .select("id");
 
   if (error) {
     console.error("Quote database write failed", error.code);
     throw new Error("Quote submission is unavailable.");
   }
 
+  if (data?.length) {
+    await sendQuoteEmails({ ...quote, dates: preferredDates });
+  }
   return { id: quote.id };
 }

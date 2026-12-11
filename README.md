@@ -94,3 +94,7 @@ docker run --rm -p 4321:4321 --env-file .env.production cleaning-for-queers
 For a Node.js host that accepts a build artifact, package the entire `.output/` directory and start it with `pnpm start` or `node .output/server/index.mjs`. Set `HOST` and `PORT` as needed. Forward streaming responses without buffering if a reverse proxy sits in front of the server.
 
 For live quote submissions, apply the migrations to the hosted Supabase project and set `SUPABASE_URL` and `SUPABASE_SECRET_KEY` in the app server's runtime environment. The Node.js server handles quote submissions with the `submitQuote` TanStack Start server function.
+
+To enable quote emails, set `RESEND_API_KEY`, `QUOTE_EMAIL_FROM`, and `QUOTE_EMAIL_TO` on the app server. `QUOTE_EMAIL_FROM` sends both emails. Use an address on a domain verified in Resend. `QUOTE_EMAIL_TO` receives new quote notifications and replies to customer confirmations. If a send fails, the quote stays saved and the server logs the failure.
+
+For local testing without a verified domain, set `QUOTE_EMAIL_FROM=onboarding@resend.dev` and set `QUOTE_EMAIL_TO` to the email address on your Resend account. Enter that same address on the quote form so both test emails can reach your inbox.

@@ -48,3 +48,4 @@ export const quoteSchema = z.strictObject({
 });
 
 export type QuoteSubmission = z.input<typeof quoteSchema>;
+export type SavedQuoteDetails = z.output<typeof quoteSchema>;
