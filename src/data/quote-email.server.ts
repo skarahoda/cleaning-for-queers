@@ -24,6 +24,12 @@ export async function sendQuoteEmails(quote: SavedQuoteDetails, photos: File[]) 
     template: createElement(QuoteConfirmationEmail),
   });
 
+  const siteUrl = URL.parse(process.env.BASE_URL?.trim() ?? "");
+  const detailUrl =
+    siteUrl && ["http:", "https:"].includes(siteUrl.protocol)
+      ? new URL(`/quote-requests/${quote.id}`, siteUrl).href
+      : undefined;
+
   const notification = Promise.all(
     photos.map(async (photo, index) => ({
       filename: quotePhotoFilename(photo, index),
@@ -38,7 +44,7 @@ export async function sendQuoteEmails(quote: SavedQuoteDetails, photos: File[]) 
         from,
         to: recipient,
         subject: "New Cleaning for Queers quote request",
-        template: createElement(QuoteNotificationEmail, { quote }),
+        template: createElement(QuoteNotificationEmail, { quote, detailUrl }),
         attachments: attachments.length ? attachments : undefined,
       }),
     )

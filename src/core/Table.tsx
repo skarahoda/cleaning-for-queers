@@ -33,8 +33,18 @@ export function TableBody(props: TableProps<"tbody">) {
   return <tbody {...props} className="divide-y divide-line" />;
 }
 
-export function TableRow(props: TableProps<"tr">) {
-  return <tr {...props} />;
+export function TableRow({
+  interactive = false,
+  ...props
+}: TableProps<"tr"> & { interactive?: boolean }) {
+  return (
+    <tr
+      {...props}
+      className={
+        interactive ? "relative isolate hover:bg-sage/40 focus-within:bg-sage/40" : undefined
+      }
+    />
+  );
 }
 
 export function TableHeaderCell({ scope = "col", ...props }: TableProps<"th">) {

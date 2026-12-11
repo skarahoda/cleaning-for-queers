@@ -99,6 +99,6 @@ For live quote submissions, apply the migrations to the hosted Supabase project 
 
 For staff sign-in, also set `SUPABASE_PUBLISHABLE_KEY` on the app server. In the hosted Supabase dashboard, turn off **Allow new users to sign up** in the Auth settings and create confirmed email/password users under **Authentication → Users**. Share the direct `/sign-in` URL with staff.
 
-To enable quote emails, set `RESEND_API_KEY`, `QUOTE_EMAIL_FROM`, and `QUOTE_EMAIL_TO` on the app server. `QUOTE_EMAIL_FROM` sends both emails. Use an address on a domain verified in Resend. `QUOTE_EMAIL_TO` receives new quote notifications and replies to customer confirmations. If a send fails, the quote stays saved and the server logs the failure.
+To enable quote emails, set `RESEND_API_KEY`, `QUOTE_EMAIL_FROM`, and `QUOTE_EMAIL_TO` on the app server. `QUOTE_EMAIL_FROM` sends both emails. Use an address on a domain verified in Resend. `QUOTE_EMAIL_TO` receives new quote notifications and replies to customer confirmations. Set `BASE_URL` to the browser-facing site URL to include a detail link in staff notifications. If a send fails, the quote stays saved and the server logs the failure.
 
 For local testing without a verified domain, set `QUOTE_EMAIL_FROM=onboarding@resend.dev` and set `QUOTE_EMAIL_TO` to the email address on your Resend account. Enter that same address on the quote form so both test emails can reach your inbox.

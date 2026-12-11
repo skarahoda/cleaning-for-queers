@@ -34,9 +34,13 @@ export function getAuthClient() {
   });
 }
 
-export async function verifySession() {
+export async function hasSession() {
   const supabase = getAuthClient();
   const result = await supabase?.auth.getUser();
   const user = result?.data.user;
-  if (!user || user.is_anonymous) throw redirect({ to: "/", replace: true });
+  return Boolean(user && !user.is_anonymous);
+}
+
+export async function verifySession() {
+  if (!(await hasSession())) throw redirect({ to: "/", replace: true });
 }

@@ -17,6 +17,7 @@ import { Route as PublicIndexRouteImport } from './routes/_public.index'
 import { Route as PublicAboutRouteImport } from './routes/_public.about'
 import { Route as PublicQuoteRouteImport } from './routes/_public.quote'
 import { Route as PublicServicesRouteImport } from './routes/_public.services'
+import { Route as AuthenticatedQuoteRequestsRequestIdRouteImport } from './routes/_authenticated.quote-requests_.$requestId'
 
 const AuthenticatedRoute = AuthenticatedRouteImport.update({
   id: '/_authenticated',
@@ -57,6 +58,12 @@ const PublicServicesRoute = PublicServicesRouteImport.update({
   path: '/services',
   getParentRoute: () => PublicRoute,
 } as any)
+const AuthenticatedQuoteRequestsRequestIdRoute =
+  AuthenticatedQuoteRequestsRequestIdRouteImport.update({
+    id: '/quote-requests_/$requestId',
+    path: '/quote-requests/$requestId',
+    getParentRoute: () => AuthenticatedRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof PublicIndexRoute
@@ -65,6 +72,7 @@ export interface FileRoutesByFullPath {
   '/about': typeof PublicAboutRoute
   '/quote': typeof PublicQuoteRoute
   '/services': typeof PublicServicesRoute
+  '/quote-requests/$requestId': typeof AuthenticatedQuoteRequestsRequestIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof PublicIndexRoute
@@ -73,6 +81,7 @@ export interface FileRoutesByTo {
   '/about': typeof PublicAboutRoute
   '/quote': typeof PublicQuoteRoute
   '/services': typeof PublicServicesRoute
+  '/quote-requests/$requestId': typeof AuthenticatedQuoteRequestsRequestIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -84,13 +93,27 @@ export interface FileRoutesById {
   '/_public/quote': typeof PublicQuoteRoute
   '/_public/services': typeof PublicServicesRoute
   '/_public/': typeof PublicIndexRoute
+  '/_authenticated/quote-requests_/$requestId': typeof AuthenticatedQuoteRequestsRequestIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
-    '/' | '/sign-in' | '/quote-requests' | '/about' | '/quote' | '/services'
+    | '/'
+    | '/sign-in'
+    | '/quote-requests'
+    | '/about'
+    | '/quote'
+    | '/services'
+    | '/quote-requests/$requestId'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/sign-in' | '/quote-requests' | '/about' | '/quote' | '/services'
+  to:
+    | '/'
+    | '/sign-in'
+    | '/quote-requests'
+    | '/about'
+    | '/quote'
+    | '/services'
+    | '/quote-requests/$requestId'
   id:
     | '__root__'
     | '/_authenticated'
@@ -101,6 +124,7 @@ export interface FileRouteTypes {
     | '/_public/quote'
     | '/_public/services'
     | '/_public/'
+    | '/_authenticated/quote-requests_/$requestId'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -167,15 +191,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PublicServicesRouteImport
       parentRoute: typeof PublicRoute
     }
+    '/_authenticated/quote-requests_/$requestId': {
+      id: '/_authenticated/quote-requests_/$requestId'
+      path: '/quote-requests/$requestId'
+      fullPath: '/quote-requests/$requestId'
+      preLoaderRoute: typeof AuthenticatedQuoteRequestsRequestIdRouteImport
+      parentRoute: typeof AuthenticatedRoute
+    }
   }
 }
 
 interface AuthenticatedRouteChildren {
   AuthenticatedQuoteRequestsRoute: typeof AuthenticatedQuoteRequestsRoute
+  AuthenticatedQuoteRequestsRequestIdRoute: typeof AuthenticatedQuoteRequestsRequestIdRoute
 }
 
 const AuthenticatedRouteChildren: AuthenticatedRouteChildren = {
   AuthenticatedQuoteRequestsRoute: AuthenticatedQuoteRequestsRoute,
+  AuthenticatedQuoteRequestsRequestIdRoute:
+    AuthenticatedQuoteRequestsRequestIdRoute,
 }
 
 const AuthenticatedRouteWithChildren = AuthenticatedRoute._addFileChildren(

@@ -1,4 +1,4 @@
-import { Heading, Section, Text } from "@react-email/components";
+import { Button, Heading, Section, Text } from "@react-email/components";
 import {
   addOns,
   getBathroomCountLabel,
@@ -16,7 +16,13 @@ import { QuoteEmailLayout } from "./QuoteEmailLayout";
 
 const dateFormat = new Intl.DateTimeFormat("en-CA", { dateStyle: "long", timeZone: "UTC" });
 
-export function QuoteNotificationEmail({ quote }: { quote: SavedQuoteDetails }) {
+export function QuoteNotificationEmail({
+  quote,
+  detailUrl,
+}: {
+  quote: SavedQuoteDetails;
+  detailUrl?: string;
+}) {
   const selectedAddOns = new Set<string>(quote.addOns);
   const sections = [
     {
@@ -71,6 +77,14 @@ export function QuoteNotificationEmail({ quote }: { quote: SavedQuoteDetails }) 
       preview="A customer submitted a quote request through Cleaning for Queers."
     >
       <Text className="my-2 break-words">Quote ID {quote.id}</Text>
+      {detailUrl && (
+        <Button
+          href={detailUrl}
+          className="mt-2 box-border rounded-[8px] bg-forest px-4 py-3 font-bold text-mint no-underline"
+        >
+          View quote request
+        </Button>
+      )}
       {sections.map(({ title, fields }) => (
         <Section key={title} className="mt-4 rounded-[8px] bg-cream px-4 py-3">
           <Heading as="h2" className="mt-0 mb-2 font-display text-xl text-forest">

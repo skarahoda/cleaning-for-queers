@@ -2,6 +2,7 @@ import { AddOnId, ServiceId } from "./quote.options";
 import "@tanstack/react-start/server-only";
 import { createClient, StorageApiError, type SupabaseClient } from "@supabase/supabase-js";
 import { retry } from "#utils";
+import { quoteRequestPhotoName } from "./quote-request-detail.schema";
 import type { QuoteRequestsSearch } from "./quote-requests.search";
 import { quotePhotoFilename, type SavedQuoteDetails } from "./quote.schema";
 
@@ -65,6 +66,74 @@ export async function readQuoteRequests({ page, size }: QuoteRequestsSearch): Pr
 
   console.error("Quote requests lookup failed", error?.code);
   return null;
+}
+
+type QuoteRequestDetails = QuoteRequestSummary &
+  Pick<
+    SavedQuoteDetails,
+    "service" | "frequency" | "pets" | "products" | "pronouns" | "phone" | "allergies" | "notes"
+  > & {
+    home_type: SavedQuoteDetails["home"];
+    home_condition: SavedQuoteDetails["condition"];
+    preferred_time: SavedQuoteDetails["time"];
+    preferred_dates: string[];
+    bedrooms: number;
+    bathrooms: number;
+    access_notes: string | null;
+    addon_oven: number;
+    addon_fridge: number;
+    addon_windows: number;
+    addon_laundry: number;
+    addon_organizing: number;
+  };
+
+export async function readQuoteRequest(id: string) {
+  const supabase = getQuoteClient();
+  if (!supabase) throw new Error("Quote request lookup is unavailable.");
+
+  const { data: request, error } = await supabase
+    .from("quote_requests")
+    .select(
+      "id, created_at, name, email, pronouns, phone, address, unit, service, frequency, home_type, home_condition, bedrooms, bathrooms, pets, products, preferred_dates, preferred_time, allergies, access_notes, notes, addon_oven, addon_fridge, addon_windows, addon_laundry, addon_organizing",
+    )
+    .eq("id", id)
+    .maybeSingle()
+    .overrideTypes<QuoteRequestDetails, { merge: false }>();
+
+  if (error) {
+    console.error("Quote request lookup failed", error.code);
+    throw new Error("Couldn’t load the quote request.");
+  }
+  if (!request) return null;
+
+  const { data, error: photoError } = await supabase.storage.from("quote_requests").list(id, {
+    sortBy: { column: "name", order: "asc" },
+  });
+  if (photoError) console.error("Quote request photo list failed", photoError.name);
+
+  return {
+    request,
+    photos:
+      data
+        ?.map(({ name }) => name)
+        .filter((name) => quoteRequestPhotoName.safeParse(name).success) ?? null,
+  };
+}
+
+export async function downloadQuoteRequestPhoto(id: string, filename: string) {
+  const supabase = getQuoteClient();
+  if (!supabase) throw new Error("Quote request photo storage is unavailable.");
+
+  const { data, error } = await supabase.storage
+    .from("quote_requests")
+    .download(`${id}/${filename}`);
+  if (error instanceof StorageApiError && (error.status === 404 || error.statusCode === "404"))
+    return null;
+  if (error) {
+    console.error("Quote request photo download failed", error.name);
+    throw new Error("Couldn’t load the photo.");
+  }
+  return data;
 }
 
 export function quoteSubmissionAvailable() {

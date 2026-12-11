@@ -1,16 +1,23 @@
+import { Link } from "@tanstack/react-router";
+import { SubmissionTime } from "#blocks";
 import { Table, TableBody, TableCell, TableHead, TableHeaderCell, TableRow } from "#core";
 import type { QuoteRequests } from "#data";
 import { text } from "#theme";
 import { RequestsPagination } from "./components/RequestsPagination";
-import { SubmissionTime } from "./components/SubmissionTime";
 
 type QuoteRequest = QuoteRequests["requests"][number];
 
-function Requester({ name, email }: Pick<QuoteRequest, "name" | "email">) {
+function Requester({ request }: { request: QuoteRequest }) {
   return (
     <div className="wrap-anywhere">
-      <p className="font-bold">{name}</p>
-      <p>{email}</p>
+      <Link
+        to="/quote-requests/$requestId"
+        params={{ requestId: request.id }}
+        className="font-bold underline-offset-4 hover:underline focus-visible:underline after:absolute after:inset-0"
+      >
+        {request.name}
+      </Link>
+      <p>{request.email}</p>
     </div>
   );
 }
@@ -24,8 +31,11 @@ function RequestEntries({ requests }: Pick<QuoteRequests, "requests">) {
     <>
       <ul role="list" className="grid gap-3 sm:hidden">
         {requests.map((request) => (
-          <li key={request.id} className="grid gap-3 rounded-lg border border-line p-4">
-            <Requester name={request.name} email={request.email} />
+          <li
+            key={request.id}
+            className="relative grid gap-3 rounded-lg border border-line p-4 hover:bg-sage/40 focus-within:bg-sage/40"
+          >
+            <Requester request={request} />
             <dl className="grid gap-2">
               <div>
                 <dt className="sr-only">Address</dt>
@@ -34,7 +44,9 @@ function RequestEntries({ requests }: Pick<QuoteRequests, "requests">) {
               <div>
                 <dt className="sr-only">Submitted</dt>
                 <dd>
-                  <SubmissionTime dateTime={request.created_at} />
+                  <span className="relative z-1 inline-flex">
+                    <SubmissionTime dateTime={request.created_at} />
+                  </span>
                 </dd>
               </div>
             </dl>
@@ -58,15 +70,17 @@ function RequestEntries({ requests }: Pick<QuoteRequests, "requests">) {
           </TableHead>
           <TableBody>
             {requests.map((request) => (
-              <TableRow key={request.id}>
+              <TableRow key={request.id} interactive>
                 <TableCell>
-                  <Requester name={request.name} email={request.email} />
+                  <Requester request={request} />
                 </TableCell>
                 <TableCell>
                   <span className="wrap-anywhere">{formatAddress(request)}</span>
                 </TableCell>
                 <TableCell>
-                  <SubmissionTime dateTime={request.created_at} />
+                  <span className="relative z-1 inline-flex">
+                    <SubmissionTime dateTime={request.created_at} />
+                  </span>
                 </TableCell>
               </TableRow>
             ))}

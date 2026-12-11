@@ -10,5 +10,6 @@ export { Input } from "./Input";
 export { Logo } from "./Logo";
 export { Select } from "./Select";
 export { Table, TableBody, TableCell, TableHead, TableHeaderCell, TableRow } from "./Table";
+export { Tooltip } from "./Tooltip";
 export { Textarea } from "./Textarea";
 export { button } from "./button.styles";
