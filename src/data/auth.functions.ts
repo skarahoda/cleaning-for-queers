@@ -1,7 +1,6 @@
-import { redirect } from "@tanstack/react-router";
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
-import { getAuthClient } from "./auth.server";
+import { getAuthClient, verifySession } from "./auth.server";
 
 const credentials = z
   .instanceof(FormData)
@@ -21,12 +20,7 @@ export const signIn = createServerFn({ method: "POST" })
     return "Couldn’t sign in. Check your email and password and try again.";
   });
 
-export const requireSession = createServerFn({ method: "GET" }).handler(async () => {
-  const supabase = getAuthClient();
-  const result = await supabase?.auth.getUser();
-  const user = result?.data.user;
-  if (!user || user.is_anonymous) throw redirect({ to: "/", replace: true });
-});
+export const requireSession = createServerFn({ method: "GET" }).handler(verifySession);
 
 export const signOut = createServerFn({ method: "POST" }).handler(async () => {
   const supabase = getAuthClient();

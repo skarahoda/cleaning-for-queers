@@ -11,6 +11,8 @@ export {
   Products,
   ServiceId,
 } from "./quote.options";
+export { getQuoteRequests, type QuoteRequests } from "./quote-requests.functions";
+export { quoteRequestsDefaults, quoteRequestsSearch } from "./quote-requests.search";
 export { getQuoteAvailability, submitQuote } from "./quote.functions";
 export {
   getBathroomCountLabel,

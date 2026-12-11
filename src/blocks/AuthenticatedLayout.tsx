@@ -19,7 +19,7 @@ export function AuthenticatedLayout({ children }: { children: ReactNode }) {
 
   return (
     <>
-      <header className="shrink-0 border-b border-line bg-cream px-5 py-3 text-forest sm:px-[clamp(1.25rem,4.45vw,4rem)]">
+      <header className="sticky top-0 z-20 shrink-0 border-b border-line bg-cream px-5 py-3 text-forest sm:px-[clamp(1.25rem,4.45vw,4rem)]">
         <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
           <nav aria-label="Staff navigation">
             <Link

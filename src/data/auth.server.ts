@@ -1,4 +1,5 @@
 import "@tanstack/react-start/server-only";
+import { redirect } from "@tanstack/react-router";
 import { createServerClient } from "@supabase/ssr";
 import {
   getCookies,
@@ -31,4 +32,11 @@ export function getAuthClient() {
       secure: process.env.NODE_ENV === "production",
     },
   });
+}
+
+export async function verifySession() {
+  const supabase = getAuthClient();
+  const result = await supabase?.auth.getUser();
+  const user = result?.data.user;
+  if (!user || user.is_anonymous) throw redirect({ to: "/", replace: true });
 }

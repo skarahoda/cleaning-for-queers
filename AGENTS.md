@@ -6,6 +6,7 @@
 
 ## Structure and conventions
 
+- Use `America/Toronto` when displaying an exact date and time to users. Include the time zone when showing a full timestamp.
 - Use mobile-first styles and Tailwind's `sm` breakpoint (`40rem`, typically 640px) for mobile-to-desktop layout switches. Apply mobile styles by default and desktop overrides with `sm:`.
 - `src/core/`: shared atomic React components. Control styling only through predefined props (do not expose `className` or `style` props); apply external layout styles to wrappers.
 - `src/blocks/`: reusable, product-specific sections and composed components shared across pages.

@@ -5,7 +5,7 @@ export function getRouter() {
   return createRouter({
     routeTree,
     scrollRestoration: true,
-    scrollToTopSelectors: ["body"],
+    scrollToTopSelectors: ["body", '[data-scroll-restoration-id="quote-requests"]'],
   });
 }
 

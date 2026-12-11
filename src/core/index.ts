@@ -9,5 +9,6 @@ export { Field, FieldError } from "./Field";
 export { Input } from "./Input";
 export { Logo } from "./Logo";
 export { Select } from "./Select";
+export { Table, TableBody, TableCell, TableHead, TableHeaderCell, TableRow } from "./Table";
 export { Textarea } from "./Textarea";
 export { button } from "./button.styles";

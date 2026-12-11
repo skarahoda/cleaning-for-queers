@@ -2,6 +2,7 @@ import { AddOnId, ServiceId } from "./quote.options";
 import "@tanstack/react-start/server-only";
 import { createClient, StorageApiError, type SupabaseClient } from "@supabase/supabase-js";
 import { retry } from "#utils";
+import type { QuoteRequestsSearch } from "./quote-requests.search";
 import { quotePhotoFilename, type SavedQuoteDetails } from "./quote.schema";
 
 const torontoDate = new Intl.DateTimeFormat("en-CA", {
@@ -16,6 +17,54 @@ function getSupabaseConfig() {
   const key = process.env.SUPABASE_SECRET_KEY;
   if (!url || !key) return;
   return { url, key };
+}
+
+function getQuoteClient() {
+  const config = getSupabaseConfig();
+  if (!config) return;
+  return createClient(config.url, config.key, {
+    auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false },
+  });
+}
+
+type QuoteRequestSummary = {
+  id: string;
+  name: string;
+  email: string;
+  address: string | null;
+  unit: string | null;
+  created_at: string;
+};
+
+export async function readQuoteRequests({ page, size }: QuoteRequestsSearch): Promise<{
+  requests: QuoteRequestSummary[];
+  total: number;
+} | null> {
+  const supabase = getQuoteClient();
+  if (!supabase) return null;
+
+  const offset = (page - 1) * size;
+  const { data, count, error } = await supabase
+    .from("quote_requests")
+    .select("id, name, email, address, unit, created_at", { count: "exact" })
+    .order("created_at", { ascending: false })
+    .order("id", { ascending: false })
+    .range(offset, offset + size - 1);
+
+  if (!error && count !== null) return { requests: data, total: count };
+
+  if (error?.code === "PGRST103") {
+    // Supabase drops the count from responses for out-of-range pages.
+    const result = await supabase
+      .from("quote_requests")
+      .select("id", { count: "exact", head: true });
+    if (!result.error && result.count !== null) return { requests: [], total: result.count };
+    console.error("Quote requests count failed", result.error?.code);
+    return null;
+  }
+
+  console.error("Quote requests lookup failed", error?.code);
+  return null;
 }
 
 export function quoteSubmissionAvailable() {
@@ -62,14 +111,8 @@ export async function sendQuote(quote: SavedQuoteDetails, photos: File[]) {
     throw new Error("Invalid add-ons for this service.");
   }
 
-  const config = getSupabaseConfig();
-  if (!config) {
-    throw new Error("Quote submission is unavailable.");
-  }
-
-  const supabase = createClient(config.url, config.key, {
-    auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false },
-  });
+  const supabase = getQuoteClient();
+  if (!supabase) throw new Error("Quote submission is unavailable.");
 
   const today = torontoDate.format(new Date());
   if (quote.dates.some((date) => date <= today)) {

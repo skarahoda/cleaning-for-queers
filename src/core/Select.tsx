@@ -1,11 +1,25 @@
+import { cva } from "class-variance-authority";
 import { Select as SelectTrigger, SelectItem, SelectPopover, SelectProvider } from "@ariakit/react";
 import { useId, type AriaAttributes, type Ref } from "react";
 import { ChevronDown } from "#icons";
 import type { ChoiceOption } from "./Choice";
 
+const trigger = cva(
+  "flex w-full min-w-0 cursor-pointer items-center justify-between gap-2 border-[1.5px] border-line bg-white text-left leading-[1.55] text-[#5b6460] focus-visible:border-forest focus-visible:outline-2 focus-visible:outline-forest aria-expanded:border-forest aria-invalid:border-red-700 disabled:cursor-default disabled:opacity-60",
+  {
+    variants: {
+      size: {
+        default: "h-13 rounded-[10px] px-4 text-base",
+        compact: "h-10 rounded-lg px-3 text-sm",
+      },
+    },
+  },
+);
+
 type SelectProps = {
   id?: string;
   options: readonly ChoiceOption[];
+  size?: "default" | "compact";
   name?: string;
   value: string;
   onChange: (value: string) => void;
@@ -18,6 +32,7 @@ type SelectProps = {
 export function Select({
   "aria-labelledby": labelledBy,
   options,
+  size = "default",
   name,
   value,
   onChange,
@@ -39,7 +54,7 @@ export function Select({
           onBlur={onBlur}
           disabled={disabled}
           aria-labelledby={labelledBy ? `${labelledBy} ${valueId}` : undefined}
-          className="flex h-13 w-full min-w-0 cursor-pointer items-center justify-between gap-2 rounded-[10px] border-[1.5px] border-line bg-white px-4 text-left text-base leading-[1.55] text-[#5b6460] focus-visible:border-forest focus-visible:outline-2 focus-visible:outline-forest aria-expanded:border-forest aria-invalid:border-red-700 disabled:cursor-default disabled:opacity-60"
+          className={trigger({ size })}
         >
           <span id={valueId} className="truncate">
             {selected?.label ?? placeholder}
