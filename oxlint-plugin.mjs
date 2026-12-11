@@ -22,7 +22,7 @@ export default {
       create(context) {
         return {
           VariableDeclaration(node) {
-            if (node.kind === "let") {
+            if (node.kind === "let" && node.parent?.type !== "ForStatement") {
               context.report({ node, message: "Use const instead of let." });
             }
           },

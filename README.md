@@ -27,12 +27,12 @@ From the repository root, start local Supabase with the quote API and Studio.
 
 ```sh
 docker compose run --rm --build supabase start \
-  --exclude gotrue,realtime,storage-api,imgproxy,mailpit,logflare,vector,supavisor,edge-runtime
+  --exclude gotrue,realtime,imgproxy,mailpit,logflare,vector,supavisor,edge-runtime
 docker compose run --rm supabase migration up
 docker compose run --rm supabase status
 ```
 
-Copy `.env.example` to `.env.development.local` and set `SUPABASE_SECRET_KEY` to the local secret key from `supabase status`. Run `docker compose up -d app` to apply the environment change. Submit a test request at http://localhost:4321/quote and inspect the `quote_requests` table in Studio at http://localhost:54323.
+Copy `.env.example` to `.env.development.local` and set `SUPABASE_SECRET_KEY` to the local secret key from `supabase status`. Run `docker compose up -d app` to apply the environment change. Submit a test request at http://localhost:4321/quote and inspect the `quote_requests` table in Studio at http://localhost:54323. Photos appear in the private `quote_requests` Storage bucket under the quote ID.
 
 Run `migration up` again after pulling new migrations. To restart with different startup options, stop the stack first. Stopping preserves local database data.
 
@@ -93,7 +93,7 @@ docker run --rm -p 4321:4321 --env-file .env.production cleaning-for-queers
 
 For a Node.js host that accepts a build artifact, package the entire `.output/` directory and start it with `pnpm start` or `node .output/server/index.mjs`. Set `HOST` and `PORT` as needed. Forward streaming responses without buffering if a reverse proxy sits in front of the server.
 
-For live quote submissions, apply the migrations to the hosted Supabase project and set `SUPABASE_URL` and `SUPABASE_SECRET_KEY` in the app server's runtime environment. The Node.js server handles quote submissions with the `submitQuote` TanStack Start server function.
+For live quote submissions, apply the migrations to the hosted Supabase project before deploying the app. Set `SUPABASE_URL` and `SUPABASE_SECRET_KEY` in the app server's runtime environment. The Node.js server handles quote submissions and photo uploads with the `submitQuote` TanStack Start server function. If a photo upload fails, the quote stays saved and the server logs the failure.
 
 To enable quote emails, set `RESEND_API_KEY`, `QUOTE_EMAIL_FROM`, and `QUOTE_EMAIL_TO` on the app server. `QUOTE_EMAIL_FROM` sends both emails. Use an address on a domain verified in Resend. `QUOTE_EMAIL_TO` receives new quote notifications and replies to customer confirmations. If a send fails, the quote stays saved and the server logs the failure.
 

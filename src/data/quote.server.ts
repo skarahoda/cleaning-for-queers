@@ -1,7 +1,8 @@
 import { AddOnId, ServiceId } from "./quote.options";
 import "@tanstack/react-start/server-only";
-import { createClient } from "@supabase/supabase-js";
-import type { SavedQuoteDetails } from "./quote.schema";
+import { createClient, StorageApiError, type SupabaseClient } from "@supabase/supabase-js";
+import { retry } from "#utils";
+import { quotePhotoFilename, type SavedQuoteDetails } from "./quote.schema";
 
 const torontoDate = new Intl.DateTimeFormat("en-CA", {
   timeZone: "America/Toronto",
@@ -19,6 +20,37 @@ function getSupabaseConfig() {
 
 export function quoteSubmissionAvailable() {
   return Boolean(getSupabaseConfig());
+}
+
+async function storeQuotePhotos(supabase: SupabaseClient, quoteId: string, photos: File[]) {
+  if (!photos.length) return;
+
+  const bucket = supabase.storage.from("quote_requests");
+  await Promise.all(
+    photos.map(async (photo, index) => {
+      const filename = quotePhotoFilename(photo, index);
+      const path = `${quoteId}/${filename}`;
+      const options = { contentType: photo.type, upsert: false };
+
+      try {
+        await retry(
+          async (attemptCount) => {
+            const { error } = await bucket.upload(path, photo, options);
+            if (!error) return;
+
+            // An earlier attempt may have stored the object before its response failed.
+            if (attemptCount > 1 && (error.status === 409 || error.statusCode === "409")) return;
+            throw error;
+          },
+          { delaysMs: 250, maxAttempt: 2 },
+        );
+      } catch (error) {
+        const status = error instanceof StorageApiError ? error.status : undefined;
+        const name = error instanceof Error ? error.name : "unexpected_error";
+        console.error("Quote photo upload failed", quoteId, filename, status ?? name);
+      }
+    }),
+  );
 }
 
 export async function sendQuote(quote: SavedQuoteDetails, photos: File[]) {
@@ -97,7 +129,10 @@ export async function sendQuote(quote: SavedQuoteDetails, photos: File[]) {
 
   if (data?.length) {
     const { sendQuoteEmails } = await import("./quote-email.server");
-    await sendQuoteEmails({ ...quote, dates: preferredDates }, photos);
+    await Promise.all([
+      storeQuotePhotos(supabase, quote.id, photos),
+      sendQuoteEmails({ ...quote, dates: preferredDates }, photos),
+    ]);
   }
   return { id: quote.id };
 }

@@ -54,6 +54,10 @@ export const maxQuotePhotos = 5;
 export const maxQuotePhotoMegabytes = 10;
 export const quotePhotoTypes = ["image/jpeg", "image/png"];
 
+export function quotePhotoFilename(photo: File, index: number) {
+  return `photo-${index + 1}.${photo.type === "image/jpeg" ? "jpg" : "png"}`;
+}
+
 const jpegSignature = [0xff, 0xd8, 0xff];
 const pngSignature = [0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a];
 

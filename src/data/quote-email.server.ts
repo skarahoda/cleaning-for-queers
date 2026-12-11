@@ -3,7 +3,7 @@ import { Buffer } from "node:buffer";
 import { createElement } from "react";
 import { QuoteConfirmationEmail, QuoteNotificationEmail } from "#emails";
 import { sendEmail } from "./email.server";
-import type { SavedQuoteDetails } from "./quote.schema";
+import { quotePhotoFilename, type SavedQuoteDetails } from "./quote.schema";
 
 export async function sendQuoteEmails(quote: SavedQuoteDetails, photos: File[]) {
   const sender = process.env.QUOTE_EMAIL_FROM?.trim();
@@ -26,7 +26,7 @@ export async function sendQuoteEmails(quote: SavedQuoteDetails, photos: File[]) 
 
   const notification = Promise.all(
     photos.map(async (photo, index) => ({
-      filename: `photo-${index + 1}.${photo.type === "image/jpeg" ? "jpg" : "png"}`,
+      filename: quotePhotoFilename(photo, index),
       content: Buffer.from(await photo.arrayBuffer()).toString("base64"),
       contentType: photo.type,
     })),
