@@ -14,7 +14,10 @@ export const Route = createRootRoute({
       { name: "description", content: "Cleaning for Queers" },
       { title: "Cleaning for Queers" },
     ],
-    links: [{ rel: "icon", type: "image/svg+xml", href: "/favicon.svg" }],
+    links: [
+      { rel: "icon", sizes: "32x32", href: "/favicon.ico" },
+      { rel: "icon", type: "image/svg+xml", sizes: "any", href: "/favicon.svg" },
+    ],
   }),
   shellComponent: RootDocument,
 });
