@@ -100,7 +100,6 @@ export function QuoteForm({
     getValues,
     setValue,
     setError,
-    reset,
     formState: { errors, isSubmitting, isSubmitSuccessful },
   } = useForm<QuoteValues>({
     defaultValues: { ...defaults, service: defaultService },
@@ -125,16 +124,7 @@ export function QuoteForm({
   });
 
   if (isSubmitSuccessful) {
-    return (
-      <div tabIndex={-1} data-quote-success aria-label="Request sent">
-        <QuoteSuccess
-          onClose={() => {
-            attempt.current = null;
-            reset();
-          }}
-        />
-      </div>
-    );
+    return <QuoteSuccess />;
   }
 
   function submitControls(available?: boolean) {
