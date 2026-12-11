@@ -9,6 +9,14 @@ import {
   Pets,
   Products,
   PreferredTime,
+  getFrequencyLabel,
+  getHomeTypeLabel,
+  getBedroomCountLabel,
+  getBathroomCountLabel,
+  getPetsLabel,
+  getProductsLabel,
+  getPreferredTimeLabel,
+  getConditionLabel,
   quoteSchema,
   formatRate,
   services,
@@ -35,18 +43,11 @@ import {
   Select,
 } from "#core";
 import { text } from "#theme";
-import { Estimate, QuoteSection, QuoteSuccess } from "./components";
-import {
-  getFrequencyLabel,
-  getHomeTypeLabel,
-  getBedroomCountLabel,
-  getBathroomCountLabel,
-  getPetsLabel,
-  getProductsLabel,
-  getPreferredTimeLabel,
-  getConditionLabel,
-} from "./quote.labels";
-import { defaults, getEstimate, tomorrowInToronto, type QuoteValues } from "./quote";
+import { tomorrowInToronto } from "#utils";
+import { Estimate } from "./Estimate";
+import { QuoteSection } from "./QuoteSection";
+import { QuoteSuccess } from "./QuoteSuccess";
+import { defaults, getEstimate, type QuoteValues } from "./quote";
 
 const choices = <T extends string>(options: Record<string, T>, getLabel: (value: T) => string) =>
   Object.values(options).map((value) => ({ value, label: getLabel(value) }));

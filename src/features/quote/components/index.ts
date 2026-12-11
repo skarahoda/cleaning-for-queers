@@ -1,3 +1,2 @@
-export { Estimate } from "./Estimate";
-export { QuoteSection } from "./QuoteSection";
-export { QuoteSuccess } from "./QuoteSuccess";
+export { QuoteForm } from "./QuoteForm";
+export { defaults } from "./quote";

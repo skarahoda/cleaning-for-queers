@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import { button } from "#core";
 import { text } from "#theme";
 import { formatRate } from "#data";
-import type { getEstimate, QuoteValues } from "../quote";
+import type { getEstimate, QuoteValues } from "./quote";
 
 const dollars = new Intl.NumberFormat("en-CA", {
   style: "currency",

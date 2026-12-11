@@ -1,7 +1,6 @@
 import { AddOnId, ServiceId } from "./quote.options";
 import "@tanstack/react-start/server-only";
 import { createClient } from "@supabase/supabase-js";
-import { sendQuoteEmails } from "./quote-email.server";
 import type { SavedQuoteDetails } from "./quote.schema";
 
 const torontoDate = new Intl.DateTimeFormat("en-CA", {
@@ -97,6 +96,7 @@ export async function sendQuote(quote: SavedQuoteDetails) {
   }
 
   if (data?.length) {
+    const { sendQuoteEmails } = await import("./quote-email.server");
     await sendQuoteEmails({ ...quote, dates: preferredDates });
   }
   return { id: quote.id };

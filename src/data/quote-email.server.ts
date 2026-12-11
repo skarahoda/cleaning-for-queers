@@ -2,8 +2,7 @@ import "@tanstack/react-start/server-only";
 import { render, toPlainText } from "@react-email/render";
 import { createElement, type ReactElement } from "react";
 import { Resend } from "resend";
-import { QuoteConfirmationEmail } from "../emails/QuoteConfirmationEmail";
-import { QuoteNotificationEmail } from "../emails/QuoteNotificationEmail";
+import { QuoteConfirmationEmail, QuoteNotificationEmail } from "#emails";
 import type { SavedQuoteDetails } from "./quote.schema";
 
 export async function sendQuoteEmails(quote: SavedQuoteDetails) {

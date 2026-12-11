@@ -1,2 +1,2 @@
 export { QuotePage } from "./QuotePage";
-export { defaults, tomorrowInToronto } from "./quote";
+export { defaults } from "./components";

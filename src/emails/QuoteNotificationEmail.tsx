@@ -1,7 +1,6 @@
 import { Heading, Section, Text } from "@react-email/components";
-import type { SavedQuoteDetails } from "../data/quote.schema";
-import { addOns, services } from "../data/services.constants";
 import {
+  addOns,
   getBathroomCountLabel,
   getBedroomCountLabel,
   getConditionLabel,
@@ -10,7 +9,9 @@ import {
   getPetsLabel,
   getPreferredTimeLabel,
   getProductsLabel,
-} from "../features/quote/quote.labels";
+  services,
+  type SavedQuoteDetails,
+} from "#data";
 import { QuoteEmailLayout } from "./QuoteEmailLayout";
 
 const dateFormat = new Intl.DateTimeFormat("en-CA", { dateStyle: "long", timeZone: "UTC" });

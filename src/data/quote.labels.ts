@@ -7,7 +7,7 @@ import {
   Products,
   PreferredTime,
   Condition,
-} from "../../data/quote.options";
+} from "./quote.options";
 
 export function getFrequencyLabel(value: Frequency) {
   switch (value) {

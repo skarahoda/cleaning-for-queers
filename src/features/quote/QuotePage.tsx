@@ -1,5 +1,5 @@
 import type { ComponentProps } from "react";
-import { QuoteForm } from "./QuoteForm";
+import { QuoteForm } from "./components";
 import "./quote-page.css";
 
 export function QuotePage(props: ComponentProps<typeof QuoteForm>) {

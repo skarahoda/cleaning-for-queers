@@ -4,16 +4,8 @@
   "private": true,
   "type": "module",
   "imports": {
-    "#blocks": "./src/blocks/index.ts",
-    "#blocks/Layout": "./src/blocks/Layout/index.ts",
-    "#core": "./src/core/index.ts",
-    "#data": "./src/data/index.ts",
-    "#features": "./src/features/index.ts",
-    "#features/quote": "./src/features/quote/index.ts",
-    "#features/services": "./src/features/services/index.ts",
-    "#icons": "./src/icons/index.ts",
-    "#theme": "./src/theme/index.ts",
-    "#*": "./src/*"
+    "#*": "./src/*/index.ts",
+    "#theme/global.css": "./src/theme/global.css"
   },
   "scripts": {
     "dev": "vite dev",

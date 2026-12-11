@@ -1,7 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { dateKey } from "#core";
 import { getQuoteAvailability, services, type Service } from "#data";
-import { QuotePage, defaults, tomorrowInToronto } from "#features/quote";
+import { QuotePage, defaults } from "#features";
+import { tomorrowInToronto } from "#utils";
 
 export const Route = createFileRoute("/quote")({
   validateSearch: (search: Record<string, unknown>): { service?: Service["id"] } => ({

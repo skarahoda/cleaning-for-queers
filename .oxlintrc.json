@@ -22,6 +22,7 @@
   ],
   "rules": {
     "import/no-default-export": "error",
+    "import/no-relative-parent-imports": "error",
     "local/no-let": "error",
     "local/single-statement-switch-case": "error",
     "eslint/no-var": "error",
