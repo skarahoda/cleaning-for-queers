@@ -76,7 +76,7 @@ Commit both `package.json` and `pnpm-lock.yaml`. Named volumes persist after `do
 - `src/core/` contains reusable React components.
 - `src/routes/` contains TanStack Router file-based routes, including the shared document shell in `__root.tsx`.
 - `src/features/` contains page implementations.
-- `src/data/` contains shared data, the quote tRPC procedure, typed server functions, and server-only integrations.
+- `src/data/` contains shared data, typed server functions, and server-only integrations.
 - `src/theme/global.css` is the Tailwind entry point.
 - `public/` contains static assets.
 
@@ -93,4 +93,4 @@ docker run --rm -p 4321:4321 --env-file .env.production cleaning-for-queers
 
 For a Node.js host that accepts a build artifact, package the entire `.output/` directory and start it with `pnpm start` or `node .output/server/index.mjs`. Set `HOST` and `PORT` as needed. Forward streaming responses without buffering if a reverse proxy sits in front of the server.
 
-For live quote submissions, apply the migrations to the hosted Supabase project and set `SUPABASE_URL` and `SUPABASE_SECRET_KEY` in the app server's runtime environment. The Node.js server handles quote submissions with the `quote.submit` tRPC mutation.
+For live quote submissions, apply the migrations to the hosted Supabase project and set `SUPABASE_URL` and `SUPABASE_SECRET_KEY` in the app server's runtime environment. The Node.js server handles quote submissions with the `submitQuote` TanStack Start server function.

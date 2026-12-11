@@ -1,7 +1,6 @@
 import { AddOnId, ServiceId } from "./quote.options";
 import "@tanstack/react-start/server-only";
 import { createClient } from "@supabase/supabase-js";
-import { TRPCError } from "@trpc/server";
 import type { z } from "zod";
 import type { quoteSchema } from "./quote.schema";
 
@@ -29,15 +28,12 @@ export async function sendQuote(quote: z.output<typeof quoteSchema>) {
     quote.service === ServiceId.moveInOut &&
     (addOns.has(AddOnId.oven) || addOns.has(AddOnId.fridge) || addOns.has(AddOnId.windows))
   ) {
-    throw new TRPCError({ code: "BAD_REQUEST", message: "Invalid add-ons for this service." });
+    throw new Error("Invalid add-ons for this service.");
   }
 
   const config = getSupabaseConfig();
   if (!config) {
-    throw new TRPCError({
-      code: "INTERNAL_SERVER_ERROR",
-      message: "Quote submission is unavailable.",
-    });
+    throw new Error("Quote submission is unavailable.");
   }
 
   const supabase = createClient(config.url, config.key, {
@@ -54,13 +50,10 @@ export async function sendQuote(quote: z.output<typeof quoteSchema>) {
       .maybeSingle();
     if (error) {
       console.error("Quote database lookup failed", error.code);
-      throw new TRPCError({
-        code: "INTERNAL_SERVER_ERROR",
-        message: "Quote submission is unavailable.",
-      });
+      throw new Error("Quote submission is unavailable.");
     }
     if (data) return { id: quote.id };
-    throw new TRPCError({ code: "BAD_REQUEST", message: "Select dates starting tomorrow." });
+    throw new Error("Select dates starting tomorrow.");
   }
 
   const { error } = await supabase.from("quote_requests").upsert(
@@ -96,10 +89,7 @@ export async function sendQuote(quote: z.output<typeof quoteSchema>) {
 
   if (error) {
     console.error("Quote database write failed", error.code);
-    throw new TRPCError({
-      code: "INTERNAL_SERVER_ERROR",
-      message: "Quote submission is unavailable.",
-    });
+    throw new Error("Quote submission is unavailable.");
   }
 
   return { id: quote.id };

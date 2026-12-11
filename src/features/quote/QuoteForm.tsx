@@ -12,7 +12,7 @@ import {
   quoteSchema,
   formatRate,
   services,
-  trpc,
+  submitQuote,
 } from "#data";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Await } from "@tanstack/react-router";
@@ -184,9 +184,8 @@ export function QuoteForm({
                 if (attempt.current?.body !== body) {
                   attempt.current = { body, id: uuidv7() };
                 }
-                const { id } = await trpc.quote.submit.mutate({
-                  ...details,
-                  id: attempt.current.id,
+                const { id } = await submitQuote({
+                  data: { ...details, id: attempt.current.id },
                 });
                 if (id === attempt.current.id) return;
               } catch {
