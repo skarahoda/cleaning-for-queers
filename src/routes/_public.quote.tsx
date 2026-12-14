@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { dateKey } from "#core";
-import { getQuoteAvailability, services, type Service } from "#data";
+import { canonicalLink, getQuoteAvailability, services, type Service } from "#data";
 import { QuotePage, defaults } from "#features";
 import { tomorrowInToronto } from "#utils";
 
@@ -15,6 +15,7 @@ export const Route = createFileRoute("/_public/quote")({
     availability: getQuoteAvailability().catch(() => false),
   }),
   head: () => ({
+    links: [canonicalLink("/quote")],
     meta: [
       { title: "Get a quote | Cleaning for Queers" },
       {

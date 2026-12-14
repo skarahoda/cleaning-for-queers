@@ -92,9 +92,6 @@ export function AboutPage() {
             focusable="false"
             className="absolute top-[123.75px] left-[37%] size-[315px] text-mint opacity-12 sm:top-[41%] sm:size-[504px]"
           />
-          <p className={cx([label, "absolute bottom-4 left-4 text-mint/60 sm:bottom-6 sm:left-6"])}>
-            Photo · Simay with cleaning kit
-          </p>
         </div>
         <div className="grid gap-[18px] sm:gap-6">
           <p className={label}>My story</p>

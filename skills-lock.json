@@ -1,10 +1,374 @@
 {
   "skills": {
+    "ai-agent-readiness": {
+      "commit": "d02c9ddbaded3f88553493bb2bc8ea912085fb82",
+      "computedHash": "c26abbb054dd897bd2c0d59460fc841b34c9acfea62cb3bddf8c707869defd17",
+      "skillPath": "skills/ai-agent-readiness/SKILL.md",
+      "source": "RomeoSEO/seo-skills",
+      "sourceType": "github"
+    },
+    "ai-brand-facts": {
+      "commit": "d02c9ddbaded3f88553493bb2bc8ea912085fb82",
+      "computedHash": "d6636a93cb8db71bb5593dd445b5be5a5b5f3b96124eec2501fb6d1942778423",
+      "skillPath": "skills/ai-brand-facts/SKILL.md",
+      "source": "RomeoSEO/seo-skills",
+      "sourceType": "github"
+    },
+    "ai-citable-pages": {
+      "commit": "d02c9ddbaded3f88553493bb2bc8ea912085fb82",
+      "computedHash": "f3e329f5e66b007a7aff62c2b031d09d3fedb10cfb38a9a2c998966e9167aa96",
+      "skillPath": "skills/ai-citable-pages/SKILL.md",
+      "source": "RomeoSEO/seo-skills",
+      "sourceType": "github"
+    },
+    "ai-prompt-research": {
+      "commit": "d02c9ddbaded3f88553493bb2bc8ea912085fb82",
+      "computedHash": "02957926f8b94d04e10763cdbf93e23ec92884b4b4ea3bc7ff9cb315b52796d1",
+      "skillPath": "skills/ai-prompt-research/SKILL.md",
+      "source": "RomeoSEO/seo-skills",
+      "sourceType": "github"
+    },
+    "ai-search-visibility": {
+      "commit": "d02c9ddbaded3f88553493bb2bc8ea912085fb82",
+      "computedHash": "992b9fafb17d80c12cead10f59629d362d18702fb1796aa0040fd4a00a5aec39",
+      "skillPath": "skills/ai-search-visibility/SKILL.md",
+      "source": "RomeoSEO/seo-skills",
+      "sourceType": "github"
+    },
+    "ai-shopping-visibility": {
+      "commit": "d02c9ddbaded3f88553493bb2bc8ea912085fb82",
+      "computedHash": "23a2e515c8371330484438e0c963e4f33cec6dbd30990a39d5d0389071cd3239",
+      "skillPath": "skills/ai-shopping-visibility/SKILL.md",
+      "source": "RomeoSEO/seo-skills",
+      "sourceType": "github"
+    },
+    "ai-traffic-analytics": {
+      "commit": "d02c9ddbaded3f88553493bb2bc8ea912085fb82",
+      "computedHash": "196631fe3c40c8f40ab273828bd1c31bf0f722c98850ffa4f472350ca33df475",
+      "skillPath": "skills/ai-traffic-analytics/SKILL.md",
+      "source": "RomeoSEO/seo-skills",
+      "sourceType": "github"
+    },
+    "backlink-profile-review": {
+      "commit": "d02c9ddbaded3f88553493bb2bc8ea912085fb82",
+      "computedHash": "78fab915be39252243b8d5c4ec5aba451c7f585b741dc0dd60128bf5d4c21ab3",
+      "skillPath": "skills/backlink-profile-review/SKILL.md",
+      "source": "RomeoSEO/seo-skills",
+      "sourceType": "github"
+    },
+    "best-of-list-inclusion": {
+      "commit": "d02c9ddbaded3f88553493bb2bc8ea912085fb82",
+      "computedHash": "e0e9c5e48fd19975aefd1da4cd4a00703ab31188185b7ff3ac2008f72f90d7d2",
+      "skillPath": "skills/best-of-list-inclusion/SKILL.md",
+      "source": "RomeoSEO/seo-skills",
+      "sourceType": "github"
+    },
+    "chatgpt-business-profile": {
+      "commit": "d02c9ddbaded3f88553493bb2bc8ea912085fb82",
+      "computedHash": "6a0db3dbca364b21ce4d7aa061e1330821e21f619ec6666b4a5f1565d69b296b",
+      "skillPath": "skills/chatgpt-business-profile/SKILL.md",
+      "source": "RomeoSEO/seo-skills",
+      "sourceType": "github"
+    },
+    "cms-publishing-adapter": {
+      "commit": "d02c9ddbaded3f88553493bb2bc8ea912085fb82",
+      "computedHash": "397a6a4b97ca7f3306c91bc732f16cef16585da4edccb5de3c10ec71b14db2d2",
+      "skillPath": "skills/cms-publishing-adapter/SKILL.md",
+      "source": "RomeoSEO/seo-skills",
+      "sourceType": "github"
+    },
+    "comparison-page-writer": {
+      "commit": "d02c9ddbaded3f88553493bb2bc8ea912085fb82",
+      "computedHash": "920b31abc9bbaf1561d53f7a874b75ba981f86fb3333748632dddef22a9c103c",
+      "skillPath": "skills/comparison-page-writer/SKILL.md",
+      "source": "RomeoSEO/seo-skills",
+      "sourceType": "github"
+    },
+    "dataforseo-ai-tracker": {
+      "commit": "d02c9ddbaded3f88553493bb2bc8ea912085fb82",
+      "computedHash": "7962915f8c67fec5885079fda9889383e280d2cd3fcd16a873c18081ef995c2f",
+      "skillPath": "skills/dataforseo-ai-tracker/SKILL.md",
+      "source": "RomeoSEO/seo-skills",
+      "sourceType": "github"
+    },
+    "ecommerce-seo-audit": {
+      "commit": "d02c9ddbaded3f88553493bb2bc8ea912085fb82",
+      "computedHash": "3996ff6609d4fe3b98d124da671cc7307e39b4249489cf599015e302f368c340",
+      "skillPath": "skills/ecommerce-seo-audit/SKILL.md",
+      "source": "RomeoSEO/seo-skills",
+      "sourceType": "github"
+    },
+    "eeat-trust-review": {
+      "commit": "d02c9ddbaded3f88553493bb2bc8ea912085fb82",
+      "computedHash": "2b98d2be8586122654fb2154840c212283a517b02c38d21150df9e9f366bd776",
+      "skillPath": "skills/eeat-trust-review/SKILL.md",
+      "source": "RomeoSEO/seo-skills",
+      "sourceType": "github"
+    },
+    "google-ai-overviews-audit": {
+      "commit": "d02c9ddbaded3f88553493bb2bc8ea912085fb82",
+      "computedHash": "90fb4be253e3fe735a4f6289f984ff0ec59521cf7fff1db478c43d37a400c16e",
+      "skillPath": "skills/google-ai-overviews-audit/SKILL.md",
+      "source": "RomeoSEO/seo-skills",
+      "sourceType": "github"
+    },
+    "hreflang-international": {
+      "commit": "d02c9ddbaded3f88553493bb2bc8ea912085fb82",
+      "computedHash": "6b275e3209c31edbbbc5ec526c07548694e3657f3fd66df469c1c96705c5b2ee",
+      "skillPath": "skills/hreflang-international/SKILL.md",
+      "source": "RomeoSEO/seo-skills",
+      "sourceType": "github"
+    },
+    "image-seo": {
+      "commit": "d02c9ddbaded3f88553493bb2bc8ea912085fb82",
+      "computedHash": "f14d62b893e0a4ef76da8c5b96bf2dba3e383f0f13bef348425b9df8efe96861",
+      "skillPath": "skills/image-seo/SKILL.md",
+      "source": "RomeoSEO/seo-skills",
+      "sourceType": "github"
+    },
+    "internal-linking-plan": {
+      "commit": "d02c9ddbaded3f88553493bb2bc8ea912085fb82",
+      "computedHash": "72438f394b5d693eac26e388fe0663fc1cfdc469c950e8f2f1ac31c1dbc34081",
+      "skillPath": "skills/internal-linking-plan/SKILL.md",
+      "source": "RomeoSEO/seo-skills",
+      "sourceType": "github"
+    },
+    "keyword-cannibalization-check": {
+      "commit": "d02c9ddbaded3f88553493bb2bc8ea912085fb82",
+      "computedHash": "c38156b9380aa0d2d663bcdc84a797406efbe9df636fe8f132a2da64cfade89d",
+      "skillPath": "skills/keyword-cannibalization-check/SKILL.md",
+      "source": "RomeoSEO/seo-skills",
+      "sourceType": "github"
+    },
+    "landing-page-seo-audit": {
+      "commit": "d02c9ddbaded3f88553493bb2bc8ea912085fb82",
+      "computedHash": "27ee9b52a7cd199eba4da4584262977eea7a2afc0f093b5cee3840317aa60d42",
+      "skillPath": "skills/landing-page-seo-audit/SKILL.md",
+      "source": "RomeoSEO/seo-skills",
+      "sourceType": "github"
+    },
+    "landing-page-writer": {
+      "commit": "d02c9ddbaded3f88553493bb2bc8ea912085fb82",
+      "computedHash": "686398bdcee693a6a13ceef6bddb430da58ab725223a6c017aeba16ae9208009",
+      "skillPath": "skills/landing-page-writer/SKILL.md",
+      "source": "RomeoSEO/seo-skills",
+      "sourceType": "github"
+    },
+    "linkedin-for-ai-search": {
+      "commit": "d02c9ddbaded3f88553493bb2bc8ea912085fb82",
+      "computedHash": "d2d2146720b1e91ca1fc08783ec3d0891f5b229f88ca47c2089c53702932059c",
+      "skillPath": "skills/linkedin-for-ai-search/SKILL.md",
+      "source": "RomeoSEO/seo-skills",
+      "sourceType": "github"
+    },
+    "local-ai-visibility": {
+      "commit": "d02c9ddbaded3f88553493bb2bc8ea912085fb82",
+      "computedHash": "b0f59cec3089ab1a2bcb7697ec6f4d9773142351f8c5ec086e7a0afefc7c67d9",
+      "skillPath": "skills/local-ai-visibility/SKILL.md",
+      "source": "RomeoSEO/seo-skills",
+      "sourceType": "github"
+    },
+    "local-seo-audit": {
+      "commit": "d02c9ddbaded3f88553493bb2bc8ea912085fb82",
+      "computedHash": "fb9d7012f403bb8aa48ad281d1f85641baecb5865439b7abd60054046300ffb3",
+      "skillPath": "skills/local-seo-audit/SKILL.md",
+      "source": "RomeoSEO/seo-skills",
+      "sourceType": "github"
+    },
+    "mcp-directory-publisher": {
+      "commit": "d02c9ddbaded3f88553493bb2bc8ea912085fb82",
+      "computedHash": "43749c5d1177b8c0ef5b6478fd262f2c06bc4d7ba7b86a056e1cf71c5a438b79",
+      "skillPath": "skills/mcp-directory-publisher/SKILL.md",
+      "source": "RomeoSEO/seo-skills",
+      "sourceType": "github"
+    },
+    "on-page-seo-review": {
+      "commit": "d02c9ddbaded3f88553493bb2bc8ea912085fb82",
+      "computedHash": "f36699e12da418a532c0f32391a98803834fdec7dc3fb501b4f5d1a01c6d6646",
+      "skillPath": "skills/on-page-seo-review/SKILL.md",
+      "source": "RomeoSEO/seo-skills",
+      "sourceType": "github"
+    },
+    "page-to-social-posts": {
+      "commit": "d02c9ddbaded3f88553493bb2bc8ea912085fb82",
+      "computedHash": "a7631e81e1d6baa16ffbf5119a74f6a790f9b8e04ef126c0619180b87e889f28",
+      "skillPath": "skills/page-to-social-posts/SKILL.md",
+      "source": "RomeoSEO/seo-skills",
+      "sourceType": "github"
+    },
+    "parasite-seo-plan": {
+      "commit": "d02c9ddbaded3f88553493bb2bc8ea912085fb82",
+      "computedHash": "76de0580cd7443b1da4a8a856aa9fe0e9a25fe79a825e2fc36f31a00b76c4f45",
+      "skillPath": "skills/parasite-seo-plan/SKILL.md",
+      "source": "RomeoSEO/seo-skills",
+      "sourceType": "github"
+    },
+    "posthog-change-impact": {
+      "commit": "d02c9ddbaded3f88553493bb2bc8ea912085fb82",
+      "computedHash": "448079754e205bc136f24211ef8e2e1489794a70c4c03b54fd945b472d5e37c3",
+      "skillPath": "skills/posthog-change-impact/SKILL.md",
+      "source": "RomeoSEO/seo-skills",
+      "sourceType": "github"
+    },
+    "programmatic-seo-plan": {
+      "commit": "d02c9ddbaded3f88553493bb2bc8ea912085fb82",
+      "computedHash": "6359db7fda17c750b9f609c25f0bccd832938c2e67e865aee704adc3b8f25467",
+      "skillPath": "skills/programmatic-seo-plan/SKILL.md",
+      "source": "RomeoSEO/seo-skills",
+      "sourceType": "github"
+    },
+    "query-fan-out-coverage": {
+      "commit": "d02c9ddbaded3f88553493bb2bc8ea912085fb82",
+      "computedHash": "e7d32ea9c8f1f225de3aced9e5e1330404acf58917c941fa18aa8c2eccc0774e",
+      "skillPath": "skills/query-fan-out-coverage/SKILL.md",
+      "source": "RomeoSEO/seo-skills",
+      "sourceType": "github"
+    },
     "react-email": {
       "commit": "bc25053d1a304a5bb959871c634e04f8d58882fb",
       "computedHash": "a8c0238afbc32c6c279b5594cea69e11e53f591dec16bb60d8c77e26fb4bc672",
       "skillPath": "skills/react-email/SKILL.md",
       "source": "resend/react-email",
+      "sourceType": "github"
+    },
+    "reddit-quora-answers": {
+      "commit": "d02c9ddbaded3f88553493bb2bc8ea912085fb82",
+      "computedHash": "5aa941744544ebcfce71e1797fa72cf980ae0f8f46fb10594739e1562c782664",
+      "skillPath": "skills/reddit-quora-answers/SKILL.md",
+      "source": "RomeoSEO/seo-skills",
+      "sourceType": "github"
+    },
+    "reviews-for-ai-answers": {
+      "commit": "d02c9ddbaded3f88553493bb2bc8ea912085fb82",
+      "computedHash": "c338ac711f9c076e814853237b4aa989d2a455d9e22752dfe6f5df1306dfe3c8",
+      "skillPath": "skills/reviews-for-ai-answers/SKILL.md",
+      "source": "RomeoSEO/seo-skills",
+      "sourceType": "github"
+    },
+    "schema-markup": {
+      "commit": "d02c9ddbaded3f88553493bb2bc8ea912085fb82",
+      "computedHash": "81dae598ead4508b4e600a53697ff6b7cbf04a5255b839f61c0fff0552e855a6",
+      "skillPath": "skills/schema-markup/SKILL.md",
+      "source": "RomeoSEO/seo-skills",
+      "sourceType": "github"
+    },
+    "search-intent-match": {
+      "commit": "d02c9ddbaded3f88553493bb2bc8ea912085fb82",
+      "computedHash": "d4bcf8315180eed3ba49c4f2a9fc01dca7a613ea7fa9b2989a2efbe013500e1d",
+      "skillPath": "skills/search-intent-match/SKILL.md",
+      "source": "RomeoSEO/seo-skills",
+      "sourceType": "github"
+    },
+    "seo-blog-writer": {
+      "commit": "d02c9ddbaded3f88553493bb2bc8ea912085fb82",
+      "computedHash": "734367a7c650fee042a532d8258bfc6bcafd05e654a51464137d497cd25bbbd6",
+      "skillPath": "skills/seo-blog-writer/SKILL.md",
+      "source": "RomeoSEO/seo-skills",
+      "sourceType": "github"
+    },
+    "seo-change-monitor": {
+      "commit": "d02c9ddbaded3f88553493bb2bc8ea912085fb82",
+      "computedHash": "4e8851ef39efbcb3212afb8193972cb9863f152b1659f8c01c3c355fe2166d08",
+      "skillPath": "skills/seo-change-monitor/SKILL.md",
+      "source": "RomeoSEO/seo-skills",
+      "sourceType": "github"
+    },
+    "seo-content-brief": {
+      "commit": "d02c9ddbaded3f88553493bb2bc8ea912085fb82",
+      "computedHash": "de669a9c2152d2e4e194fc9cc122568df27c3f01997d2aa2a4f426180a985ad8",
+      "skillPath": "skills/seo-content-brief/SKILL.md",
+      "source": "RomeoSEO/seo-skills",
+      "sourceType": "github"
+    },
+    "seo-content-qa": {
+      "commit": "d02c9ddbaded3f88553493bb2bc8ea912085fb82",
+      "computedHash": "74517a15c570121280c1dbe8df33f5755ee7d713ca0bbdc825e626aa09592b46",
+      "skillPath": "skills/seo-content-qa/SKILL.md",
+      "source": "RomeoSEO/seo-skills",
+      "sourceType": "github"
+    },
+    "seo-opportunity-research": {
+      "commit": "d02c9ddbaded3f88553493bb2bc8ea912085fb82",
+      "computedHash": "625ae39609b27ebd60cad4c293946f845f20b497876c8a632d32e397a3addb77",
+      "skillPath": "skills/seo-opportunity-research/SKILL.md",
+      "source": "RomeoSEO/seo-skills",
+      "sourceType": "github"
+    },
+    "seo-performance-audit": {
+      "commit": "d02c9ddbaded3f88553493bb2bc8ea912085fb82",
+      "computedHash": "cdafc1f4c4a2b65b7d4aebf5e6229b2d4cd76c8d3a20d964e2ba55e080359ed5",
+      "skillPath": "skills/seo-performance-audit/SKILL.md",
+      "source": "RomeoSEO/seo-skills",
+      "sourceType": "github"
+    },
+    "seo-start-here": {
+      "commit": "d02c9ddbaded3f88553493bb2bc8ea912085fb82",
+      "computedHash": "af6f207651d3f892170e7e6e55f99f4edae03e7546cba5f78730d59e94f4eba5",
+      "skillPath": "skills/seo-start-here/SKILL.md",
+      "source": "RomeoSEO/seo-skills",
+      "sourceType": "github"
+    },
+    "seo-strategy-plan": {
+      "commit": "d02c9ddbaded3f88553493bb2bc8ea912085fb82",
+      "computedHash": "bdc11caf745a8d0bbf800edff30ffd3e8a4d78d35d0dc32eb003089ca90416ce",
+      "skillPath": "skills/seo-strategy-plan/SKILL.md",
+      "source": "RomeoSEO/seo-skills",
+      "sourceType": "github"
+    },
+    "site-content-inventory": {
+      "commit": "d02c9ddbaded3f88553493bb2bc8ea912085fb82",
+      "computedHash": "b293df51a56614a518314daa317c6221f924e3c804a36e600d6609be5e6809c4",
+      "skillPath": "skills/site-content-inventory/SKILL.md",
+      "source": "RomeoSEO/seo-skills",
+      "sourceType": "github"
+    },
+    "site-migration-check": {
+      "commit": "d02c9ddbaded3f88553493bb2bc8ea912085fb82",
+      "computedHash": "c935f3766ab4ae2fbc7ce687095ed62e508677a250478cf68bd0329836fc7401",
+      "skillPath": "skills/site-migration-check/SKILL.md",
+      "source": "RomeoSEO/seo-skills",
+      "sourceType": "github"
+    },
+    "sponsored-placement-vetting": {
+      "commit": "d02c9ddbaded3f88553493bb2bc8ea912085fb82",
+      "computedHash": "e7126f58ec0eb0ff4fed3b766b8dab5ad3e6f599aaa926ead8dd22d2785ffb4a",
+      "skillPath": "skills/sponsored-placement-vetting/SKILL.md",
+      "source": "RomeoSEO/seo-skills",
+      "sourceType": "github"
+    },
+    "technical-seo-audit": {
+      "commit": "d02c9ddbaded3f88553493bb2bc8ea912085fb82",
+      "computedHash": "18b16d67a822e07f7974deff2fb04223850207a2d2f4977438d6b0a012d1cd1f",
+      "skillPath": "skills/technical-seo-audit/SKILL.md",
+      "source": "RomeoSEO/seo-skills",
+      "sourceType": "github"
+    },
+    "title-meta-ctr": {
+      "commit": "d02c9ddbaded3f88553493bb2bc8ea912085fb82",
+      "computedHash": "473e6ae3a5695e6e7955d273256133a3e003f876839d1af5c57856d6f12f5ff6",
+      "skillPath": "skills/title-meta-ctr/SKILL.md",
+      "source": "RomeoSEO/seo-skills",
+      "sourceType": "github"
+    },
+    "topic-cluster-map": {
+      "commit": "d02c9ddbaded3f88553493bb2bc8ea912085fb82",
+      "computedHash": "1cd2b2ae8b89adb7881f7ef01f2b38766c1291033e7b57104c459cb174dd9baa",
+      "skillPath": "skills/topic-cluster-map/SKILL.md",
+      "source": "RomeoSEO/seo-skills",
+      "sourceType": "github"
+    },
+    "xml-sitemap-check": {
+      "commit": "d02c9ddbaded3f88553493bb2bc8ea912085fb82",
+      "computedHash": "adbea72fee81bd9d723d5f48efdbc5d622012a39091b8bab3831bcda1ac48636",
+      "skillPath": "skills/xml-sitemap-check/SKILL.md",
+      "source": "RomeoSEO/seo-skills",
+      "sourceType": "github"
+    },
+    "youtube-for-ai-answers": {
+      "commit": "d02c9ddbaded3f88553493bb2bc8ea912085fb82",
+      "computedHash": "78acdfe2b92f6d5b37eb8d85acf214c2eccb9e700cd6cda18b86bba7b2cbac97",
+      "skillPath": "skills/youtube-for-ai-answers/SKILL.md",
+      "source": "RomeoSEO/seo-skills",
       "sourceType": "github"
     }
   },

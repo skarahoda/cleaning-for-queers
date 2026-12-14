@@ -14,7 +14,7 @@ export function QuoteBand() {
             className: "text-cream max-sm:text-base max-sm:leading-[1.55]",
           })}
         >
-          Free estimate · reply within 24 hours
+          Free estimate for your Toronto home · reply within 24 hours
         </p>
       </div>
       <ButtonLink to="/quote" variant="accent">

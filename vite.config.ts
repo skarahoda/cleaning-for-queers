@@ -13,6 +13,7 @@ export default defineConfig({
     tanstackStart({ importProtection: { behavior: "error" } }),
     nitro({
       preset: "node-server",
+      plugins: ["./src/data/public-site.server.ts"],
       prerender: { routes: ["/", "/about", "/services"], failOnError: true },
     }),
     viteReact(),

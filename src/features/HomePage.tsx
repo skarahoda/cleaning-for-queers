@@ -1,5 +1,6 @@
 import { cx } from "class-variance-authority";
 import { ButtonLink } from "#core";
+import { cleaningStartingPrices } from "#data";
 import { Spiral } from "#icons";
 import { text } from "#theme";
 
@@ -15,21 +16,21 @@ const services = [
     title: "Recurring clean",
     mobile: "Weekly, every 2 weeks or monthly.",
     desktop: "Weekly, every 2 weeks or monthly. Same cleaner, same care, every time.",
-    price: 160,
+    price: cleaningStartingPrices.recurring,
     accent: false,
   },
   {
-    title: "First-time reset",
+    title: "First-time reset (deep clean)",
     mobile: "A deep top-to-bottom clean.",
     desktop: "A deep top-to-bottom clean to get your home back to baseline.",
-    price: 230,
+    price: cleaningStartingPrices.firstTime,
     accent: true,
   },
   {
     title: "Move-in / move-out",
     mobile: "Spotless for keys or unpacking.",
     desktop: "Hand back the keys — or start fresh — with a spotless, empty home.",
-    price: 280,
+    price: cleaningStartingPrices.moveInOut,
     accent: false,
   },
 ];
@@ -81,9 +82,7 @@ export function HomePage() {
             Home cleaning · Toronto<span className="hidden sm:inline"> · Queer-owned</span>
           </p>
           <h1 className={cx([largeDisplay, "max-sm:tracking-[-1px]"])}>
-            A clean home,
-            <br />
-            no judgement.
+            Judgement-free home cleaning in Toronto
           </h1>
           <p className={cx([largeBody, "max-w-[560px] text-charcoal"])}>
             <span className="sm:hidden">
@@ -122,9 +121,6 @@ export function HomePage() {
             ])}
           >
             Safe space
-          </p>
-          <p className={cx([label, "absolute bottom-4 left-4 opacity-60 sm:bottom-6 sm:left-6"])}>
-            Photo · Soap foam close-up
           </p>
         </div>
       </section>
@@ -262,9 +258,6 @@ export function HomePage() {
             focusable="false"
             className="absolute top-[91px] left-[49.6%] size-[252px] opacity-12 sm:top-[32.5%] sm:left-[37%] sm:size-[90%]"
           />
-          <p className={cx([label, "absolute bottom-4 left-4 opacity-60 sm:bottom-6 sm:left-6"])}>
-            Photo · Portrait of the cleaner
-          </p>
         </div>
         <div className="flex flex-col gap-5 sm:gap-6">
           <p className={label}>About</p>
@@ -306,10 +299,7 @@ export function HomePage() {
           Ready for a lighter week?
         </h2>
         <p className={cx([largeBody, "text-cream"])}>
-          <span className="sm:hidden">Your estimate within 24 hours.</span>
-          <span className="hidden sm:inline">
-            Tell me about your home and I'll send your estimate within 24 hours.
-          </span>
+          Tell me about your Toronto home and I’ll send your estimate within 24 hours.
         </p>
         <div className="grid sm:block">
           <ButtonLink to="/quote" variant="accent">

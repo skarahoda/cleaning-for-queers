@@ -1,4 +1,5 @@
 export { requireSession, signIn, signOut } from "./auth.functions";
+export { canonicalLink } from "./public-site";
 export {
   AddOnId,
   BathroomCount,
@@ -39,4 +40,11 @@ export {
   type QuoteSubmission,
   type SavedQuoteDetails,
 } from "./quote.schema";
-export { addOns, formatRate, services, type Rate, type Service } from "./services.constants";
+export {
+  addOns,
+  cleaningStartingPrices,
+  formatRate,
+  services,
+  type Rate,
+  type Service,
+} from "./services.constants";

@@ -41,6 +41,15 @@ export type Service = {
   note?: string;
 };
 
+const firstTimeStartingPrice = 230;
+const moveInOutSurcharge = 50;
+
+export const cleaningStartingPrices = {
+  recurring: 160,
+  firstTime: firstTimeStartingPrice,
+  moveInOut: firstTimeStartingPrice + moveInOutSurcharge,
+} as const;
+
 export const services: Service[] = [
   {
     id: ServiceId.recurring,
@@ -48,7 +57,7 @@ export const services: Service[] = [
     title: "Recurring clean",
     description: "Weekly, every 2 weeks or monthly. Same cleaner, same care.",
     prices: [
-      { label: "Up to 2 bed / 1 bath", amount: 160 },
+      { label: "Up to 2 bed / 1 bath", amount: cleaningStartingPrices.recurring },
       { label: "2 bed / 2 bath", amount: 180 },
       { label: "Larger homes", amount: 240, kind: "starting" },
     ],
@@ -93,10 +102,10 @@ export const services: Service[] = [
   {
     id: ServiceId.firstTime,
     jump: "First-time",
-    title: "First-time reset",
+    title: "First-time reset (deep clean)",
     description: "A deep, top-to-bottom clean to get your home back to baseline.",
     prices: [
-      { label: "1 bedroom", amount: 230 },
+      { label: "1 bedroom", amount: cleaningStartingPrices.firstTime },
       { label: "2 bedroom", amount: 280 },
       { label: "3+ bedroom", amount: 320, kind: "starting" },
     ],
@@ -140,7 +149,7 @@ export const services: Service[] = [
     jump: "Move-in/out",
     title: "Move-in / move-out",
     description: "An empty home, cleaned for the keys or for unpacking.",
-    prices: [{ label: "Any size", amount: 50, kind: "reset" }],
+    prices: [{ label: "Any size", amount: moveInOutSurcharge, kind: "reset" }],
     groups: [
       {
         title: "KITCHEN",

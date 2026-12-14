@@ -2,7 +2,12 @@ import { cx } from "class-variance-authority";
 import { AddOnTile } from "#core";
 import { PageIntro, QuoteBand } from "#blocks";
 import { ServiceCard } from "./components";
-import { formatRate, type addOns as catalogAddOns, type Service } from "#data";
+import {
+  cleaningStartingPrices,
+  formatRate,
+  type addOns as catalogAddOns,
+  type Service,
+} from "#data";
 import { Plus } from "#icons";
 import { text } from "#theme";
 
@@ -43,18 +48,22 @@ export function ServicesPage({
   return (
     <main className="grow bg-cream text-forest">
       <PageIntro
-        label="Services &amp; prices"
+        label="Queer-owned cleaning"
         description={
           <>
+            Recurring cleaning{" "}
+            {formatRate({ amount: cleaningStartingPrices.recurring, kind: "starting" })}, deep
+            cleaning {formatRate({ amount: cleaningStartingPrices.firstTime, kind: "starting" })},
+            and move-in or move-out cleaning{" "}
+            {formatRate({ amount: cleaningStartingPrices.moveInOut, kind: "starting" })}.{" "}
             <span className="hidden sm:inline">
-              Every clean includes kitchen, bathrooms, dusting, floors and tidying.{" "}
+              Whole-home cleans include kitchen, bathrooms, dusting, floors and tidying.{" "}
             </span>
-            Prices are starting points — your quote is confirmed before I come.
+            I’ll confirm your quote before I come.
           </>
         }
       >
-        Honest prices,
-        <br className="hidden sm:block" /> thorough cleans.
+        Toronto home cleaning services and prices
       </PageIntro>
 
       <nav

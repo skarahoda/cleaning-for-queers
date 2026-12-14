@@ -1,12 +1,13 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { addOns, services } from "#data";
+import { addOns, canonicalLink, services } from "#data";
 import { ServicesPage } from "#features";
 
 export const Route = createFileRoute("/_public/services")({
   loader: () => ({ services, addOns }),
   head: () => ({
+    links: [canonicalLink("/services")],
     meta: [
-      { title: "Services | Cleaning for Queers" },
+      { title: "Toronto Home Cleaning & Prices | Cleaning for Queers" },
       {
         name: "description",
         content:
