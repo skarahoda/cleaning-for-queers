@@ -42,8 +42,8 @@ const steps = [
   },
   {
     title: "I confirm",
-    mobile: "Price and time within 24 hours.",
-    desktop: "I reply within 24 hours with your price and available times.",
+    mobile: "Price and time within 48 hours.",
+    desktop: "I reply within 48 hours with your price and available times.",
   },
   {
     title: "I clean",
@@ -306,9 +306,9 @@ export function HomePage() {
           Ready for a lighter week?
         </h2>
         <p className={cx([largeBody, "text-cream"])}>
-          <span className="sm:hidden">Your estimate within 24 hours.</span>
+          <span className="sm:hidden">Your estimate within 48 hours.</span>
           <span className="hidden sm:inline">
-            Tell me about your home and I'll send your estimate within 24 hours.
+            Tell me about your home and I'll send your estimate within 48 hours.
           </span>
         </p>
         <div className="grid sm:block">

@@ -13,10 +13,10 @@ export function QuoteSuccess() {
       </h1>
       <p className={cx([text({ variant: "body-l" }), "max-w-[640px] text-charcoal"])}>
         <span className="sm:hidden">
-          I'll reply within 24 hours with your confirmed price and time.
+          I'll reply within 48 hours with your confirmed price and time.
         </span>
         <span className="hidden sm:inline">
-          I'll look over the details and reply within 24 hours with your confirmed price and time.
+          I'll look over the details and reply within 48 hours with your confirmed price and time.
           Keep an eye on your inbox (and spam folder, just in case).
         </span>
       </p>

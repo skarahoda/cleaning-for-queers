@@ -147,7 +147,7 @@ export function QuoteForm({
           <h1 className={text({ variant: "display-l" })}>Let’s get your home sorted.</h1>
           <p className={text({ variant: "body-l" }) + " text-charcoal"}>
             Answer a few questions and see your estimate update as you go. I’ll confirm the final
-            price within 24 hours. No payment needed.
+            price within 48 hours. No payment needed.
           </p>
         </header>
         <form
