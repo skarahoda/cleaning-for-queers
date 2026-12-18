@@ -1,6 +1,7 @@
 export { AddOnTile } from "./AddOnTile";
 export { Button } from "./Button";
 export { ButtonLink } from "./ButtonLink";
+export { Card } from "./Card";
 export { Checkbox } from "./Checkbox";
 export { Chip } from "./Chip";
 export { Choice } from "./Choice";

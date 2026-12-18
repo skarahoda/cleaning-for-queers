@@ -29,11 +29,17 @@ function formatAddress({ address, unit }: Pick<QuoteRequest, "address" | "unit">
 function RequestEntries({ requests }: Pick<QuoteRequests, "requests">) {
   return (
     <>
-      <ul role="list" className="grid gap-3 sm:hidden">
+      <ul
+        role="list"
+        aria-label="Quote request results"
+        data-scroll-restoration-id="quote-requests-mobile"
+        tabIndex={0}
+        className="min-h-0 divide-y divide-line overflow-auto overscroll-contain bg-white focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-forest sm:hidden"
+      >
         {requests.map((request) => (
           <li
             key={request.id}
-            className="relative grid gap-3 rounded-lg border border-line p-4 hover:bg-sage/40 focus-within:bg-sage/40"
+            className="relative grid gap-3 p-4 hover:bg-sage/40 focus-within:bg-sage/40"
           >
             <Requester request={request} />
             <dl className="grid gap-2">
@@ -54,21 +60,16 @@ function RequestEntries({ requests }: Pick<QuoteRequests, "requests">) {
         ))}
       </ul>
 
-      <div className="hidden sm:block">
-        <Table aria-label="Quote requests" fixedLayout>
-          <colgroup>
-            <col />
-            <col className="w-[clamp(12rem,32vw,20rem)]" />
-            <col className="w-40" />
-          </colgroup>
-          <TableHead sticky>
+      <div className="hidden min-h-0 flex-col overflow-hidden rounded-lg border border-line [--table-columns:minmax(0,1fr)_clamp(12rem,32vw,20rem)_10rem] sm:flex">
+        <Table aria-label="Quote requests" scrollable>
+          <TableHead>
             <TableRow>
               <TableHeaderCell>Requester</TableHeaderCell>
               <TableHeaderCell>Address</TableHeaderCell>
               <TableHeaderCell>Submitted</TableHeaderCell>
             </TableRow>
           </TableHead>
-          <TableBody>
+          <TableBody data-scroll-restoration-id="quote-requests" tabIndex={0}>
             {requests.map((request) => (
               <TableRow key={request.id} interactive>
                 <TableCell>
@@ -105,15 +106,7 @@ export function QuoteRequestsPage({ result }: { result: QuoteRequests | null }) 
       )}
       {result && result.requests.length > 0 && (
         <>
-          <div
-            data-scroll-restoration-id="quote-requests"
-            role="region"
-            aria-label="Quote request results"
-            tabIndex={0}
-            className="min-h-0 flex-1 overflow-auto overscroll-contain focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-forest sm:rounded-lg sm:border sm:border-line"
-          >
-            <RequestEntries requests={result.requests} />
-          </div>
+          <RequestEntries requests={result.requests} />
           <RequestsPagination page={result.page} size={result.size} total={result.total} />
         </>
       )}

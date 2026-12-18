@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { Card } from "#core";
 import { SubmissionTime } from "#blocks";
 import {
   addOns,
@@ -25,10 +26,10 @@ const preferredDate = new Intl.DateTimeFormat("en-CA", {
 
 function DetailSection({ title, children }: { title: string; children: ReactNode }) {
   return (
-    <section className="grid gap-4 rounded-xl border border-line p-4 sm:p-6">
+    <Card as="section">
       <h2 className={text({ variant: "heading-s" })}>{title}</h2>
       {children}
-    </section>
+    </Card>
   );
 }
 
