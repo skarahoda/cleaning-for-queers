@@ -99,12 +99,12 @@ export function QuoteForm({
     resolver: zodResolver(quoteFormSchema, undefined, { raw: true }),
   });
   const estimate = useWatch({ control, compute: getEstimate });
-  const [dates, bedrooms, bathrooms, frequency, condition, pets] = useWatch({
+  const [dates, condition, pets] = useWatch({
     control,
-    name: ["dates", "bedrooms", "bathrooms", "frequency", "condition", "pets"],
+    name: ["dates", "condition", "pets"],
   });
   const { availableAddOns, service, conditionPriceDifference } = estimate;
-  const equipmentOptional = service.id === ServiceId.moveInOut;
+  const isMoveInOut = service.id === ServiceId.moveInOut;
   // Keep submission disabled until React attaches the form handler.
   const [submitButton, setSubmitButton] = useState<HTMLButtonElement | null>(null);
   const dateField = useRef<HTMLDivElement>(null);
@@ -210,6 +210,7 @@ export function QuoteForm({
                       onChange={() => {
                         field.onChange(option.value);
                         if (option.value === ServiceId.moveInOut) {
+                          setValue("frequency", Frequency.once);
                           clearErrors("equipment");
                           setValue(
                             "addOns",
@@ -227,25 +228,27 @@ export function QuoteForm({
                 </>
               )}
             />
-            <Field
-              control={control}
-              name="frequency"
-              label="How often?"
-              layout="group"
-              render={({ field }) => (
-                <>
-                  {frequencyOptions.map((option) => (
-                    <Choice
-                      key={option.value}
-                      {...option}
-                      name={field.name}
-                      checked={field.value === option.value}
-                      onChange={() => field.onChange(option.value)}
-                    />
-                  ))}
-                </>
-              )}
-            />
+            {!isMoveInOut && (
+              <Field
+                control={control}
+                name="frequency"
+                label="How often?"
+                layout="group"
+                render={({ field }) => (
+                  <>
+                    {frequencyOptions.map((option) => (
+                      <Choice
+                        key={option.value}
+                        {...option}
+                        name={field.name}
+                        checked={field.value === option.value}
+                        onChange={() => field.onChange(option.value)}
+                      />
+                    ))}
+                  </>
+                )}
+              />
+            )}
             {service.id === ServiceId.firstTime && (
               <p className="flex items-start gap-2 rounded-xl bg-mint px-4 py-3 text-sm font-bold">
                 <SpiralIcon
@@ -363,11 +366,11 @@ export function QuoteForm({
           >
             <div className="grid gap-2 rounded-xl bg-mint p-4 text-sm">
               <p className="font-extrabold">
-                {equipmentOptional ? "Optional" : "Required"} · Vacuum &amp; mop
+                {isMoveInOut ? "Preferred" : "Required"} · Vacuum &amp; mop
               </p>
               <p>
-                {equipmentOptional
-                  ? "Leave the box unchecked and I’ll bring a vacuum and mop for your move-in/out clean."
+                {isMoveInOut
+                  ? "Please have your vacuum and mop ready if you can. If they’re already packed or unavailable, I can bring mine."
                   : "Please have a working vacuum (emptied and charged) and a mop ready."}{" "}
                 I bring all the cleaning products, cloths and brushes.
               </p>
@@ -516,11 +519,10 @@ export function QuoteForm({
         </form>
       </div>
       <Estimate
-        values={{ dates, bedrooms, bathrooms }}
+        dates={dates}
         estimate={estimate}
-        frequency={getFrequencyLabel(frequency)}
-        condition={getConditionLabel(condition)}
-        pets={pets === Pets.none ? undefined : getPetsLabel(pets)}
+        condition={condition}
+        pets={pets}
         submitButton={submitButton}
       />
     </div>

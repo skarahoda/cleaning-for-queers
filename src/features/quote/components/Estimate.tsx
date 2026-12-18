@@ -2,8 +2,16 @@ import { Spiral as SpiralIcon } from "#icons";
 import { useEffect, useRef, useState } from "react";
 import { button } from "#core";
 import { text } from "#theme";
-import { formatRate, getPreferredTimeLabel } from "#data";
-import type { getEstimate, QuoteValues } from "./quote";
+import {
+  formatRate,
+  getPreferredTimeLabel,
+  getFrequencyLabel,
+  getConditionLabel,
+  getPetsLabel,
+  Pets,
+  type Condition,
+} from "#data";
+import type { Estimate as QuoteEstimate, QuoteValues } from "./quote";
 
 const dollars = new Intl.NumberFormat("en-CA", {
   style: "currency",
@@ -12,7 +20,7 @@ const dollars = new Intl.NumberFormat("en-CA", {
 });
 const shortDate = new Intl.DateTimeFormat("en-CA", { month: "short", day: "numeric" });
 
-function Total({ estimate }: { estimate: ReturnType<typeof getEstimate> }) {
+function Total({ estimate }: { estimate: QuoteEstimate }) {
   return (
     <>
       {estimate.starting && "From "}
@@ -22,14 +30,13 @@ function Total({ estimate }: { estimate: ReturnType<typeof getEstimate> }) {
 }
 
 type SummaryProps = {
-  values: Pick<QuoteValues, "dates" | "bedrooms" | "bathrooms">;
-  estimate: ReturnType<typeof getEstimate>;
-  frequency?: string;
-  condition?: string;
-  pets?: string;
+  dates: QuoteValues["dates"];
+  estimate: QuoteEstimate;
+  condition: Condition;
+  pets: Pets;
 };
 
-function EstimateDetails({ values, estimate, frequency, condition, pets }: SummaryProps) {
+function EstimateDetails({ dates, estimate, condition, pets }: SummaryProps) {
   return (
     <div className="relative grid min-w-0 grid-cols-[minmax(0,1fr)] gap-4 text-sm wrap-anywhere text-white">
       <dl className="grid gap-3">
@@ -39,7 +46,8 @@ function EstimateDetails({ values, estimate, frequency, condition, pets }: Summa
             <br />
             {estimate.rate.kind === "hour"
               ? "3-hour minimum"
-              : `${values.bedrooms} bed · ${values.bathrooms} bath · ${frequency?.toLowerCase() ?? ""}`}
+              : `${estimate.bedrooms} bed · ${estimate.bathrooms} bath`}
+            {estimate.frequency && ` · ${getFrequencyLabel(estimate.frequency).toLowerCase()}`}
           </dt>
           <dd>
             {estimate.rate.kind === "starting" && "From "}
@@ -54,7 +62,7 @@ function EstimateDetails({ values, estimate, frequency, condition, pets }: Summa
         ))}
       </dl>
       <ul className="grid gap-2 border-t border-white/25 pt-3">
-        {values.dates.map(({ date, time }) => (
+        {dates.map(({ date, time }) => (
           <li key={date} className="flex items-start gap-2">
             <SpiralIcon
               aria-hidden="true"
@@ -72,7 +80,10 @@ function EstimateDetails({ values, estimate, frequency, condition, pets }: Summa
             focusable="false"
             className="mt-0.5 size-3.5 shrink-0 text-mint"
           />
-          <span>{[condition, pets].filter(Boolean).join(" · ")}</span>
+          <span>
+            {getConditionLabel(condition)}
+            {pets !== Pets.none && ` · ${getPetsLabel(pets)}`}
+          </span>
         </li>
       </ul>
       <div

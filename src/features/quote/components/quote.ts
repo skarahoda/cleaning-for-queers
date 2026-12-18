@@ -81,6 +81,20 @@ function getServiceRate(
   }
 }
 
+export type Estimate = {
+  service: Service;
+  bedrooms: number;
+  bathrooms: number;
+  frequency: Frequency | undefined;
+  rate: Rate;
+  base: number;
+  extras: (typeof addOns)[number][];
+  total: number;
+  starting: boolean;
+  availableAddOns: typeof selectableAddOns;
+  conditionPriceDifference: number;
+};
+
 export function getEstimate(values: QuoteValues) {
   const service = services.find((item) => item.id === values.service) ?? firstTimeService;
   const bedrooms = Number(values.bedrooms);
@@ -111,6 +125,9 @@ export function getEstimate(values: QuoteValues) {
 
   return {
     service,
+    bedrooms,
+    bathrooms,
+    frequency: service.id === ServiceId.moveInOut ? undefined : values.frequency,
     rate,
     base,
     extras,
@@ -118,5 +135,5 @@ export function getEstimate(values: QuoteValues) {
     starting,
     availableAddOns,
     conditionPriceDifference,
-  };
+  } satisfies Estimate;
 }
