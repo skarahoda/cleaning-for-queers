@@ -105,10 +105,10 @@ export function getPreferredTimeLabel(value: PreferredTime) {
 export function getConditionLabel(value: Condition) {
   switch (value) {
     case Condition.tidy:
-      return "Pretty tidy";
+      return "Mostly kept up";
     case Condition.livedIn:
-      return "Lived-in";
+      return "Some buildup, needs extra care";
     case Condition.heavy:
-      return "Needs extra love";
+      return "Needs a full reset";
   }
 }
