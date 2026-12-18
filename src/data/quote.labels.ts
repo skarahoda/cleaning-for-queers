@@ -92,7 +92,7 @@ export function getPreferredTimeLabel(value: PreferredTime) {
     case PreferredTime.afternoon:
       return "Afternoon · 12–4";
     case PreferredTime.flexible:
-      return "Flexible";
+      return "Any time";
   }
 }
 

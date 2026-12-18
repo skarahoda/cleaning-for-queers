@@ -61,11 +61,10 @@ export function QuoteNotificationEmail({
     {
       title: "Scheduling",
       fields: [
-        [
-          "Preferred dates",
-          quote.dates.map((date) => dateFormat.format(new Date(date))).join(", "),
-        ],
-        ["Preferred time", getPreferredTimeLabel(quote.time)],
+        ...quote.dates.map(({ date, time }) => [
+          dateFormat.format(new Date(date)),
+          getPreferredTimeLabel(time),
+        ]),
         ["Other notes", quote.notes],
       ],
     },

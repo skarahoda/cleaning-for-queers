@@ -122,17 +122,15 @@ export function QuoteRequestDetailPage({
 
         <DetailSection title="Scheduling">
           <dl className="grid gap-3">
-            <DetailField label="Preferred dates">
+            <DetailField label="Preferred dates and times">
               <ul role="list" className="space-y-1">
-                {request.preferred_dates.map((date) => (
+                {request.preferred_dates.map(({ date, time }) => (
                   <li key={date}>
-                    <time dateTime={date}>{preferredDate.format(new Date(date))}</time>
+                    <time dateTime={date}>{preferredDate.format(new Date(date))}</time> ·{" "}
+                    {getPreferredTimeLabel(time)}
                   </li>
                 ))}
               </ul>
-            </DetailField>
-            <DetailField label="Preferred time">
-              {getPreferredTimeLabel(request.preferred_time)}
             </DetailField>
           </dl>
         </DetailSection>

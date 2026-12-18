@@ -31,8 +31,13 @@ export const quoteSchema = z.strictObject({
   products: z.enum(Products),
   allergies: optionalText,
   access: optionalText,
-  dates: z.array(z.iso.date()).min(1, "Select at least one date starting tomorrow."),
-  time: z.enum(PreferredTime),
+  dates: z
+    .array(z.strictObject({ date: z.iso.date(), time: z.enum(PreferredTime) }))
+    .min(1, "Select at least one date starting tomorrow.")
+    .refine(
+      (dates) => new Set(dates.map(({ date }) => date)).size === dates.length,
+      "Select each date only once.",
+    ),
   name: z.string().trim().min(1, "Enter your name.").max(4000),
   email: z
     .string()

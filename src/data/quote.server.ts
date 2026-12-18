@@ -75,8 +75,7 @@ type QuoteRequestDetails = QuoteRequestSummary &
   > & {
     home_type: SavedQuoteDetails["home"];
     home_condition: SavedQuoteDetails["condition"];
-    preferred_time: SavedQuoteDetails["time"];
-    preferred_dates: string[];
+    preferred_dates: SavedQuoteDetails["dates"];
     bedrooms: number;
     bathrooms: number;
     access_notes: string | null;
@@ -94,7 +93,7 @@ export async function readQuoteRequest(id: string) {
   const { data: request, error } = await supabase
     .from("quote_requests")
     .select(
-      "id, created_at, name, email, pronouns, phone, address, unit, service, frequency, home_type, home_condition, bedrooms, bathrooms, pets, products, preferred_dates, preferred_time, allergies, access_notes, notes, addon_oven, addon_fridge, addon_windows, addon_laundry, addon_organizing",
+      "id, created_at, name, email, pronouns, phone, address, unit, service, frequency, home_type, home_condition, bedrooms, bathrooms, pets, products, preferred_dates, allergies, access_notes, notes, addon_oven, addon_fridge, addon_windows, addon_laundry, addon_organizing",
     )
     .eq("id", id)
     .maybeSingle()
@@ -184,7 +183,7 @@ export async function sendQuote(quote: SavedQuoteDetails, photos: File[]) {
   if (!supabase) throw new Error("Quote submission is unavailable.");
 
   const today = torontoDate.format(new Date());
-  if (quote.dates.some((date) => date <= today)) {
+  if (quote.dates.some(({ date }) => date <= today)) {
     // A retry after midnight can refer to a request that was already saved.
     const { data, error } = await supabase
       .from("quote_requests")
@@ -199,7 +198,7 @@ export async function sendQuote(quote: SavedQuoteDetails, photos: File[]) {
     throw new Error("Select dates starting tomorrow.");
   }
 
-  const preferredDates = [...new Set(quote.dates)].sort();
+  const preferredDates = [...quote.dates].sort((a, b) => a.date.localeCompare(b.date));
   const { data, error } = await supabase
     .from("quote_requests")
     .upsert(
@@ -211,7 +210,6 @@ export async function sendQuote(quote: SavedQuoteDetails, photos: File[]) {
         home_condition: quote.condition,
         pets: quote.pets,
         products: quote.products,
-        preferred_time: quote.time,
         bedrooms: Number(quote.bedrooms),
         bathrooms: Number(quote.bathrooms),
         preferred_dates: preferredDates,

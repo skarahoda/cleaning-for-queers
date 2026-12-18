@@ -8,14 +8,12 @@ import {
   Condition,
   Pets,
   Products,
-  PreferredTime,
   getFrequencyLabel,
   getHomeTypeLabel,
   getBedroomCountLabel,
   getBathroomCountLabel,
   getPetsLabel,
   getProductsLabel,
-  getPreferredTimeLabel,
   getConditionLabel,
   quotePhotosSchema,
   quoteSchema,
@@ -34,9 +32,7 @@ import {
   AddOnTile,
   button,
   dateKey,
-  DatePicker,
   Checkbox,
-  Chip,
   Choice,
   Field,
   FieldError,
@@ -47,6 +43,7 @@ import {
 import { text } from "#theme";
 import { tomorrowInToronto } from "#utils";
 import { Estimate } from "./Estimate";
+import { QuoteDates } from "./QuoteDates";
 import { QuotePhotos } from "./QuotePhotos";
 import { QuoteSection } from "./QuoteSection";
 import { QuoteSuccess } from "./QuoteSuccess";
@@ -61,7 +58,6 @@ const bedroomOptions = choices(BedroomCount, getBedroomCountLabel);
 const bathroomOptions = choices(BathroomCount, getBathroomCountLabel);
 const petOptions = choices(Pets, getPetsLabel);
 const productOptions = choices(Products, getProductsLabel);
-const timeOptions = choices(PreferredTime, getPreferredTimeLabel);
 const twoColumns = "grid items-start gap-4 sm:grid-cols-2";
 
 const quoteFormSchema = quoteSchema.omit({ id: true }).extend({
@@ -73,7 +69,7 @@ const quoteFormSchema = quoteSchema.omit({ id: true }).extend({
     .boolean()
     .refine((value) => value, "Please confirm you have a working vacuum and mop"),
   dates: quoteSchema.shape.dates.refine(
-    (dates) => dates.every((date) => date >= dateKey(tomorrowInToronto())),
+    (dates) => dates.every(({ date }) => date >= dateKey(tomorrowInToronto())),
     "Select at least one date starting tomorrow.",
   ),
   photos: quotePhotosSchema,
@@ -90,7 +86,6 @@ export function QuoteForm({
 }) {
   const {
     control,
-    getFieldState,
     handleSubmit,
     getValues,
     setValue,
@@ -101,9 +96,9 @@ export function QuoteForm({
     resolver: zodResolver(quoteFormSchema, undefined, { raw: true }),
   });
   const estimate = useWatch({ control, compute: getEstimate });
-  const [dates, bedrooms, bathrooms, frequency, time, condition, pets] = useWatch({
+  const [dates, bedrooms, bathrooms, frequency, condition, pets] = useWatch({
     control,
-    name: ["dates", "bedrooms", "bathrooms", "frequency", "time", "condition", "pets"],
+    name: ["dates", "bedrooms", "bathrooms", "frequency", "condition", "pets"],
   });
   const { availableAddOns, service, conditionPriceDifference } = estimate;
   // Keep submission disabled until React attaches the form handler.
@@ -132,7 +127,7 @@ export function QuoteForm({
           type="submit"
           ref={setSubmitButton}
           disabled={!available || !submitButton || isSubmitting}
-          className={button() + " w-full whitespace-normal text-center"}
+          className={button() + " w-full whitespace-normal! text-center"}
         >
           {isSubmitting ? "Sending…" : "Send my quote request"}
         </button>
@@ -413,67 +408,22 @@ export function QuoteForm({
           <QuoteSection
             number={5}
             title="Date & time"
-            description="Pick any dates that work for you, starting tomorrow. I’ll confirm."
+            description="Pick dates starting tomorrow and choose a preferred time for each. I’ll confirm."
           >
-            <div className="grid items-start gap-5 lg:grid-cols-[minmax(0,350px)_minmax(0,1fr)] lg:gap-7">
-              <div ref={dateField} tabIndex={-1} className="grid gap-2">
-                <Controller
-                  control={control}
-                  name="dates"
-                  render={({ field, fieldState }) => (
-                    <>
-                      {" "}
-                      <DatePicker
-                        minDate={tomorrow}
-                        value={field.value}
-                        onChange={field.onChange}
-                      />{" "}
-                      {fieldState.error?.message && (
-                        <FieldError>{fieldState.error.message}</FieldError>
-                      )}
-                    </>
-                  )}
-                />
-              </div>
-              <div className="grid gap-5">
-                <Field
-                  control={control}
-                  name="time"
-                  label="Preferred time"
-                  layout="group"
-                  render={({ field }) => (
-                    <>
-                      {timeOptions.map((option) => (
-                        <Choice
-                          key={option.value}
-                          {...option}
-                          name={field.name}
-                          checked={field.value === option.value}
-                          onChange={() => field.onChange(option.value)}
-                        />
-                      ))}
-                    </>
-                  )}
-                />
-              </div>
+            <div ref={dateField} tabIndex={-1} className="grid min-w-0 gap-2">
+              <Controller
+                control={control}
+                name="dates"
+                render={({ field, fieldState }) => (
+                  <>
+                    <QuoteDates minDate={tomorrow} value={field.value} onChange={field.onChange} />
+                    {fieldState.error?.message && (
+                      <FieldError>{fieldState.error.message}</FieldError>
+                    )}
+                  </>
+                )}
+              />
             </div>
-            {!!dates.length && (
-              <div className="flex flex-wrap gap-2" aria-label="Selected dates">
-                {dates.map((date) => (
-                  <Chip
-                    key={date}
-                    label={date}
-                    onRemove={() =>
-                      setValue(
-                        "dates",
-                        dates.filter((item) => item !== date),
-                        { shouldValidate: Boolean(getFieldState("dates").error) },
-                      )
-                    }
-                  />
-                ))}
-              </div>
-            )}
           </QuoteSection>
           <QuoteSection
             number={6}
@@ -557,7 +507,6 @@ export function QuoteForm({
         values={{ dates, bedrooms, bathrooms }}
         estimate={estimate}
         frequency={getFrequencyLabel(frequency)}
-        preferredTime={getPreferredTimeLabel(time)}
         condition={getConditionLabel(condition)}
         pets={pets === Pets.none ? undefined : getPetsLabel(pets)}
         submitButton={submitButton}

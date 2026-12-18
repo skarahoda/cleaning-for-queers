@@ -2,7 +2,7 @@ import { Spiral as SpiralIcon } from "#icons";
 import { useEffect, useRef, useState } from "react";
 import { button } from "#core";
 import { text } from "#theme";
-import { formatRate } from "#data";
+import { formatRate, getPreferredTimeLabel } from "#data";
 import type { getEstimate, QuoteValues } from "./quote";
 
 const dollars = new Intl.NumberFormat("en-CA", {
@@ -25,22 +25,11 @@ type SummaryProps = {
   values: Pick<QuoteValues, "dates" | "bedrooms" | "bathrooms">;
   estimate: ReturnType<typeof getEstimate>;
   frequency?: string;
-  preferredTime?: string;
   condition?: string;
   pets?: string;
 };
 
-function EstimateDetails({
-  values,
-  estimate,
-  frequency,
-  preferredTime,
-  condition,
-  pets,
-}: SummaryProps) {
-  const dates = values.dates
-    .map((date) => shortDate.format(new Date(date + "T12:00:00")))
-    .join(", ");
+function EstimateDetails({ values, estimate, frequency, condition, pets }: SummaryProps) {
   return (
     <div className="relative grid min-w-0 grid-cols-[minmax(0,1fr)] gap-4 text-sm wrap-anywhere text-white">
       <dl className="grid gap-3">
@@ -65,19 +54,18 @@ function EstimateDetails({
         ))}
       </dl>
       <ul className="grid gap-2 border-t border-white/25 pt-3">
-        {dates && (
-          <li className="flex items-start gap-2">
+        {values.dates.map(({ date, time }) => (
+          <li key={date} className="flex items-start gap-2">
             <SpiralIcon
               aria-hidden="true"
               focusable="false"
               className="mt-0.5 size-3.5 shrink-0 text-mint"
             />
             <span>
-              {dates}
-              {preferredTime && ` · ${preferredTime}`}
+              {shortDate.format(new Date(date + "T12:00:00"))} · {getPreferredTimeLabel(time)}
             </span>
           </li>
-        )}
+        ))}
         <li className="flex items-start gap-2">
           <SpiralIcon
             aria-hidden="true"
