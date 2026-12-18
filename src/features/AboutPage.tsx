@@ -37,7 +37,7 @@ const firstVisit = [
   ],
   [
     "I bring products; you have a vacuum & mop ready.",
-    "I arrive on time with cleaning products, cloths and brushes. You provide a working vacuum and mop.",
+    "I arrive on time with cleaning products, cloths and brushes. You provide a working vacuum and mop for every clean except move-in/out, when I can bring both.",
   ],
   [
     "Quick walk-through of your priorities.",

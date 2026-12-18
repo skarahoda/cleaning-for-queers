@@ -6,6 +6,7 @@ import {
   getBathroomCountLabel,
   getBedroomCountLabel,
   getConditionLabel,
+  getEquipmentLabel,
   getFrequencyLabel,
   getHomeTypeLabel,
   getPetsLabel,
@@ -104,6 +105,7 @@ export function QuoteRequestDetailPage({
             </DetailField>
             <DetailField label="Pets">{getPetsLabel(request.pets)}</DetailField>
             <DetailField label="Products">{getProductsLabel(request.products)}</DetailField>
+            <DetailField label="Vacuum & mop">{getEquipmentLabel(request.equipment)}</DetailField>
             <DetailField label="Add-ons">
               {selectedAddOns.length > 0 ? (
                 <ul role="list" className="space-y-1">

@@ -15,7 +15,7 @@ const questions = [
   {
     question: "Do you bring supplies?",
     answer:
-      "I bring all cleaning products, cloths and brushes. You provide a working vacuum (emptied and charged) and a mop — required for every clean.",
+      "Yes, I bring cleaning products, cloths, sponges and brushes. You’ll need to provide a working vacuum (emptied and charged) and a mop. For move-in/out cleans, I can bring both.",
   },
   {
     question: "How do I pay?",
@@ -84,11 +84,11 @@ export function ServicesPage({
           className="grid gap-[18px] rounded-[20px] bg-sage p-5 text-sm leading-[1.5] text-charcoal sm:grid-cols-3 sm:gap-10 sm:px-8 sm:py-7"
         >
           <div className="grid content-start gap-2">
-            <h2 className={cx([label, "flex flex-wrap items-center gap-2 text-forest"])}>
-              You provide{" "}
-              <span className="rounded-full bg-forest px-2 py-0.5 text-mint">Required</span>
-            </h2>
-            <p>A working vacuum (emptied &amp; charged) and a mop. Required for every clean.</p>
+            <h2 className={cx([label, "text-forest"])}>You provide</h2>
+            <p>
+              A working vacuum (emptied and charged) and a mop. Both are optional for move-in/out
+              cleans.
+            </p>
           </div>
           <div className="grid content-start gap-2">
             <h2 className={cx([label, "text-forest"])}>I bring</h2>

@@ -24,6 +24,7 @@ export {
   getBathroomCountLabel,
   getBedroomCountLabel,
   getConditionLabel,
+  getEquipmentLabel,
   getFrequencyLabel,
   getHomeTypeLabel,
   getPetsLabel,

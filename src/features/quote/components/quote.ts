@@ -15,7 +15,6 @@ import {
 } from "#data";
 
 export type QuoteValues = Omit<QuoteSubmission, "id"> & {
-  equipment: boolean;
   photos: File[];
 };
 

@@ -76,6 +76,10 @@ export function getPetsLabel(value: Pets) {
   }
 }
 
+export function getEquipmentLabel(equipment: boolean) {
+  return equipment ? "Customer provides" : "Cleaner brings";
+}
+
 export function getProductsLabel(value: Products) {
   switch (value) {
     case Products.bring:

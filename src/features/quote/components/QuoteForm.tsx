@@ -27,7 +27,6 @@ import { Spiral as SpiralIcon } from "#icons";
 import { useRef, useState } from "react";
 import { Controller, useForm, useWatch } from "react-hook-form";
 import { v7 as uuidv7 } from "uuid";
-import { z } from "zod";
 import {
   AddOnTile,
   button,
@@ -60,20 +59,23 @@ const petOptions = choices(Pets, getPetsLabel);
 const productOptions = choices(Products, getProductsLabel);
 const twoColumns = "grid items-start gap-4 sm:grid-cols-2";
 
-const quoteFormSchema = quoteSchema.omit({ id: true }).extend({
-  email: quoteSchema.shape.email.refine(
-    (email) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email),
-    "Enter a valid email address.",
-  ),
-  equipment: z
-    .boolean()
-    .refine((value) => value, "Please confirm you have a working vacuum and mop"),
-  dates: quoteSchema.shape.dates.refine(
-    (dates) => dates.every(({ date }) => date >= dateKey(tomorrowInToronto())),
-    "Select at least one date starting tomorrow.",
-  ),
-  photos: quotePhotosSchema,
-});
+const quoteFormSchema = quoteSchema
+  .omit({ id: true })
+  .extend({
+    email: quoteSchema.shape.email.refine(
+      (email) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email),
+      "Enter a valid email address.",
+    ),
+    dates: quoteSchema.shape.dates.refine(
+      (dates) => dates.every(({ date }) => date >= dateKey(tomorrowInToronto())),
+      "Select at least one date starting tomorrow.",
+    ),
+    photos: quotePhotosSchema,
+  })
+  .refine(({ service, equipment }) => service === ServiceId.moveInOut || equipment, {
+    path: ["equipment"],
+    message: "Please confirm you have a working vacuum and mop",
+  });
 
 export function QuoteForm({
   service: defaultService,
@@ -90,6 +92,7 @@ export function QuoteForm({
     getValues,
     setValue,
     setError,
+    clearErrors,
     formState: { errors, isSubmitting, isSubmitSuccessful },
   } = useForm<QuoteValues>({
     defaultValues: { ...defaults, service: defaultService },
@@ -101,6 +104,7 @@ export function QuoteForm({
     name: ["dates", "bedrooms", "bathrooms", "frequency", "condition", "pets"],
   });
   const { availableAddOns, service, conditionPriceDifference } = estimate;
+  const equipmentOptional = service.id === ServiceId.moveInOut;
   // Keep submission disabled until React attaches the form handler.
   const [submitButton, setSubmitButton] = useState<HTMLButtonElement | null>(null);
   const dateField = useRef<HTMLDivElement>(null);
@@ -155,7 +159,7 @@ export function QuoteForm({
           method="post"
           noValidate
           onSubmit={handleSubmit(
-            async ({ equipment: _equipment, photos, ...details }) => {
+            async ({ photos, ...details }) => {
               if (!(await availability)) {
                 setError("root.submission", {
                   message: "Online submission is currently unavailable.",
@@ -205,7 +209,8 @@ export function QuoteForm({
                       checked={field.value === option.value}
                       onChange={() => {
                         field.onChange(option.value);
-                        if (option.value === ServiceId.moveInOut)
+                        if (option.value === ServiceId.moveInOut) {
+                          clearErrors("equipment");
                           setValue(
                             "addOns",
                             getValues("addOns").filter(
@@ -215,6 +220,7 @@ export function QuoteForm({
                                 id !== AddOnId.windows,
                             ),
                           );
+                        }
                       }}
                     />
                   ))}
@@ -356,10 +362,14 @@ export function QuoteForm({
             description="So I show up prepared."
           >
             <div className="grid gap-2 rounded-xl bg-mint p-4 text-sm">
-              <p className="font-extrabold">Required · Vacuum &amp; mop</p>
+              <p className="font-extrabold">
+                {equipmentOptional ? "Optional" : "Required"} · Vacuum &amp; mop
+              </p>
               <p>
-                Every clean needs a working vacuum (emptied and charged) and a mop at your place. I
-                bring all the cleaning products, cloths and brushes.
+                {equipmentOptional
+                  ? "Leave the box unchecked and I’ll bring a vacuum and mop for your move-in/out clean."
+                  : "Please have a working vacuum (emptied and charged) and a mop ready."}{" "}
+                I bring all the cleaning products, cloths and brushes.
               </p>
             </div>
             <Field

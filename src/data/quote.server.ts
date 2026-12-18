@@ -71,7 +71,15 @@ export async function readQuoteRequests({ page, size }: QuoteRequestsSearch): Pr
 type QuoteRequestDetails = QuoteRequestSummary &
   Pick<
     SavedQuoteDetails,
-    "service" | "frequency" | "pets" | "products" | "pronouns" | "phone" | "allergies" | "notes"
+    | "service"
+    | "frequency"
+    | "pets"
+    | "equipment"
+    | "products"
+    | "pronouns"
+    | "phone"
+    | "allergies"
+    | "notes"
   > & {
     home_type: SavedQuoteDetails["home"];
     home_condition: SavedQuoteDetails["condition"];
@@ -93,7 +101,7 @@ export async function readQuoteRequest(id: string) {
   const { data: request, error } = await supabase
     .from("quote_requests")
     .select(
-      "id, created_at, name, email, pronouns, phone, address, unit, service, frequency, home_type, home_condition, bedrooms, bathrooms, pets, products, preferred_dates, allergies, access_notes, notes, addon_oven, addon_fridge, addon_windows, addon_laundry, addon_organizing",
+      "id, created_at, name, email, pronouns, phone, address, unit, service, frequency, home_type, home_condition, bedrooms, bathrooms, pets, equipment, products, preferred_dates, allergies, access_notes, notes, addon_oven, addon_fridge, addon_windows, addon_laundry, addon_organizing",
     )
     .eq("id", id)
     .maybeSingle()
@@ -209,6 +217,7 @@ export async function sendQuote(quote: SavedQuoteDetails, photos: File[]) {
         home_type: quote.home,
         home_condition: quote.condition,
         pets: quote.pets,
+        equipment: quote.equipment,
         products: quote.products,
         bedrooms: Number(quote.bedrooms),
         bathrooms: Number(quote.bathrooms),

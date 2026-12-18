@@ -28,6 +28,7 @@ export const quoteSchema = z.strictObject({
   condition: z.enum(Condition),
   pets: z.enum(Pets),
   addOns: z.array(z.enum(AddOnId)).max(5),
+  equipment: z.boolean(),
   products: z.enum(Products),
   allergies: optionalText,
   access: optionalText,
