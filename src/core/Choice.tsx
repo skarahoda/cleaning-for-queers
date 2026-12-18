@@ -14,7 +14,7 @@ export function Choice({
   onChange: () => void;
 }) {
   return (
-    <label className="cursor-pointer">
+    <label className="relative cursor-pointer">
       <Radio
         className="peer sr-only"
         name={name}
