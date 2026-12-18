@@ -350,7 +350,11 @@ export function QuoteForm({
               )}
             />
           </QuoteSection>
-          <QuoteSection number={4} title="Logistics" description="So I show up prepared.">
+          <QuoteSection
+            number={4}
+            title="Products & equipment"
+            description="So I show up prepared."
+          >
             <div className="grid gap-2 rounded-xl bg-mint p-4 text-sm">
               <p className="font-extrabold">Required · Vacuum &amp; mop</p>
               <p>
@@ -386,24 +390,6 @@ export function QuoteForm({
                 </>
               )}
             />
-            <div className={twoColumns}>
-              <Field
-                control={control}
-                name="allergies"
-                label="Allergies or scent sensitivities"
-                render={({ field }) => (
-                  <Input placeholder="e.g. fragrance-free please" {...field} />
-                )}
-              />
-              <Field
-                control={control}
-                name="access"
-                label="How do I get in?"
-                render={({ field }) => (
-                  <Input placeholder="Buzzer code, key, I’ll be home…" {...field} />
-                )}
-              />
-            </div>
           </QuoteSection>
           <QuoteSection
             number={5}
@@ -481,6 +467,22 @@ export function QuoteForm({
                 label="Unit / apt"
                 render={({ field }) => (
                   <Input autoComplete="address-line2" placeholder="Optional" {...field} />
+                )}
+              />
+              <Field
+                control={control}
+                name="allergies"
+                label="Allergies or scent sensitivities"
+                render={({ field }) => (
+                  <Input placeholder="e.g. fragrance-free please" {...field} />
+                )}
+              />
+              <Field
+                control={control}
+                name="access"
+                label="How do I get in?"
+                render={({ field }) => (
+                  <Input placeholder="Buzzer code, key, I’ll be home…" {...field} />
                 )}
               />
             </div>
