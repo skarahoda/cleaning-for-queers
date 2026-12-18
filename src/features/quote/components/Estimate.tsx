@@ -22,7 +22,7 @@ function Total({ estimate }: { estimate: ReturnType<typeof getEstimate> }) {
 }
 
 type SummaryProps = {
-  values: QuoteValues;
+  values: Pick<QuoteValues, "dates" | "bedrooms" | "bathrooms">;
   estimate: ReturnType<typeof getEstimate>;
   frequency?: string;
   preferredTime?: string;

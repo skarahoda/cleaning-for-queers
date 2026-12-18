@@ -27,7 +27,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { Await } from "@tanstack/react-router";
 import { Spiral as SpiralIcon } from "#icons";
 import { useRef, useState } from "react";
-import { Controller, useForm } from "react-hook-form";
+import { Controller, useForm, useWatch } from "react-hook-form";
 import { v7 as uuidv7 } from "uuid";
 import { z } from "zod";
 import {
@@ -92,7 +92,6 @@ export function QuoteForm({
     control,
     getFieldState,
     handleSubmit,
-    watch,
     getValues,
     setValue,
     setError,
@@ -101,8 +100,11 @@ export function QuoteForm({
     defaultValues: { ...defaults, service: defaultService },
     resolver: zodResolver(quoteFormSchema, undefined, { raw: true }),
   });
-  const values = watch();
-  const estimate = getEstimate(values);
+  const estimate = useWatch({ control, compute: getEstimate });
+  const [dates, bedrooms, bathrooms, frequency, time, condition, pets] = useWatch({
+    control,
+    name: ["dates", "bedrooms", "bathrooms", "frequency", "time", "condition", "pets"],
+  });
   const { availableAddOns, service, conditionPriceDifference } = estimate;
   // Keep submission disabled until React attaches the form handler.
   const [submitButton, setSubmitButton] = useState<HTMLButtonElement | null>(null);
@@ -455,16 +457,16 @@ export function QuoteForm({
                 />
               </div>
             </div>
-            {!!values.dates.length && (
+            {!!dates.length && (
               <div className="flex flex-wrap gap-2" aria-label="Selected dates">
-                {values.dates.map((date) => (
+                {dates.map((date) => (
                   <Chip
                     key={date}
                     label={date}
                     onRemove={() =>
                       setValue(
                         "dates",
-                        values.dates.filter((item) => item !== date),
+                        dates.filter((item) => item !== date),
                         { shouldValidate: Boolean(getFieldState("dates").error) },
                       )
                     }
@@ -552,12 +554,12 @@ export function QuoteForm({
         </form>
       </div>
       <Estimate
-        values={values}
+        values={{ dates, bedrooms, bathrooms }}
         estimate={estimate}
-        frequency={getFrequencyLabel(values.frequency)}
-        preferredTime={getPreferredTimeLabel(values.time)}
-        condition={getConditionLabel(values.condition)}
-        pets={values.pets === Pets.none ? undefined : getPetsLabel(values.pets)}
+        frequency={getFrequencyLabel(frequency)}
+        preferredTime={getPreferredTimeLabel(time)}
+        condition={getConditionLabel(condition)}
+        pets={pets === Pets.none ? undefined : getPetsLabel(pets)}
         submitButton={submitButton}
       />
     </div>
