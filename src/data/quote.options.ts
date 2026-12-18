@@ -14,6 +14,7 @@ export const Frequency = {
   weekly: "weekly",
   biweekly: "biweekly",
   monthly: "monthly",
+  unsure: "unsure",
 } as const;
 export type Frequency = ValueOf<typeof Frequency>;
 

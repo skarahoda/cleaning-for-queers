@@ -19,6 +19,8 @@ export function getFrequencyLabel(value: Frequency) {
       return "Every 2 weeks";
     case Frequency.monthly:
       return "Monthly";
+    case Frequency.unsure:
+      return "Not sure yet";
   }
 }
 

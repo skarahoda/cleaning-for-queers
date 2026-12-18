@@ -8,6 +8,7 @@ import {
   getFrequencyLabel,
   getConditionLabel,
   getPetsLabel,
+  Frequency,
   Pets,
   type Condition,
 } from "#data";
@@ -47,7 +48,8 @@ function EstimateDetails({ dates, estimate, condition, pets }: SummaryProps) {
             {estimate.rate.kind === "hour"
               ? "3-hour minimum"
               : `${estimate.bedrooms} bed · ${estimate.bathrooms} bath`}
-            {estimate.frequency && ` · ${getFrequencyLabel(estimate.frequency).toLowerCase()}`}
+            {estimate.frequency &&
+              ` · ${estimate.frequency === Frequency.unsure ? "frequency undecided" : getFrequencyLabel(estimate.frequency).toLowerCase()}`}
           </dt>
           <dd>
             {estimate.rate.kind === "starting" && "From "}
