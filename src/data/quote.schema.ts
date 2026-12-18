@@ -1,3 +1,4 @@
+import { addOns } from "./services.constants";
 import { z } from "zod";
 import {
   ServiceId,
@@ -27,7 +28,15 @@ export const quoteSchema = z.strictObject({
   bathrooms: z.enum(BathroomCount),
   condition: z.enum(Condition),
   pets: z.enum(Pets),
-  addOns: z.array(z.enum(AddOnId)).max(5),
+  addOns: z
+    .record(z.enum(AddOnId), z.int32().nonnegative())
+    .refine(
+      (quantities) =>
+        addOns.every(
+          (item) => item.id === "heavy" || item.max === null || quantities[item.id] <= item.max,
+        ),
+      "An add-on exceeds its maximum quantity.",
+    ),
   equipment: z.boolean(),
   products: z.enum(Products),
   allergies: optionalText,

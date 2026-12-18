@@ -24,7 +24,6 @@ export function QuoteNotificationEmail({
   quote: SavedQuoteDetails;
   detailUrl?: string;
 }) {
-  const selectedAddOns = new Set<string>(quote.addOns);
   const sections = [
     {
       title: "Contact",
@@ -50,8 +49,10 @@ export function QuoteNotificationEmail({
         [
           "Add-ons",
           addOns
-            .filter(({ id }) => selectedAddOns.has(id))
-            .map(({ name }) => name)
+            .flatMap(({ id, name }) => {
+              const quantity = id === "heavy" ? 0 : quote.addOns[id];
+              return quantity ? [quantity > 1 ? name + " × " + quantity : name] : [];
+            })
             .join(", ") || "None",
         ],
         ["Cleaning products", getProductsLabel(quote.products)],

@@ -5,3 +5,5 @@ export { default as Menu } from "./menu.svg?react";
 export { default as Plus } from "./plus.svg?react";
 export { default as Spiral } from "./spiral.svg?react";
 export { default as X } from "./x.svg?react";
+export { default as Minus } from "./minus.svg?react";
+export { default as Trash } from "./trash.svg?react";

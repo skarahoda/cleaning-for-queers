@@ -58,8 +58,15 @@ function EstimateDetails({ dates, estimate, condition, pets }: SummaryProps) {
         </div>
         {estimate.extras.map((addOn) => (
           <div key={addOn.id} className="flex justify-between gap-3">
-            <dt>{addOn.name}</dt>
-            <dd>{formatRate(addOn)}</dd>
+            <dt>
+              {addOn.name}
+              {addOn.quantity > 1 && " × " + addOn.quantity}
+            </dt>
+            <dd>
+              {addOn.kind === "load" || addOn.kind === "hour" || addOn.quantity > 1
+                ? dollars.format(addOn.amount * addOn.quantity)
+                : formatRate(addOn)}
+            </dd>
           </div>
         ))}
       </dl>

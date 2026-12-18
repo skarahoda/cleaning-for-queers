@@ -179,10 +179,10 @@ async function storeQuotePhotos(supabase: SupabaseClient, quoteId: string, photo
 }
 
 export async function sendQuote(quote: SavedQuoteDetails, photos: File[]) {
-  const addOns = new Set(quote.addOns);
+  const addOns = quote.addOns;
   if (
     quote.service === ServiceId.moveInOut &&
-    (addOns.has(AddOnId.oven) || addOns.has(AddOnId.fridge) || addOns.has(AddOnId.windows))
+    (addOns[AddOnId.oven] || addOns[AddOnId.fridge] || addOns[AddOnId.windows])
   ) {
     throw new Error("Invalid add-ons for this service.");
   }
@@ -231,11 +231,11 @@ export async function sendQuote(quote: SavedQuoteDetails, photos: File[]) {
         allergies: quote.allergies,
         access_notes: quote.access,
         notes: quote.notes,
-        addon_oven: Number(addOns.has(AddOnId.oven)),
-        addon_fridge: Number(addOns.has(AddOnId.fridge)),
-        addon_windows: Number(addOns.has(AddOnId.windows)),
-        addon_laundry: Number(addOns.has(AddOnId.laundry)),
-        addon_organizing: Number(addOns.has(AddOnId.organizing)),
+        addon_oven: addOns[AddOnId.oven],
+        addon_fridge: addOns[AddOnId.fridge],
+        addon_windows: addOns[AddOnId.windows],
+        addon_laundry: addOns[AddOnId.laundry],
+        addon_organizing: addOns[AddOnId.organizing],
       },
       { onConflict: "id", ignoreDuplicates: true },
     )

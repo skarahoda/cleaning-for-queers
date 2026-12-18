@@ -2,7 +2,6 @@ import {
   Frequency,
   HomeType,
   BedroomCount,
-  AddOnId,
   ServiceId,
   BathroomCount,
   Condition,
@@ -89,7 +88,6 @@ export function QuoteForm({
   const {
     control,
     handleSubmit,
-    getValues,
     setValue,
     setError,
     clearErrors,
@@ -211,16 +209,10 @@ export function QuoteForm({
                         field.onChange(option.value);
                         if (option.value === ServiceId.moveInOut) {
                           setValue("frequency", Frequency.once);
+                          setValue("addOns.oven", 0);
+                          setValue("addOns.fridge", 0);
+                          setValue("addOns.windows", 0);
                           clearErrors("equipment");
-                          setValue(
-                            "addOns",
-                            getValues("addOns").filter(
-                              (id) =>
-                                id !== AddOnId.oven &&
-                                id !== AddOnId.fridge &&
-                                id !== AddOnId.windows,
-                            ),
-                          );
                         }
                       }}
                     />
@@ -328,36 +320,28 @@ export function QuoteForm({
             />
           </QuoteSection>
           <QuoteSection number={3} title="Add-ons" description="Optional. Tap to add.">
-            <Controller
-              control={control}
-              name="addOns"
-              render={({ field }) => (
-                <div
-                  role="group"
-                  aria-label="Add-ons"
-                  className="grid grid-cols-2 gap-3 lg:grid-cols-5"
-                >
-                  {availableAddOns.map((addOn) => {
-                    const selected = field.value.includes(addOn.id);
-                    return (
-                      <AddOnTile
-                        key={addOn.id}
-                        name={addOn.name}
-                        price={formatRate(addOn)}
-                        selected={selected}
-                        onClick={() =>
-                          field.onChange(
-                            selected
-                              ? field.value.filter((id) => id !== addOn.id)
-                              : [...field.value, addOn.id],
-                          )
-                        }
-                      />
-                    );
-                  })}
-                </div>
-              )}
-            />
+            <div
+              role="group"
+              aria-label="Add-ons"
+              className="grid grid-cols-2 gap-3 lg:grid-cols-5"
+            >
+              {availableAddOns.map((addOn) => (
+                <Controller
+                  key={addOn.id}
+                  control={control}
+                  name={`addOns.${addOn.id}`}
+                  render={({ field }) => (
+                    <AddOnTile
+                      name={addOn.name}
+                      price={formatRate(addOn)}
+                      quantity={field.value}
+                      max={addOn.max}
+                      onChange={field.onChange}
+                    />
+                  )}
+                />
+              ))}
+            </div>
           </QuoteSection>
           <QuoteSection
             number={4}

@@ -26,7 +26,7 @@ export const defaults: QuoteValues = {
   bathrooms: BathroomCount.one,
   condition: Condition.livedIn,
   pets: Pets.none,
-  addOns: [],
+  addOns: { oven: 0, fridge: 0, windows: 0, laundry: 0, organizing: 0 },
   equipment: false,
   products: Products.bring,
   allergies: "",
@@ -88,7 +88,7 @@ export type Estimate = {
   frequency: Frequency | undefined;
   rate: Rate;
   base: number;
-  extras: (typeof addOns)[number][];
+  extras: ((typeof addOns)[number] & { quantity: number })[];
   total: number;
   starting: boolean;
   availableAddOns: typeof selectableAddOns;
@@ -106,7 +106,10 @@ export function getEstimate(values: QuoteValues) {
     (addOn) =>
       service.id !== ServiceId.moveInOut || !["oven", "fridge", "windows"].includes(addOn.id),
   );
-  const selectedAddOns = availableAddOns.filter((addOn) => values.addOns.includes(addOn.id));
+  const selectedAddOns = availableAddOns.flatMap((addOn) => {
+    const quantity = values.addOns?.[addOn.id] ?? 0;
+    return quantity ? [{ ...addOn, quantity }] : [];
+  });
   const conditionSurcharge = service.id === ServiceId.organizing ? 0 : heavyCondition.amount;
   const conditionPriceDifference =
     service.id === ServiceId.kitchenBath
@@ -114,10 +117,10 @@ export function getEstimate(values: QuoteValues) {
       : conditionSurcharge;
   const extras =
     heavy && conditionSurcharge && service.id !== ServiceId.kitchenBath
-      ? [...selectedAddOns, heavyCondition]
+      ? [...selectedAddOns, { ...heavyCondition, quantity: 1 }]
       : selectedAddOns;
   const base = rate.kind === "hour" ? rate.amount * 3 : rate.amount;
-  const total = base + extras.reduce((sum, addOn) => sum + addOn.amount, 0);
+  const total = base + extras.reduce((sum, addOn) => sum + addOn.amount * addOn.quantity, 0);
   const starting =
     rate.kind === "starting" ||
     rate.kind === "hour" ||

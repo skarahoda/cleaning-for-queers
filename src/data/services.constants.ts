@@ -22,13 +22,13 @@ export function formatRate({ amount, kind }: Rate) {
 }
 
 export const addOns = [
-  { id: AddOnId.oven, name: "Inside oven", amount: 30, kind: "surcharge" },
-  { id: AddOnId.fridge, name: "Inside fridge", amount: 30, kind: "surcharge" },
-  { id: AddOnId.windows, name: "Interior windows", amount: 30, kind: "starting" },
-  { id: AddOnId.laundry, name: "Laundry", amount: 25, kind: "load" },
-  { id: AddOnId.organizing, name: "Extra organizing", amount: 60, kind: "hour" },
+  { id: AddOnId.oven, max: 1, name: "Inside oven", amount: 30, kind: "surcharge" },
+  { id: AddOnId.fridge, max: 1, name: "Inside fridge", amount: 30, kind: "surcharge" },
+  { id: AddOnId.windows, max: 1, name: "Interior windows", amount: 30, kind: "starting" },
+  { id: AddOnId.laundry, max: null, name: "Laundry", amount: 25, kind: "load" },
+  { id: AddOnId.organizing, max: null, name: "Extra organizing", amount: 60, kind: "hour" },
   { id: "heavy", name: "Heavy condition", amount: 50, kind: "surcharge" },
-] as const satisfies readonly (Rate & { id: string; name: string })[];
+] as const satisfies readonly (Rate & { id: string; name: string; max?: number | null })[];
 
 export type Service = {
   id: ServiceId;
