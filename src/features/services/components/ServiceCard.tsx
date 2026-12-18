@@ -56,14 +56,14 @@ export function ServiceCard({ service, expanded = false }: Props) {
       </div>
 
       <details open={expanded} className="group/details">
-        <summary className="flex cursor-pointer list-none items-center justify-between gap-2 border-t border-line bg-cream px-5 py-3.5 font-extrabold leading-[1.55] focus-visible:outline-none focus-visible:underline group-open/details:border-forest group-open/details:bg-forest group-open/details:text-mint sm:px-8 sm:py-[18px] [&::-webkit-details-marker]:hidden">
-          <span className="group-open/details:hidden">See what's included</span>
-          <span className="hidden group-open/details:inline">Hide what's included</span>
+        <summary className="flex cursor-pointer list-none items-center gap-2 border-t border-line bg-cream px-5 py-3.5 font-extrabold leading-[1.55] focus-visible:outline-none focus-visible:underline group-open/details:border-forest group-open/details:bg-forest group-open/details:text-mint sm:px-8 sm:py-[18px] [&::-webkit-details-marker]:hidden">
           <ChevronDown
             aria-hidden="true"
             focusable="false"
             className="size-5 shrink-0 group-open/details:rotate-180"
           />
+          <span className="group-open/details:hidden">See what's included</span>
+          <span className="hidden group-open/details:inline">Hide what's included</span>
         </summary>
         <div className="grid gap-[18px] p-5 text-charcoal sm:gap-5 sm:px-8 sm:pt-7 sm:pb-8">
           {intro && <p className="font-bold text-forest">{intro}</p>}
