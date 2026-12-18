@@ -55,7 +55,6 @@ export const quoteSchema = z.strictObject({
 export type QuoteSubmission = z.input<typeof quoteSchema>;
 export type SavedQuoteDetails = z.output<typeof quoteSchema>;
 
-export const maxQuotePhotos = 5;
 export const maxQuotePhotoMegabytes = 10;
 export const quotePhotoTypes = ["image/jpeg", "image/png"];
 
@@ -68,7 +67,6 @@ const pngSignature = [0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a];
 
 export const quotePhotosSchema = z
   .array(z.file())
-  .max(maxQuotePhotos, { message: `Choose up to ${maxQuotePhotos} photos.`, abort: true })
   .refine((photos) => photos.every((photo) => quotePhotoTypes.includes(photo.type)), {
     message: "Choose JPG or PNG photos.",
     abort: true,

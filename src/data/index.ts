@@ -32,7 +32,6 @@ export {
 } from "./quote.labels";
 export {
   maxQuotePhotoMegabytes,
-  maxQuotePhotos,
   quotePhotoTypes,
   quotePhotosSchema,
   quoteSchema,

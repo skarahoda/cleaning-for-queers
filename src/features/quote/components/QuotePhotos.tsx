@@ -1,5 +1,5 @@
 import { Chip, FieldError } from "#core";
-import { maxQuotePhotoMegabytes, maxQuotePhotos, quotePhotoTypes } from "#data";
+import { maxQuotePhotoMegabytes, quotePhotoTypes } from "#data";
 import { Spiral } from "#icons";
 import { useId, useRef } from "react";
 import { useController, type Control } from "react-hook-form";
@@ -31,9 +31,23 @@ export function QuotePhotos({
           <strong id={labelId} className="text-sm">
             Add photos (optional)
           </strong>
-          <span id={helpId} className="text-xs text-charcoal">
-            A few pics help me quote more accurately. Up to {maxQuotePhotos} JPG or PNG photos,{" "}
-            {maxQuotePhotoMegabytes} MB total.
+          <span id={helpId} className="grid gap-2 text-sm text-charcoal">
+            <span>
+              A few photos help me give you a more accurate quote. Pick any of these that apply to
+              your clean.
+            </span>
+            <span>
+              <strong>Bathroom</strong> — Close-ups of the tub or shower tiles and windows, plus
+              photos of the sink and floor.
+            </span>
+            <span>
+              <strong>Kitchen</strong> — A close-up of the stove and photos of the sink and floor.
+            </span>
+            <span>
+              Feel free to include photos of anything else you think would help me prepare your
+              quote.
+            </span>
+            <span className="text-xs">JPG or PNG · {maxQuotePhotoMegabytes} MB total</span>
           </span>
         </span>
         <input
