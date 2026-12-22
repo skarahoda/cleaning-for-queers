@@ -48,7 +48,7 @@ function EstimateDetails({ dates, estimate, condition, pets }: SummaryProps) {
             <br />
             {estimate.rate.kind === "hour"
               ? "3-hour minimum"
-              : `${estimate.bedrooms} bed · ${estimate.bathrooms} bath`}
+              : `${estimate.bedrooms === 0 ? "Studio" : `${estimate.bedrooms} bed`} · ${estimate.bathrooms} bath`}
             {estimate.frequency &&
               ` · ${estimate.frequency === Frequency.unsure ? "frequency undecided" : getFrequencyLabel(estimate.frequency).toLowerCase()}`}
           </dt>

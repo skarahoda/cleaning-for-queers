@@ -31,10 +31,7 @@ export const quoteSchema = z.strictObject({
   addOns: z
     .record(z.enum(AddOnId), z.int32().nonnegative())
     .refine(
-      (quantities) =>
-        addOns.every(
-          (item) => item.id === "heavy" || item.max === null || quantities[item.id] <= item.max,
-        ),
+      (quantities) => addOns.every((item) => item.max === null || quantities[item.id] <= item.max),
       "An add-on exceeds its maximum quantity.",
     ),
   equipment: z.boolean(),

@@ -1,45 +1,9 @@
-import { ServiceId, Condition, type Frequency } from "./quote.options";
+import { cleaningPrice } from "./cleaning.price";
+import { ServiceId, Frequency } from "./quote.options";
 import type { QuoteSubmission } from "./quote.schema";
 import { addOns, services, type Rate, type Service } from "./services.constants";
 
-const heavyCondition = addOns.find((addOn) => addOn.id === "heavy")!;
 const firstTimeService = services.find((service) => service.id === ServiceId.firstTime)!;
-const selectableAddOns = addOns.filter((addOn) => addOn.id !== "heavy");
-
-function getFirstTimeRate(service: Service, bedrooms: number): Rate {
-  if (bedrooms >= 3) return service.prices[2];
-  return service.prices[bedrooms === 2 ? 1 : 0];
-}
-
-function getRecurringRate(service: Service, bedrooms: number, bathrooms: number): Rate {
-  if (bedrooms > 2 || bathrooms > 2) return service.prices[2];
-  return service.prices[bathrooms === 2 ? 1 : 0];
-}
-
-function getMoveInOutRate(service: Service, bedrooms: number): Rate {
-  const reset = getFirstTimeRate(firstTimeService, bedrooms);
-  return { ...reset, amount: reset.amount + service.prices[0].amount };
-}
-
-function getServiceRate(
-  service: Service,
-  bedrooms: number,
-  bathrooms: number,
-  heavy: boolean,
-): Rate {
-  switch (service.id) {
-    case ServiceId.recurring:
-      return getRecurringRate(service, bedrooms, bathrooms);
-    case ServiceId.firstTime:
-      return getFirstTimeRate(service, bedrooms);
-    case ServiceId.moveInOut:
-      return getMoveInOutRate(service, bedrooms);
-    case ServiceId.kitchenBath:
-      return service.prices[heavy ? 1 : 0];
-    case ServiceId.organizing:
-      return service.prices[0];
-  }
-}
 
 export type Estimate = {
   service: Service;
@@ -51,8 +15,7 @@ export type Estimate = {
   extras: ((typeof addOns)[number] & { quantity: number })[];
   total: number;
   starting: boolean;
-  availableAddOns: typeof selectableAddOns;
-  conditionPriceDifference: number;
+  availableAddOns: (typeof addOns)[number][];
 };
 
 export function getEstimate(
@@ -64,26 +27,34 @@ export function getEstimate(
   const service = services.find((item) => item.id === values.service) ?? firstTimeService;
   const bedrooms = Number(values.bedrooms);
   const bathrooms = Number(values.bathrooms);
-  const heavy = values.condition === Condition.heavy;
-  const rate = getServiceRate(service, bedrooms, bathrooms, heavy);
+  const frequency = service.id === ServiceId.moveInOut ? undefined : values.frequency;
+  const rate: Rate =
+    service.id === ServiceId.organizing
+      ? service.prices[0]
+      : {
+          amount: cleaningPrice(
+            service.id,
+            values.condition,
+            bedrooms,
+            bathrooms,
+            values.frequency,
+          ),
+          kind:
+            frequency === Frequency.unsure ||
+            bathrooms >= 4 ||
+            (bedrooms >= 4 && service.id !== ServiceId.kitchenBath)
+              ? "starting"
+              : undefined,
+        };
 
-  const availableAddOns = selectableAddOns.filter(
+  const availableAddOns = addOns.filter(
     (addOn) =>
       service.id !== ServiceId.moveInOut || !["oven", "fridge", "windows"].includes(addOn.id),
   );
-  const selectedAddOns = availableAddOns.flatMap((addOn) => {
+  const extras = availableAddOns.flatMap((addOn) => {
     const quantity = values.addOns?.[addOn.id] ?? 0;
     return quantity ? [{ ...addOn, quantity }] : [];
   });
-  const conditionSurcharge = service.id === ServiceId.organizing ? 0 : heavyCondition.amount;
-  const conditionPriceDifference =
-    service.id === ServiceId.kitchenBath
-      ? service.prices[1].amount - service.prices[0].amount
-      : conditionSurcharge;
-  const extras =
-    heavy && conditionSurcharge && service.id !== ServiceId.kitchenBath
-      ? [...selectedAddOns, { ...heavyCondition, quantity: 1 }]
-      : selectedAddOns;
   const base = rate.kind === "hour" ? rate.amount * 3 : rate.amount;
   const total = base + extras.reduce((sum, addOn) => sum + addOn.amount * addOn.quantity, 0);
   const starting =
@@ -95,13 +66,12 @@ export function getEstimate(
     service,
     bedrooms,
     bathrooms,
-    frequency: service.id === ServiceId.moveInOut ? undefined : values.frequency,
+    frequency,
     rate,
     base,
     extras,
     total,
     starting,
     availableAddOns,
-    conditionPriceDifference,
   } satisfies Estimate;
 }

@@ -54,7 +54,7 @@ export function QuoteNotificationEmail({
           "Add-ons",
           addOns
             .flatMap(({ id, name }) => {
-              const quantity = id === "heavy" ? 0 : quote.addOns[id];
+              const quantity = quote.addOns[id];
               return quantity ? [quantity > 1 ? name + " × " + quantity : name] : [];
             })
             .join(", ") || "None",

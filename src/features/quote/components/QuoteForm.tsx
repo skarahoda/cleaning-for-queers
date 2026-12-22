@@ -94,7 +94,11 @@ export function QuoteForm({
     clearErrors,
     formState: { errors, isSubmitting, isSubmitSuccessful },
   } = useForm<QuoteValues>({
-    defaultValues: { ...defaults, service: defaultService },
+    defaultValues: {
+      ...defaults,
+      service: defaultService,
+      frequency: defaultService === ServiceId.recurring ? Frequency.unsure : defaults.frequency,
+    },
     resolver: zodResolver(quoteFormSchema, undefined, { raw: true }),
   });
   const estimate = useWatch({ control, compute: getEstimate });
@@ -102,22 +106,14 @@ export function QuoteForm({
     control,
     name: ["dates", "condition", "pets"],
   });
-  const { availableAddOns, service, conditionPriceDifference } = estimate;
+  const { availableAddOns, service } = estimate;
   const isMoveInOut = service.id === ServiceId.moveInOut;
   // Keep submission disabled until React attaches the form handler.
   const [submitButton, setSubmitButton] = useState<HTMLButtonElement | null>(null);
   const dateField = useRef<HTMLDivElement>(null);
   const attempt = useRef<{ body: string; id: string; photos: File[] }>(null);
   const tomorrow = new Date(earliestDate + "T00:00");
-  const conditionOptions = choices(Condition, (condition) => {
-    const label = getConditionLabel(condition);
-    if (condition === Condition.heavy && conditionPriceDifference) {
-      return (
-        label + " (" + formatRate({ amount: conditionPriceDifference, kind: "surcharge" }) + ")"
-      );
-    }
-    return label;
-  });
+  const conditionOptions = choices(Condition, getConditionLabel);
 
   if (isSubmitSuccessful) {
     return <QuoteSuccess />;
@@ -257,7 +253,11 @@ export function QuoteForm({
           <QuoteSection
             number={2}
             title="Your home"
-            description="Helps me estimate time and price."
+            description={
+              service.id === ServiceId.organizing
+                ? "Helps me plan your visit."
+                : "Estimates assume one medium kitchen and full bathrooms. Mention other rooms or unusual sizes in the notes."
+            }
           >
             <div className="grid grid-cols-2 gap-3 lg:grid-cols-3">
               <div className="col-span-2 lg:col-span-1">
