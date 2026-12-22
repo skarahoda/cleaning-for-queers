@@ -1,7 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { SubmissionTime } from "#blocks";
 import { Table, TableBody, TableCell, TableHead, TableHeaderCell, TableRow } from "#core";
-import type { QuoteRequests } from "#data";
+import { formatRate, type QuoteRequests } from "#data";
 import { text } from "#theme";
 import { RequestsPagination } from "./components/RequestsPagination";
 
@@ -48,6 +48,10 @@ function RequestEntries({ requests }: Pick<QuoteRequests, "requests">) {
                 <dd className="wrap-anywhere">{formatAddress(request)}</dd>
               </div>
               <div>
+                <dt>Estimated total</dt>
+                <dd className="font-bold">{formatRate({ amount: request.estimate_total })}</dd>
+              </div>
+              <div>
                 <dt className="sr-only">Submitted</dt>
                 <dd>
                   <span className="relative z-1 inline-flex">
@@ -60,12 +64,13 @@ function RequestEntries({ requests }: Pick<QuoteRequests, "requests">) {
         ))}
       </ul>
 
-      <div className="hidden min-h-0 flex-col overflow-hidden rounded-lg border border-line [--table-columns:minmax(0,1fr)_clamp(12rem,32vw,20rem)_10rem] sm:flex">
+      <div className="hidden min-h-0 flex-col overflow-hidden rounded-lg border border-line [--table-columns:minmax(0,1fr)_minmax(0,1fr)_8rem_10rem] sm:flex">
         <Table aria-label="Quote requests" scrollable>
           <TableHead>
             <TableRow>
               <TableHeaderCell>Requester</TableHeaderCell>
               <TableHeaderCell>Address</TableHeaderCell>
+              <TableHeaderCell>Estimated total</TableHeaderCell>
               <TableHeaderCell>Submitted</TableHeaderCell>
             </TableRow>
           </TableHead>
@@ -78,6 +83,7 @@ function RequestEntries({ requests }: Pick<QuoteRequests, "requests">) {
                 <TableCell>
                   <span className="wrap-anywhere">{formatAddress(request)}</span>
                 </TableCell>
+                <TableCell>{formatRate({ amount: request.estimate_total })}</TableCell>
                 <TableCell>
                   <span className="relative z-1 inline-flex">
                     <SubmissionTime dateTime={request.created_at} />

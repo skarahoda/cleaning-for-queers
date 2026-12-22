@@ -3,6 +3,7 @@ import { Card } from "#core";
 import { SubmissionTime } from "#blocks";
 import {
   addOns,
+  formatRate,
   getBathroomCountLabel,
   getBedroomCountLabel,
   getConditionLabel,
@@ -91,6 +92,9 @@ export function QuoteRequestDetailPage({
           <dl className="grid gap-3 sm:grid-cols-2">
             <DetailField label="Service">
               {services.find(({ id }) => id === request.service)?.title}
+            </DetailField>
+            <DetailField label="Estimated total">
+              {formatRate({ amount: request.estimate_total })}
             </DetailField>
             <DetailField label="Frequency">{getFrequencyLabel(request.frequency)}</DetailField>
             <DetailField label="Home type">{getHomeTypeLabel(request.home_type)}</DetailField>

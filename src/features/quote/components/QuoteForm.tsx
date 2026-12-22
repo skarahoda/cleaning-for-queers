@@ -7,6 +7,7 @@ import {
   Condition,
   Pets,
   Products,
+  getEstimate,
   getFrequencyLabel,
   getHomeTypeLabel,
   getBedroomCountLabel,
@@ -45,7 +46,7 @@ import { QuoteDates } from "./QuoteDates";
 import { QuotePhotos } from "./QuotePhotos";
 import { QuoteSection } from "./QuoteSection";
 import { QuoteSuccess } from "./QuoteSuccess";
-import { defaults, getEstimate, type QuoteValues } from "./quote";
+import { defaults, type QuoteValues } from "./quote";
 
 const choices = <T extends string>(options: Record<string, T>, getLabel: (value: T) => string) =>
   Object.values(options).map((value) => ({ value, label: getLabel(value) }));

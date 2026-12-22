@@ -5,7 +5,11 @@ import { QuoteConfirmationEmail, QuoteNotificationEmail } from "#emails";
 import { sendEmail } from "./email.server";
 import { quotePhotoFilename, type SavedQuoteDetails } from "./quote.schema";
 
-export async function sendQuoteEmails(quote: SavedQuoteDetails, photos: File[]) {
+export async function sendQuoteEmails(
+  quote: SavedQuoteDetails,
+  photos: File[],
+  estimateTotal: number,
+) {
   const sender = process.env.QUOTE_EMAIL_FROM?.trim();
   const recipient = process.env.QUOTE_EMAIL_TO?.trim();
   if (!sender || !recipient) {
@@ -44,7 +48,7 @@ export async function sendQuoteEmails(quote: SavedQuoteDetails, photos: File[]) 
         from,
         to: recipient,
         subject: "New Cleaning for Queers quote request",
-        template: createElement(QuoteNotificationEmail, { quote, detailUrl }),
+        template: createElement(QuoteNotificationEmail, { quote, detailUrl, estimateTotal }),
         attachments: attachments.length ? attachments : undefined,
       }),
     )

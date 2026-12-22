@@ -11,8 +11,9 @@ import {
   Frequency,
   Pets,
   type Condition,
+  type Estimate as QuoteEstimate,
 } from "#data";
-import type { Estimate as QuoteEstimate, QuoteValues } from "./quote";
+import type { QuoteValues } from "./quote";
 
 const dollars = new Intl.NumberFormat("en-CA", {
   style: "currency",

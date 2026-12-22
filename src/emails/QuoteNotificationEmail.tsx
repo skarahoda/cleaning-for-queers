@@ -1,6 +1,7 @@
 import { Button, Heading, Section, Text } from "@react-email/components";
 import {
   addOns,
+  formatRate,
   getBathroomCountLabel,
   getBedroomCountLabel,
   getConditionLabel,
@@ -20,9 +21,11 @@ const dateFormat = new Intl.DateTimeFormat("en-CA", { dateStyle: "long", timeZon
 export function QuoteNotificationEmail({
   quote,
   detailUrl,
+  estimateTotal,
 }: {
   quote: SavedQuoteDetails;
   detailUrl?: string;
+  estimateTotal: number;
 }) {
   const sections = [
     {
@@ -40,6 +43,7 @@ export function QuoteNotificationEmail({
       title: "Cleaning details",
       fields: [
         ["Kind of clean", services.find(({ id }) => id === quote.service)?.title ?? quote.service],
+        ["Estimated total", formatRate({ amount: estimateTotal })],
         ["Frequency", getFrequencyLabel(quote.frequency)],
         ["Home type", getHomeTypeLabel(quote.home)],
         ["Bedrooms", getBedroomCountLabel(quote.bedrooms)],

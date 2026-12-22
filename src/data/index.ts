@@ -39,4 +39,5 @@ export {
   type QuoteSubmission,
   type SavedQuoteDetails,
 } from "./quote.schema";
+export { getEstimate, type Estimate } from "./quote.estimate";
 export { addOns, formatRate, services, type Rate, type Service } from "./services.constants";
