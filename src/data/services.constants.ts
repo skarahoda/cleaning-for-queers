@@ -25,9 +25,9 @@ export const addOns = [
   { id: AddOnId.oven, max: 1, name: "Inside oven", amount: 50, kind: "surcharge" },
   { id: AddOnId.fridge, max: 1, name: "Inside fridge", amount: 50, kind: "surcharge" },
   { id: AddOnId.windows, max: 1, name: "Interior windows", amount: 30, kind: "starting" },
-  { id: AddOnId.laundry, max: null, name: "Laundry", amount: 25, kind: "load" },
-  { id: AddOnId.organizing, max: null, name: "Extra organizing", amount: 50, kind: "hour" },
-] as const satisfies readonly (Rate & { id: string; name: string; max?: number | null })[];
+  { id: AddOnId.laundry, max: undefined, name: "Laundry", amount: 25, kind: "load" },
+  { id: AddOnId.organizing, max: undefined, name: "Extra organizing", amount: 50, kind: "hour" },
+] as const satisfies readonly (Rate & { id: string; name: string; max?: number })[];
 
 export type Service = {
   id: ServiceId;

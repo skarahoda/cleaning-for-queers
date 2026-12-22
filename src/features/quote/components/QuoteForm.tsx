@@ -18,6 +18,7 @@ import {
   quotePhotosSchema,
   quoteSchema,
   formatRate,
+  addOns,
   services,
   submitQuote,
 } from "#data";
@@ -326,22 +327,33 @@ export function QuoteForm({
               aria-label="Add-ons"
               className="grid grid-cols-2 gap-3 lg:grid-cols-5"
             >
-              {availableAddOns.map((addOn) => (
-                <Controller
-                  key={addOn.id}
-                  control={control}
-                  name={`addOns.${addOn.id}`}
-                  render={({ field }) => (
-                    <AddOnTile
-                      name={addOn.name}
-                      price={formatRate(addOn)}
-                      quantity={field.value}
-                      max={addOn.max}
-                      onChange={field.onChange}
-                    />
-                  )}
-                />
-              ))}
+              {addOns.map((addOn) =>
+                availableAddOns.includes(addOn) ? (
+                  <Controller
+                    key={addOn.id}
+                    control={control}
+                    name={`addOns.${addOn.id}`}
+                    render={({ field }) => (
+                      <AddOnTile
+                        name={addOn.name}
+                        price={formatRate(addOn)}
+                        quantity={field.value}
+                        max={addOn.max}
+                        onChange={field.onChange}
+                      />
+                    )}
+                  />
+                ) : (
+                  <AddOnTile
+                    key={addOn.id}
+                    name={addOn.name}
+                    disabled
+                    quantity={1}
+                    max={1}
+                    price={undefined}
+                  />
+                ),
+              )}
             </div>
           </QuoteSection>
           <QuoteSection

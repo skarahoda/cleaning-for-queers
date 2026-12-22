@@ -2,9 +2,17 @@ import { Button as AriakitButton } from "@ariakit/react";
 import { useRef } from "react";
 import { Check, Minus, Plus, Trash } from "#icons";
 
-type Props = { name: string; price: string } & (
-  | { disabled: true; quantity?: never; max?: never; onChange?: never }
-  | { disabled?: false; quantity: number; max: number | null; onChange: (quantity: number) => void }
+type Props = { name: string; price?: string; max?: number } & (
+  | {
+      disabled: true;
+      quantity?: number;
+      onChange?: never;
+    }
+  | {
+      disabled?: false;
+      quantity: number;
+      onChange: (quantity: number) => void;
+    }
 );
 
 const tile =
@@ -18,7 +26,7 @@ export function AddOnTile({ name, price, disabled, quantity = 0, max, onChange }
   const label = (
     <>
       <span className="text-sm font-extrabold">{name}</span>
-      <span className="text-xs text-charcoal">{price}</span>
+      <span className="text-xs text-charcoal">{price ?? "Included"}</span>
     </>
   );
   if (disabled || max === 1) {
@@ -27,10 +35,10 @@ export function AddOnTile({ name, price, disabled, quantity = 0, max, onChange }
       <AriakitButton
         type="button"
         disabled={disabled}
-        aria-pressed={disabled ? undefined : selected}
+        aria-pressed={disabled && !selected ? undefined : selected}
         className={
           tile +
-          " enabled:cursor-pointer border-line bg-white aria-pressed:border-forest aria-pressed:bg-sage enabled:hover:border-forest focus-visible:outline-2 focus-visible:outline-offset-2"
+          " enabled:cursor-pointer border-line bg-white aria-pressed:border-forest aria-pressed:bg-sage disabled:aria-pressed:opacity-70 enabled:hover:border-forest focus-visible:outline-2 focus-visible:outline-offset-2"
         }
         onClick={() => onChange?.(selected ? 0 : 1)}
       >
@@ -87,7 +95,7 @@ export function AddOnTile({ name, price, disabled, quantity = 0, max, onChange }
           type="button"
           className={button + (selected ? "" : " after:absolute after:inset-0")}
           aria-label={selected ? "Increase " + name : "Add " + name + ", " + price}
-          disabled={max !== null && quantity >= max}
+          disabled={max !== undefined && quantity >= max}
           onClick={() => onChange(quantity + 1)}
         >
           <Plus aria-hidden="true" className="size-4" />
