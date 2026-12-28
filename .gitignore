@@ -27,3 +27,6 @@ supabase/.branches/
 
 # jetbrains setting folder
 .idea/
+
+# Planning briefs
+docs/briefs/

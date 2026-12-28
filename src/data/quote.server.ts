@@ -37,6 +37,7 @@ type QuoteRequestSummary = {
   unit: string | null;
   created_at: string;
   estimate_total: number;
+  first_time_estimate_total: number | null;
 };
 
 export async function readQuoteRequests({ page, size }: QuoteRequestsSearch): Promise<{
@@ -49,7 +50,10 @@ export async function readQuoteRequests({ page, size }: QuoteRequestsSearch): Pr
   const offset = (page - 1) * size;
   const { data, count, error } = await supabase
     .from("quote_requests")
-    .select("id, name, email, address, unit, created_at, estimate_total", { count: "exact" })
+    .select(
+      "id, name, email, address, unit, created_at, estimate_total, first_time_estimate_total",
+      { count: "exact" },
+    )
     .order("created_at", { ascending: false })
     .order("id", { ascending: false })
     .range(offset, offset + size - 1);
@@ -103,7 +107,7 @@ export async function readQuoteRequest(id: string) {
   const { data: request, error } = await supabase
     .from("quote_requests")
     .select(
-      "id, created_at, estimate_total, name, email, pronouns, phone, address, unit, service, frequency, home_type, home_condition, bedrooms, bathrooms, pets, equipment, products, preferred_dates, allergies, access_notes, notes, addon_oven, addon_fridge, addon_windows, addon_laundry, addon_organizing",
+      "id, created_at, estimate_total, first_time_estimate_total, name, email, pronouns, phone, address, unit, service, frequency, home_type, home_condition, bedrooms, bathrooms, pets, equipment, products, preferred_dates, allergies, access_notes, notes, addon_oven, addon_fridge, addon_windows, addon_laundry, addon_organizing",
     )
     .eq("id", id)
     .maybeSingle()
@@ -209,13 +213,17 @@ export async function sendQuote(quote: SavedQuoteDetails, photos: File[]) {
   }
 
   const estimateTotal = getEstimate(quote).total;
+  const estimate = getEstimate(quote);
+  const firstTimeEstimateTotal =
+    quote.frequency === "once" ? null : (estimate.firstVisitTotal ?? null);
   const preferredDates = [...quote.dates].sort((a, b) => a.date.localeCompare(b.date));
   const { data, error } = await supabase
     .from("quote_requests")
     .upsert(
       {
         id: quote.id,
-        estimate_total: estimateTotal,
+        estimate_total: estimate.total,
+        first_time_estimate_total: firstTimeEstimateTotal,
         service: quote.service,
         frequency: quote.frequency,
         home_type: quote.home,

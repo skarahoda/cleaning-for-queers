@@ -31,6 +31,31 @@ function Total({ estimate }: { estimate: QuoteEstimate }) {
   );
 }
 
+function TotalRow({
+  label,
+  amount,
+  starting,
+}: {
+  label: string;
+  amount?: number;
+  starting?: boolean;
+}) {
+  return (
+    <div
+      className="flex flex-wrap items-baseline justify-between gap-2 text-mint"
+      aria-live="polite"
+    >
+      <span className={text({ variant: "label-caps" })}>{label}</span>
+      <strong>
+        {starting && "From "}
+        <span className={text({ variant: "display-m" })}>
+          {amount !== undefined && dollars.format(amount)}
+        </span>
+      </strong>
+    </div>
+  );
+}
+
 type SummaryProps = {
   dates: QuoteValues["dates"];
   estimate: QuoteEstimate;
@@ -71,7 +96,9 @@ function EstimateDetails({ dates, estimate, condition, pets }: SummaryProps) {
           </div>
         ))}
       </dl>
-      <ul className="grid gap-2 border-t border-white/25 pt-3">
+
+      <div className="bg-white/25 h-[1px]" />
+      <ul className="grid gap-2">
         {dates.map(({ date, time }) => (
           <li key={date} className="flex items-start gap-2">
             <SpiralIcon
@@ -96,15 +123,18 @@ function EstimateDetails({ dates, estimate, condition, pets }: SummaryProps) {
           </span>
         </li>
       </ul>
-      <div
-        className="flex flex-wrap items-baseline justify-between gap-2 border-t border-white/25 pt-4 text-mint"
-        aria-live="polite"
-      >
-        <span className={text({ variant: "label-caps" })}>Estimated total</span>
-        <strong className={text({ variant: "display-m" })}>
-          <Total estimate={estimate} />
-        </strong>
-      </div>
+      <div className="bg-white/25 h-[1px]" />
+      <TotalRow
+        label="Estimated total"
+        amount={estimate.firstVisitTotal === undefined ? estimate.total : undefined}
+        starting={estimate.firstVisitTotal === undefined && estimate.starting}
+      />
+      {estimate.firstVisitTotal !== undefined && (
+        <>
+          <TotalRow label="First visit" amount={estimate.firstVisitTotal} />
+          <TotalRow label="Then" amount={estimate.total} starting={estimate.starting} />
+        </>
+      )}
       <p className="rounded-xl bg-forest-deep p-3">
         Final price confirmed before your clean. Pay after your clean by e-Transfer.
       </p>

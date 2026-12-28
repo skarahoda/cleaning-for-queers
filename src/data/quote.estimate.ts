@@ -14,6 +14,8 @@ export type Estimate = {
   base: number;
   extras: ((typeof addOns)[number] & { quantity: number })[];
   total: number;
+  firstVisitTotal: number | undefined;
+  firstVisitBase: number | undefined;
   starting: boolean;
   availableAddOns: (typeof addOns)[number][];
 };
@@ -30,7 +32,10 @@ export function getEstimate(
   const frequency = service.id === ServiceId.moveInOut ? undefined : values.frequency;
   const rate: Rate =
     service.id === ServiceId.organizing
-      ? service.prices[0]
+      ? {
+        amount: service.prices[0].amount * 3,
+        kind: "hour",
+      }
       : {
           amount: cleaningPrice(
             service.id,
@@ -55,8 +60,15 @@ export function getEstimate(
     const quantity = values.addOns?.[addOn.id] ?? 0;
     return quantity ? [{ ...addOn, quantity }] : [];
   });
-  const base = rate.kind === "hour" ? rate.amount * 3 : rate.amount;
-  const total = base + extras.reduce((sum, addOn) => sum + addOn.amount * addOn.quantity, 0);
+  const base = rate.amount;
+  const extrasTotal = extras.reduce((sum, addOn) => sum + addOn.amount * addOn.quantity, 0);
+  const total = base + extrasTotal;
+  const firstVisitBase =
+    values.frequency !== Frequency.once &&
+    (service.id === ServiceId.recurring || service.id === ServiceId.kitchenBath)
+      ? cleaningPrice(service.id, values.condition, bedrooms, bathrooms, Frequency.once)
+      : undefined;
+  const firstVisitTotal = firstVisitBase === undefined ? undefined : firstVisitBase + extrasTotal;
   const starting =
     rate.kind === "starting" ||
     rate.kind === "hour" ||
@@ -71,6 +83,8 @@ export function getEstimate(
     base,
     extras,
     total,
+    firstVisitBase,
+    firstVisitTotal,
     starting,
     availableAddOns,
   } satisfies Estimate;

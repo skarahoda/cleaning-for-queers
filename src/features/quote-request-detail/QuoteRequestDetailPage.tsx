@@ -94,7 +94,10 @@ export function QuoteRequestDetailPage({
               {services.find(({ id }) => id === request.service)?.title}
             </DetailField>
             <DetailField label="Estimated total">
-              {formatRate({ amount: request.estimate_total })}
+              <div>{formatRate({ amount: request.estimate_total })}</div>
+              {request.first_time_estimate_total !== null && (
+                <div>First visit {formatRate({ amount: request.first_time_estimate_total })}</div>
+              )}
             </DetailField>
             <DetailField label="Frequency">{getFrequencyLabel(request.frequency)}</DetailField>
             <DetailField label="Home type">{getHomeTypeLabel(request.home_type)}</DetailField>

@@ -49,7 +49,15 @@ function RequestEntries({ requests }: Pick<QuoteRequests, "requests">) {
               </div>
               <div>
                 <dt>Estimated total</dt>
-                <dd className="font-bold">{formatRate({ amount: request.estimate_total })}</dd>
+                <dd className="font-bold">
+                  {request.first_time_estimate_total !== null && "Then "}
+                  {formatRate({ amount: request.estimate_total })}
+                </dd>
+                {request.first_time_estimate_total !== null && (
+                  <dd className="text-sm">
+                    First visit {formatRate({ amount: request.first_time_estimate_total })}
+                  </dd>
+                )}
               </div>
               <div>
                 <dt className="sr-only">Submitted</dt>
@@ -83,7 +91,17 @@ function RequestEntries({ requests }: Pick<QuoteRequests, "requests">) {
                 <TableCell>
                   <span className="wrap-anywhere">{formatAddress(request)}</span>
                 </TableCell>
-                <TableCell>{formatRate({ amount: request.estimate_total })}</TableCell>
+                <TableCell>
+                  <div>
+                    {request.first_time_estimate_total !== null && "Then "}
+                    {formatRate({ amount: request.estimate_total })}
+                  </div>
+                  {request.first_time_estimate_total !== null && (
+                    <div className="text-xs text-charcoal">
+                      First visit {formatRate({ amount: request.first_time_estimate_total })}
+                    </div>
+                  )}
+                </TableCell>
                 <TableCell>
                   <span className="relative z-1 inline-flex">
                     <SubmissionTime dateTime={request.created_at} />
