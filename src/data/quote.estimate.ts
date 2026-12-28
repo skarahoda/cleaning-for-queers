@@ -3,7 +3,7 @@ import { ServiceId, Frequency } from "./quote.options";
 import type { QuoteSubmission } from "./quote.schema";
 import { addOns, services, type Rate, type Service } from "./services.constants";
 
-const firstTimeService = services.find((service) => service.id === ServiceId.firstTime)!;
+const recurringService = services.find((service) => service.id === ServiceId.recurring)!;
 
 export type Estimate = {
   service: Service;
@@ -12,6 +12,7 @@ export type Estimate = {
   frequency: Frequency | undefined;
   rate: Rate;
   base: number;
+  minBase: number | undefined;
   extras: ((typeof addOns)[number] & { quantity: number })[];
   total: number;
   firstVisitTotal: number | undefined;
@@ -26,16 +27,16 @@ export function getEstimate(
     "service" | "bedrooms" | "bathrooms" | "frequency" | "condition" | "addOns"
   >,
 ) {
-  const service = services.find((item) => item.id === values.service) ?? firstTimeService;
+  const service = services.find((item) => item.id === values.service) ?? recurringService;
   const bedrooms = Number(values.bedrooms);
   const bathrooms = Number(values.bathrooms);
   const frequency = service.id === ServiceId.moveInOut ? undefined : values.frequency;
   const rate: Rate =
     service.id === ServiceId.organizing
       ? {
-        amount: service.prices[0].amount * 3,
-        kind: "hour",
-      }
+          amount: service.prices[0].amount * 3,
+          kind: "hour",
+        }
       : {
           amount: cleaningPrice(
             service.id,
@@ -63,6 +64,11 @@ export function getEstimate(
   const base = rate.amount;
   const extrasTotal = extras.reduce((sum, addOn) => sum + addOn.amount * addOn.quantity, 0);
   const total = base + extrasTotal;
+  const minBase =
+    values.frequency === Frequency.once &&
+    (service.id === ServiceId.recurring || service.id === ServiceId.kitchenBath)
+      ? cleaningPrice(service.id, values.condition, bedrooms, bathrooms, Frequency.unsure)
+      : undefined;
   const firstVisitBase =
     values.frequency !== Frequency.once &&
     (service.id === ServiceId.recurring || service.id === ServiceId.kitchenBath)
@@ -83,6 +89,7 @@ export function getEstimate(
     base,
     extras,
     total,
+    minBase,
     firstVisitBase,
     firstVisitTotal,
     starting,

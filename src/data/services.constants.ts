@@ -43,8 +43,8 @@ export type Service = {
 export const services: Service[] = [
   {
     id: ServiceId.recurring,
-    jump: "Recurring",
-    title: "Recurring clean",
+    jump: "Regular",
+    title: "Regular cleaning",
     description: "Weekly, every 2 weeks or monthly. Same cleaner, same care.",
     prices: [
       { label: "Minimum per visit", amount: minimumPrice },
@@ -96,60 +96,6 @@ export const services: Service[] = [
     ],
   },
   {
-    id: ServiceId.firstTime,
-    jump: "First-time",
-    title: "First-time reset",
-    description: "A deep, top-to-bottom clean to get your home back to baseline.",
-    prices: [
-      {
-        label: "1 bed / 1 bath · lived-in · once",
-        amount: cleaningPrice(ServiceId.firstTime, Condition.livedIn, 1, 1, Frequency.once),
-      },
-      {
-        label: "2 bed / 1 bath · lived-in · once",
-        amount: cleaningPrice(ServiceId.firstTime, Condition.livedIn, 2, 1, Frequency.once),
-      },
-      {
-        label: "2 bed / 2 bath · heavy · once",
-        amount: cleaningPrice(ServiceId.firstTime, Condition.heavy, 2, 2, Frequency.once),
-      },
-    ],
-    groups: [
-      {
-        title: "KITCHEN",
-        items: [
-          "Cabinet fronts & handles degreased",
-          "Backsplash & grout scrubbed",
-          "Range hood (outside) degreased",
-          "Small appliances moved, cleaned under",
-          "Table & chair legs wiped",
-        ],
-      },
-      {
-        title: "BATHROOMS",
-        items: [
-          "Soap scum & limescale removed",
-          "Grout scrubbed",
-          "Glass shower doors de-spotted",
-          "Behind the toilet & baseboards",
-        ],
-      },
-      {
-        title: "WHOLE HOME",
-        items: [
-          "Baseboards hand-wiped",
-          "Doors, frames & handles",
-          "Light fixtures & fans (reachable)",
-          "Blinds dusted, vents wiped",
-          "Scuffs spot-cleaned on walls",
-          "Under & behind movable furniture",
-          "Cobwebs removed",
-        ],
-      },
-    ],
-    intro: "Everything in a recurring clean, plus:",
-  },
-  {
     id: ServiceId.moveInOut,
     jump: "Move-in/out",
     title: "Move-in / move-out",
@@ -190,7 +136,7 @@ export const services: Service[] = [
         ],
       },
     ],
-    intro: "Everything in a first-time reset, plus:",
+    intro: "Everything in a regular cleaning, plus:",
     note: "Home should be empty before I start",
   },
   {

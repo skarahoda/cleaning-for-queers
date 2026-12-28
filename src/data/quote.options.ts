@@ -1,7 +1,6 @@
 import type { ValueOf } from "type-fest";
 
 export const ServiceId = {
-  firstTime: "first-time",
   recurring: "recurring",
   moveInOut: "move-in-out",
   kitchenBath: "kitchen-bath",

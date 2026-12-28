@@ -107,7 +107,7 @@ export function QuoteForm({
     control,
     name: ["dates", "condition", "pets"],
   });
-  const { availableAddOns, service } = estimate;
+  const { availableAddOns, service, minBase } = estimate;
   const isMoveInOut = service.id === ServiceId.moveInOut;
   // Keep submission disabled until React attaches the form handler.
   const [submitButton, setSubmitButton] = useState<HTMLButtonElement | null>(null);
@@ -239,15 +239,15 @@ export function QuoteForm({
                 )}
               />
             )}
-            {service.id === ServiceId.firstTime && (
+            {minBase !== undefined && (
               <p className="flex items-start gap-2 rounded-xl bg-mint px-4 py-3 text-sm font-bold">
                 <SpiralIcon
                   aria-hidden="true"
                   focusable="false"
                   className="size-[18px] shrink-0 text-charcoal"
                 />
-                Tip: book recurring after your first reset. Regular cleans start at{" "}
-                {formatRate(services[0].prices[0])}.
+                Tip: Start with one clean, then switch to regular cleaning anytime. Recurring cleans
+                start at {formatRate({ amount: minBase })}.
               </p>
             )}
           </QuoteSection>

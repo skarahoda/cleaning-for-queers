@@ -12,18 +12,11 @@ const values = [
 
 const services = [
   {
-    title: "Recurring clean",
+    title: "Regular cleaning",
     mobile: "Weekly, every 2 weeks or monthly.",
     desktop: "Weekly, every 2 weeks or monthly. Same cleaner, same care, every time.",
     price: 160,
     accent: false,
-  },
-  {
-    title: "First-time reset",
-    mobile: "A deep top-to-bottom clean.",
-    desktop: "A deep top-to-bottom clean to get your home back to baseline.",
-    price: 230,
-    accent: true,
   },
   {
     title: "Move-in / move-out",
@@ -171,7 +164,7 @@ export function HomePage() {
           </div>
         </div>
 
-        <ul className="grid gap-5 sm:grid-cols-3 sm:gap-6">
+        <ul className="grid gap-5 sm:grid-cols-2 sm:gap-6">
           {services.map(({ title, mobile, desktop, price, accent }) => (
             <li
               key={title}

@@ -214,7 +214,7 @@ export async function sendQuote(quote: SavedQuoteDetails, photos: File[]) {
 
   const estimateTotal = getEstimate(quote).total;
   const estimate = getEstimate(quote);
-  const firstTimeEstimateTotal =
+  const firstVisitEstimateTotal =
     quote.frequency === "once" ? null : (estimate.firstVisitTotal ?? null);
   const preferredDates = [...quote.dates].sort((a, b) => a.date.localeCompare(b.date));
   const { data, error } = await supabase
@@ -223,7 +223,7 @@ export async function sendQuote(quote: SavedQuoteDetails, photos: File[]) {
       {
         id: quote.id,
         estimate_total: estimate.total,
-        first_time_estimate_total: firstTimeEstimateTotal,
+        first_time_estimate_total: firstVisitEstimateTotal,
         service: quote.service,
         frequency: quote.frequency,
         home_type: quote.home,

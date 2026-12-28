@@ -2,7 +2,6 @@ import { Condition, Frequency, ServiceId } from "./quote.options";
 
 const servicePercent = {
   [ServiceId.recurring]: 100,
-  [ServiceId.firstTime]: 140,
   [ServiceId.moveInOut]: 140,
   [ServiceId.kitchenBath]: 200,
 };
@@ -36,7 +35,7 @@ export function cleaningPrice(
   const otherHours = service === ServiceId.kitchenBath ? 0 : 0.5 + bedrooms * 0.25;
   const hours = kitchenHours + bathroomHours + otherHours;
   const moving = service === ServiceId.moveInOut;
-  // Move cleans have no frequency selector and use the reset rate plus a fixed fee.
+  // Move cleans have no frequency selector and use the one-time rate plus a fixed fee.
   const selectedPercent =
     frequency === Frequency.unsure ? lowestPercent : frequencyPercent[frequency];
   const percent = moving ? 100 : selectedPercent;
