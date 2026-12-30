@@ -103,6 +103,11 @@ export function HomePage() {
         </div>
 
         <div className="relative h-[300px] overflow-hidden rounded-[20px] bg-sage sm:h-[560px] sm:rounded-3xl">
+          <img
+            src="/soap-foam.jpg"
+            alt="Close-up of blue-tinted soap foam"
+            className="absolute inset-0 size-full object-cover"
+          />
           <Spiral
             aria-hidden="true"
             focusable="false"
@@ -115,9 +120,6 @@ export function HomePage() {
             ])}
           >
             Safe space
-          </p>
-          <p className={cx([label, "absolute bottom-4 left-4 opacity-60 sm:bottom-6 sm:left-6"])}>
-            Photo · Soap foam close-up
           </p>
         </div>
       </section>

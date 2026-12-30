@@ -87,14 +87,16 @@ export function AboutPage() {
         ])}
       >
         <div className="relative h-[360px] overflow-hidden rounded-[20px] bg-forest sm:h-auto sm:min-h-[360px] sm:w-full sm:max-w-[560px] sm:rounded-3xl sm:aspect-[7/8]">
+          <img
+            src="/simay-portrait.png"
+            alt="Simay, the cleaner, in a black blazer"
+            className="absolute inset-0 size-full object-cover"
+          />
           <Spiral
             aria-hidden="true"
             focusable="false"
             className="absolute top-[123.75px] left-[37%] size-[315px] text-mint opacity-12 sm:top-[41%] sm:size-[504px]"
           />
-          <p className={cx([label, "absolute bottom-4 left-4 text-mint/60 sm:bottom-6 sm:left-6"])}>
-            Photo · Simay with cleaning kit
-          </p>
         </div>
         <div className="grid gap-[18px] sm:gap-6">
           <p className={label}>My story</p>
