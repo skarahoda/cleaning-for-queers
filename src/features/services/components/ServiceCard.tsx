@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { cx } from "class-variance-authority";
 import { ButtonLink } from "#core";
 import { Check, ChevronDown, Spiral } from "#icons";
@@ -10,6 +11,7 @@ type Props = {
 };
 
 export function ServiceCard({ service, expanded = false }: Props) {
+  const [isExpanded, setIsExpanded] = useState(expanded);
   const { id, title, description, prices, groups, intro, note } = service;
   const titleId = `${id}-title`;
   const quoteSearch = { service: id };
@@ -18,7 +20,7 @@ export function ServiceCard({ service, expanded = false }: Props) {
     <article
       id={id}
       aria-labelledby={titleId}
-      className="group/card scroll-mt-24 overflow-hidden rounded-[20px] border-[1.5px] border-line bg-white has-[details[open]]:border-forest sm:scroll-mt-28 sm:rounded-3xl"
+      className="group/card scroll-mt-24 overflow-hidden rounded-[20px] border-[1.5px] border-line bg-white has-[button[aria-expanded=true]]:border-forest sm:scroll-mt-28 sm:rounded-3xl"
     >
       <div className="grid gap-4 p-5 sm:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] sm:items-center sm:gap-[clamp(1rem,2.78vw,2.5rem)] sm:p-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,340px)_auto]">
         <div className="flex items-center gap-3 sm:items-start sm:gap-4">
@@ -55,56 +57,76 @@ export function ServiceCard({ service, expanded = false }: Props) {
         </div>
       </div>
 
-      <details open={expanded} className="group/details">
-        <summary className="flex cursor-pointer list-none items-center gap-2 border-t border-line bg-cream px-5 py-3.5 font-extrabold leading-[1.55] focus-visible:outline-none focus-visible:underline group-open/details:border-forest group-open/details:bg-forest group-open/details:text-mint sm:px-8 sm:py-[18px] [&::-webkit-details-marker]:hidden">
+      <div>
+        <button
+          type="button"
+          aria-expanded={isExpanded}
+          aria-controls={`${id}-included`}
+          onClick={() => setIsExpanded((open) => !open)}
+          className="flex w-full cursor-pointer items-center gap-2 border-t border-line bg-cream px-5 py-3.5 text-left font-extrabold leading-[1.55] focus-visible:outline-none focus-visible:underline aria-expanded:border-forest aria-expanded:bg-forest aria-expanded:text-mint sm:px-8 sm:py-[18px]"
+        >
           <ChevronDown
             aria-hidden="true"
             focusable="false"
-            className="size-5 shrink-0 group-open/details:rotate-180"
-          />
-          <span className="group-open/details:hidden">See what's included</span>
-          <span className="hidden group-open/details:inline">Hide what's included</span>
-        </summary>
-        <div className="grid gap-[18px] p-5 text-charcoal sm:gap-5 sm:px-8 sm:pt-7 sm:pb-8">
-          {intro && <p className="font-bold text-forest">{intro}</p>}
-          <div
             className={cx([
-              "grid gap-[18px] sm:gap-[clamp(1rem,2.78vw,2.5rem)]",
-              groups.length === 3 ? "sm:grid-cols-3" : "sm:grid-cols-2",
+              "size-5 shrink-0 transition-transform duration-200 motion-reduce:transition-none",
+              isExpanded && "rotate-180",
             ])}
-          >
-            {groups.map(({ title: groupTitle, items }) => (
-              <div key={groupTitle} className="grid content-start gap-2.5">
-                <h3 className={cx([text({ variant: "label-caps" }), "text-forest"])}>
-                  {groupTitle}
-                </h3>
-                <ul className="grid gap-2.5 text-sm leading-[1.5] sm:text-base sm:leading-[1.55]">
-                  {items.map((item) => (
-                    <li key={item} className="flex items-start gap-2.5">
-                      <Check
-                        aria-hidden="true"
-                        focusable="false"
-                        className="mt-0.5 size-4 shrink-0 text-forest"
-                      />
-                      {item}
-                    </li>
-                  ))}
-                </ul>
+          />
+          {isExpanded ? "Hide what's included" : "See what's included"}
+        </button>
+        <div
+          id={`${id}-included`}
+          aria-hidden={!isExpanded}
+          inert={!isExpanded}
+          className={cx([
+            "grid transition-[grid-template-rows] duration-300 ease-out motion-reduce:transition-none",
+            isExpanded ? "grid-rows-[1fr]" : "grid-rows-[0fr]",
+          ])}
+        >
+          <div className="min-h-0 overflow-hidden">
+            <div className="grid gap-[18px] p-5 text-charcoal sm:gap-5 sm:px-8 sm:pt-7 sm:pb-8">
+              {intro && <p className="font-bold text-forest">{intro}</p>}
+              <div
+                className={cx([
+                  "grid gap-[18px] sm:gap-[clamp(1rem,2.78vw,2.5rem)]",
+                  groups.length === 3 ? "sm:grid-cols-3" : "sm:grid-cols-2",
+                ])}
+              >
+                {groups.map(({ title: groupTitle, items }) => (
+                  <div key={groupTitle} className="grid content-start gap-2.5">
+                    <h3 className={cx([text({ variant: "label-caps" }), "text-forest"])}>
+                      {groupTitle}
+                    </h3>
+                    <ul className="grid gap-2.5 text-sm leading-[1.5] sm:text-base sm:leading-[1.55]">
+                      {items.map((item) => (
+                        <li key={item} className="flex items-start gap-2.5">
+                          <Check
+                            aria-hidden="true"
+                            focusable="false"
+                            className="mt-0.5 size-4 shrink-0 text-forest"
+                          />
+                          {item}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                ))}
               </div>
-            ))}
+              {note && (
+                <p className="rounded-xl bg-sage px-4 py-3 text-sm font-bold text-forest">{note}</p>
+              )}
+            </div>
           </div>
-          {note && (
-            <p className="rounded-xl bg-sage px-4 py-3 text-sm font-bold text-forest">{note}</p>
-          )}
         </div>
-      </details>
-      <div className="grid px-5 pt-4 pb-5 group-has-[details[open]]/card:pt-0 sm:hidden">
-        <div className="hidden group-has-[details[open]]/card:grid">
+      </div>
+      <div className="grid px-5 pt-4 pb-5 group-has-[button[aria-expanded=true]]/card:pt-0 sm:hidden">
+        <div className="hidden group-has-[button[aria-expanded=true]]/card:grid">
           <ButtonLink to="/quote" search={quoteSearch} aria-label={`Get a quote for ${title}`}>
             Get a quote
           </ButtonLink>
         </div>
-        <div className="grid group-has-[details[open]]/card:hidden">
+        <div className="grid group-has-[button[aria-expanded=true]]/card:hidden">
           <ButtonLink
             to="/quote"
             search={quoteSearch}

@@ -1,4 +1,5 @@
 import { cx } from "class-variance-authority";
+import { useState } from "react";
 import { AddOnTile } from "#core";
 import { PageIntro, QuoteBand } from "#blocks";
 import { ServiceCard } from "./components";
@@ -32,6 +33,57 @@ const gutter = "px-5 sm:px-[clamp(1.25rem,4.45vw,4rem)]";
 const label = text({ variant: "label-caps" });
 const heading = text({ variant: "heading-s" });
 const display = [text({ variant: "display-l" }), "max-sm:tracking-[-1px]"];
+
+function FaqAccordion({
+  question,
+  answer,
+  initiallyExpanded = false,
+}: {
+  question: string;
+  answer: string;
+  initiallyExpanded?: boolean;
+}) {
+  const [isExpanded, setIsExpanded] = useState(initiallyExpanded);
+  const panelId = `faq-${question.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`;
+
+  return (
+    <div className="border-b border-line py-[18px]">
+      <button
+        type="button"
+        aria-expanded={isExpanded}
+        aria-controls={panelId}
+        onClick={() => setIsExpanded((open) => !open)}
+        className={cx([
+          heading,
+          "flex w-full cursor-pointer items-center justify-between gap-2 text-left",
+        ])}
+      >
+        {question}
+        <Plus
+          aria-hidden="true"
+          focusable="false"
+          className={cx([
+            "size-5 shrink-0 transition-transform duration-200 motion-reduce:transition-none",
+            isExpanded && "rotate-45",
+          ])}
+        />
+      </button>
+      <div
+        id={panelId}
+        aria-hidden={!isExpanded}
+        inert={!isExpanded}
+        className={cx([
+          "grid transition-[grid-template-rows] duration-300 ease-out motion-reduce:transition-none",
+          isExpanded ? "grid-rows-[1fr]" : "grid-rows-[0fr]",
+        ])}
+      >
+        <div className="min-h-0 overflow-hidden">
+          <p className={cx([text({ variant: "body-m" }), "mt-2 text-charcoal"])}>{answer}</p>
+        </div>
+      </div>
+    </div>
+  );
+}
 
 export function ServicesPage({
   services,
@@ -141,34 +193,12 @@ export function ServicesPage({
         </div>
         <div className="sm:hidden">
           {questions.map(({ question, answer, mobileQuestion, mobileAnswer }, index) => (
-            <details
+            <FaqAccordion
               key={question}
-              open={index === 0}
-              className="group/faq border-b border-line py-[18px]"
-            >
-              <summary
-                className={cx([
-                  heading,
-                  "flex cursor-pointer list-none items-center justify-between gap-2 [&::-webkit-details-marker]:hidden",
-                ])}
-              >
-                {mobileQuestion ?? question}
-                <Plus
-                  aria-hidden="true"
-                  focusable="false"
-                  className="size-5 shrink-0 group-open/faq:hidden"
-                />
-                <span
-                  className="hidden w-5 shrink-0 justify-center group-open/faq:flex"
-                  aria-hidden="true"
-                >
-                  −
-                </span>
-              </summary>
-              <p className={cx([text({ variant: "body-m" }), "mt-2 text-charcoal"])}>
-                {mobileAnswer ?? answer}
-              </p>
-            </details>
+              question={mobileQuestion ?? question}
+              answer={mobileAnswer ?? answer}
+              initiallyExpanded={index === 0}
+            />
           ))}
         </div>
         <dl className="hidden sm:block">
