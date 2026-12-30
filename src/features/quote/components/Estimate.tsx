@@ -127,15 +127,19 @@ function EstimateDetails({ dates, estimate, condition, pets }: SummaryProps) {
       <div className="bg-white/25 h-[1px]" />
       <TotalRow
         label="Estimated total"
-        amount={estimate.firstVisitTotal === undefined ? estimate.total : undefined}
-        starting={estimate.firstVisitTotal === undefined && estimate.starting}
+        amount={estimate.total}
+        starting={estimate.starting}
       />
-      {estimate.firstVisitTotal !== undefined && (
-        <>
-          <TotalRow label="First visit" amount={estimate.firstVisitTotal} />
-          <TotalRow label="Then" amount={estimate.total} starting={estimate.starting} />
-        </>
-      )}
+      {estimate.firstVisitTotal !== undefined &&
+        estimate.firstVisitTotal > estimate.total &&
+        estimate.frequency !== undefined &&
+        estimate.frequency !== Frequency.once &&
+        estimate.frequency !== Frequency.unsure && (
+          <p className="flex items-baseline justify-end gap-2 text-mint">
+            <strong>{`+${dollars.format(estimate.firstVisitTotal - estimate.total)}`}</strong>
+            <span className={text({ variant: "label-caps" })}>for the initial clean</span>
+          </p>
+        )}
       <p className="rounded-xl bg-forest-deep p-3">
         Final price confirmed before your clean. Pay after your clean by e-Transfer.
       </p>
