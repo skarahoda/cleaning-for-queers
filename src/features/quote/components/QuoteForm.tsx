@@ -69,7 +69,7 @@ const quoteFormSchema = quoteSchema
     ),
     dates: quoteSchema.shape.dates.refine(
       (dates) => dates.every(({ date }) => date >= dateKey(tomorrowInToronto())),
-      "Select at least one date starting tomorrow.",
+      "Select dates starting tomorrow.",
     ),
     photos: quotePhotosSchema,
   })
@@ -416,7 +416,7 @@ export function QuoteForm({
           <QuoteSection
             number={5}
             title="Date & time"
-            description="Pick dates starting tomorrow and choose a preferred time for each. I’ll confirm."
+            description="Pick at least two dates starting tomorrow and choose a preferred time for each. I’ll confirm."
           >
             <div ref={dateField} tabIndex={-1} className="grid min-w-0 gap-2">
               <Controller

@@ -42,7 +42,7 @@ export const quoteSchema = z.strictObject({
   access: optionalText,
   dates: z
     .array(z.strictObject({ date: z.iso.date(), time: z.enum(PreferredTime) }))
-    .min(1, "Select at least one date starting tomorrow.")
+    .min(2, "Select at least two dates starting tomorrow.")
     .refine(
       (dates) => new Set(dates.map(({ date }) => date)).size === dates.length,
       "Select each date only once.",
