@@ -20,6 +20,16 @@ export function QuoteSuccess() {
           Keep an eye on your inbox (and spam folder, just in case).
         </span>
       </p>
+      <p className={cx([text({ variant: "body-m" }), "text-charcoal"])}>
+        Questions? Email{" "}
+        <a className="font-semibold underline" href="mailto:hello@cleaningforqueers.ca">
+          hello@cleaningforqueers.ca
+        </a>
+        .
+      </p>
+      <p className={cx([text({ variant: "body-m" }), "text-charcoal"])}>
+        Final price confirmed before your clean.
+      </p>
       <ButtonLink to="/">Back to home</ButtonLink>
     </section>
   );
