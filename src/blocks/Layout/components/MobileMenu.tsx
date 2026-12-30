@@ -15,6 +15,10 @@ const links = [
 export function MobileMenu() {
   const dialog = useRef<HTMLDialogElement>(null);
 
+  function handleToggle() {
+    if (document.activeElement instanceof HTMLElement) document.activeElement.blur();
+  }
+
   function closeMenu(event: MouseEvent<HTMLAnchorElement>) {
     if (
       event.button === 0 &&
@@ -30,9 +34,11 @@ export function MobileMenu() {
   return (
     <dialog
       ref={dialog}
+      onToggle={handleToggle}
       id="mobile-menu"
       aria-label="Mobile menu"
-      className="fixed inset-0 m-0 h-dvh max-h-none w-full max-w-none overflow-x-hidden overflow-y-auto overscroll-contain bg-forest text-mint"
+      tabIndex={-1}
+      className="fixed inset-0 m-0 h-dvh max-h-none w-full max-w-none translate-y-3 overflow-x-hidden overflow-y-auto overscroll-contain bg-forest text-mint opacity-0 outline-none transition-[opacity,translate,display,overlay] duration-300 ease-out transition-discrete open:translate-y-0 open:opacity-100 starting:open:translate-y-3 starting:open:opacity-0 motion-reduce:transition-none"
     >
       <div className="relative isolate min-h-full overflow-clip pb-10">
         <div
