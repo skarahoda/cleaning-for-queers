@@ -82,6 +82,7 @@ type QuoteRequestDetails = QuoteRequestSummary &
     | "pets"
     | "equipment"
     | "products"
+    | "product_notes"
     | "pronouns"
     | "phone"
     | "allergies"
@@ -107,7 +108,7 @@ export async function readQuoteRequest(id: string) {
   const { data: request, error } = await supabase
     .from("quote_requests")
     .select(
-      "id, created_at, estimate_total, first_time_estimate_total, name, email, pronouns, phone, address, unit, service, frequency, home_type, home_condition, bedrooms, bathrooms, pets, equipment, products, preferred_dates, allergies, access_notes, notes, addon_oven, addon_fridge, addon_windows, addon_laundry, addon_organizing",
+      "id, created_at, estimate_total, first_time_estimate_total, name, email, pronouns, phone, address, unit, service, frequency, home_type, home_condition, bedrooms, bathrooms, pets, equipment, products, product_notes, preferred_dates, allergies, access_notes, notes, addon_oven, addon_fridge, addon_windows, addon_laundry, addon_organizing",
     )
     .eq("id", id)
     .maybeSingle()
@@ -231,6 +232,7 @@ export async function sendQuote(quote: SavedQuoteDetails, photos: File[]) {
         pets: quote.pets,
         equipment: quote.equipment,
         products: quote.products,
+        product_notes: quote.product_notes,
         bedrooms: Number(quote.bedrooms),
         bathrooms: Number(quote.bathrooms),
         preferred_dates: preferredDates,

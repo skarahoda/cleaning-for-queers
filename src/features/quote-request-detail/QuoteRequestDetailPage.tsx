@@ -112,6 +112,9 @@ export function QuoteRequestDetailPage({
             </DetailField>
             <DetailField label="Pets">{getPetsLabel(request.pets)}</DetailField>
             <DetailField label="Products">{getProductsLabel(request.products)}</DetailField>
+            {request.product_notes && (
+              <DetailField label="Product note">{request.product_notes}</DetailField>
+            )}
             <DetailField label="Vacuum & mop">{getEquipmentLabel(request.equipment)}</DetailField>
             <DetailField label="Add-ons">
               {selectedAddOns.length > 0 ? (

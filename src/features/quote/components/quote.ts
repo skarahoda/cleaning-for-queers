@@ -25,6 +25,7 @@ export const defaults: QuoteValues = {
   addOns: { oven: 0, fridge: 0, windows: 0, laundry: 0, organizing: 0 },
   equipment: false,
   products: Products.bring,
+  product_notes: "",
   allergies: "",
   access: "",
   dates: [],

@@ -60,6 +60,7 @@ export function QuoteNotificationEmail({
             .join(", ") || "None",
         ],
         ["Cleaning products", getProductsLabel(quote.products)],
+        ["Product note", quote.product_notes],
         ["Vacuum & mop", getEquipmentLabel(quote.equipment)],
         ["Allergies or scent sensitivities", quote.allergies],
         ["Entry instructions", quote.access],

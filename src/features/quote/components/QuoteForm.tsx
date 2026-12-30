@@ -400,6 +400,18 @@ export function QuoteForm({
                 </>
               )}
             />
+            <Field
+              control={control}
+              name="product_notes"
+              label="Product note (optional)"
+              render={({ field }) => (
+                <Textarea
+                  rows={3}
+                  placeholder="Tell me anything else about the products…"
+                  {...field}
+                />
+              )}
+            />
           </QuoteSection>
           <QuoteSection
             number={5}

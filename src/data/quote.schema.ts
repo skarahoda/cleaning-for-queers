@@ -37,6 +37,7 @@ export const quoteSchema = z.strictObject({
     ),
   equipment: z.boolean(),
   products: z.enum(Products),
+  product_notes: optionalText,
   allergies: optionalText,
   access: optionalText,
   dates: z
