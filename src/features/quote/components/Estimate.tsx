@@ -14,6 +14,7 @@ import {
   type Estimate as QuoteEstimate,
 } from "#data";
 import type { QuoteValues } from "./quote";
+import { cx } from "class-variance-authority";
 
 const dollars = new Intl.NumberFormat("en-CA", {
   style: "currency",
@@ -183,7 +184,7 @@ export function Estimate({
           focusable="false"
           className="pointer-events-none absolute -top-15 -right-20 size-[260px] text-mint opacity-8"
         />
-        <h2 className={text({ variant: "label-caps" }) + " relative text-mint"}>Your estimate</h2>
+        <h2 className={cx(text({ variant: "label-caps" }) , " relative text-mint")}>Your estimate</h2>
         <EstimateDetails {...summary} />
         <button
           type="button"
@@ -195,7 +196,7 @@ export function Estimate({
         >
           Send my quote request
         </button>
-        <p className="relative wrap-anywhere text-xs text-white">
+        <p className={cx([text({ variant: "body-m" }), "relative wrap-anywhere text-white"])}>
           Questions?{" "}
           <a href="mailto:hello@cleaningforqueers.ca" className="underline">
             hello@cleaningforqueers.ca
