@@ -23,40 +23,6 @@ const dollars = new Intl.NumberFormat("en-CA", {
 });
 const shortDate = new Intl.DateTimeFormat("en-CA", { month: "short", day: "numeric" });
 
-function Total({ estimate }: { estimate: QuoteEstimate }) {
-  return (
-    <>
-      {estimate.starting && "From "}
-      {dollars.format(estimate.total)}
-    </>
-  );
-}
-
-function TotalRow({
-  label,
-  amount,
-  starting,
-}: {
-  label: string;
-  amount?: number;
-  starting?: boolean;
-}) {
-  return (
-    <div
-      className="flex flex-wrap items-baseline justify-between gap-2 text-mint"
-      aria-live="polite"
-    >
-      <span className={text({ variant: "label-caps" })}>{label}</span>
-      <strong>
-        {starting && "From "}
-        <span className={text({ variant: "display-m" })}>
-          {amount !== undefined && dollars.format(amount)}
-        </span>
-      </strong>
-    </div>
-  );
-}
-
 type SummaryProps = {
   dates: QuoteValues["dates"];
   estimate: QuoteEstimate;
@@ -125,21 +91,22 @@ function EstimateDetails({ dates, estimate, condition, pets }: SummaryProps) {
         </li>
       </ul>
       <div className="bg-white/25 h-[1px]" />
-      <TotalRow
-        label="Estimated total"
-        amount={estimate.total}
-        starting={estimate.starting}
-      />
-      {estimate.firstVisitTotal !== undefined &&
-        estimate.firstVisitTotal > estimate.total &&
-        estimate.frequency !== undefined &&
-        estimate.frequency !== Frequency.once &&
-        estimate.frequency !== Frequency.unsure && (
-          <p className="flex items-baseline justify-end gap-2 text-mint">
-            <strong>{`+${dollars.format(estimate.firstVisitTotal - estimate.total)}`}</strong>
-            <span className={text({ variant: "label-caps" })}>for the initial clean</span>
-          </p>
-        )}
+      <div
+        className="flex flex-wrap items-baseline justify-between gap-2 text-mint"
+        aria-live="polite"
+      >
+        <span className={text({ variant: "label-caps" })}>Estimated total</span>
+        <strong>
+          {estimate.starting && "From "}
+          <span className={text({ variant: "display-m" })}>{dollars.format(estimate.total)}</span>
+        </strong>
+      </div>
+      {estimate.firstVisitTotal !== undefined && (
+        <p className="flex items-baseline justify-end gap-2 text-mint">
+          <strong>{dollars.format(estimate.firstVisitTotal)}</strong>
+          <span className={text({ variant: "label-caps" })}>for the initial clean</span>
+        </p>
+      )}
       <p className="rounded-xl bg-forest-deep p-3">
         Final price confirmed before your clean. Pay after your clean by e-Transfer.
       </p>
@@ -188,7 +155,9 @@ export function Estimate({
           focusable="false"
           className="pointer-events-none absolute -top-15 -right-20 size-[260px] text-mint opacity-8"
         />
-        <h2 className={cx(text({ variant: "label-caps" }) , " relative text-mint")}>Your estimate</h2>
+        <h2 className={cx(text({ variant: "label-caps" }), " relative text-mint")}>
+          Your estimate
+        </h2>
         <EstimateDetails {...summary} />
         <button
           type="button"
@@ -216,8 +185,12 @@ export function Estimate({
             className="grid min-h-11 cursor-pointer justify-items-start text-left"
           >
             <span className={text({ variant: "label-caps" })}>Estimated total</span>
-            <strong className="font-display text-xl">
-              <Total estimate={estimate} /> <span aria-hidden="true">⌃</span>
+            <strong>
+              {estimate.starting && "From "}
+              <span className={text({ variant: "display-m" })}>
+                {dollars.format(estimate.total)}
+              </span>{" "}
+              <span aria-hidden="true">⌃</span>
             </strong>
           </button>
           <button type="button" className={button({ variant: "accent" })} onClick={jumpToSubmit}>
